@@ -1,0 +1,1044 @@
+{
+  "edition": "general",
+  "date": "2026-12-06",
+  "number": 28,
+  "generatedAt": "2026-12-06T15:53:18.270Z",
+  "editor": {
+    "mode": "heuristic",
+    "note": "2 triage batch(es) failed; those papers are ranked heuristically. Editor’s note unavailable today."
+  },
+  "lede": null,
+  "readFirst": [
+    {
+      "id": "2612.06207",
+      "why": "Matches Interpretability and Multimodal & Vision · 7 upvotes on Hugging Face.",
+      "takeaway": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations."
+    },
+    {
+      "id": "2612.06003",
+      "why": "Matches Language Models and Reasoning · 6 upvotes on Hugging Face.",
+      "takeaway": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding."
+    },
+    {
+      "id": "2612.04123",
+      "why": "Matches Evaluation · 9 upvotes on Hugging Face.",
+      "takeaway": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence."
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612.06207",
+      "title": "Diffusion-Based View Synthesis Revisited",
+      "authors": [
+        "Jian Zhang",
+        "Bangya Liu",
+        "Nuo Chen",
+        "Hao Wang",
+        "Sisong Bei",
+        "Xinyu Gong",
+        "Gordon Wetzstein",
+        "Yipeng Wang",
+        "Zhiwen Fan"
+      ],
+      "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 7,
+        "comments": 4,
+        "organization": "Physical Automation Intelligence Lab",
+        "githubRepo": "https://github.com/phai-lab/ViewNext"
+      },
+      "url": "https://arxiv.org/abs/2612.06207",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06207",
+      "topics": [
+        "Interpretability",
+        "Multimodal & Vision",
+        "Evaluation"
+      ],
+      "score": 100,
+      "heuristicScore": 15.3,
+      "tier": "lead",
+      "why": "Matches Interpretability and Multimodal & Vision · 7 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.06003",
+      "title": "Towards Training Your Language Flow Model from Scratch",
+      "authors": [
+        "Adnen Abdessaied",
+        "Ravichandra Addanki",
+        "Axel Sauer",
+        "Dustin Podell",
+        "Robin Rombach"
+      ],
+      "abstract": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding. With this recipe, we train FLUNG 8B with variational flow matching on roughly 1T text tokens and on open-source data only. In a controlled comparison at 1B scale, with identical data, tokenizer and training budget, the flow model keeps its quality under parallel decoding far better than discrete diffusion. Our 8B model is competitive with open-source discrete diffusion baselines in mathematical reasoning, code generation and instruction following, while preserving its quality under aggressive parallel decoding. Furthermore, it can be distilled to reach speed-ups of up to 13x compared to the full model. The aim of this work is to take language flow beyond the proof-of-concept stage and demonstrate that it is a viable option for general-purpose language modeling.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 2,
+        "organization": "Black Forest Labs"
+      },
+      "url": "https://arxiv.org/abs/2612.06003",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06003",
+      "topics": [
+        "Language Models",
+        "Reasoning"
+      ],
+      "score": 95,
+      "heuristicScore": 14.6,
+      "tier": "lead",
+      "why": "Matches Language Models and Reasoning · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.04123",
+      "title": "Variable-size Discovery and Representation of Atomic Propositions",
+      "authors": [
+        "Francesco Ortame",
+        "Roberto Navigli"
+      ],
+      "abstract": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors. We use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions. APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity. Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal. We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE.",
+      "categories": [],
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 9,
+        "comments": 2,
+        "organization": "Sapienza NLP, Sapienza University of Rome",
+        "githubRepo": "https://github.com/SapienzaNLP/APE"
+      },
+      "url": "https://arxiv.org/abs/2612.04123",
+      "pdfUrl": "https://arxiv.org/pdf/2612.04123",
+      "topics": [
+        "Evaluation"
+      ],
+      "score": 92,
+      "heuristicScore": 14,
+      "tier": "lead",
+      "why": "Matches Evaluation · 9 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.03276",
+      "title": "EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents",
+      "authors": [
+        "Zhifeng Gu",
+        "Ying Chen",
+        "Zhe Hu",
+        "Rui Jiang",
+        "Zhengjie Zhang",
+        "Lei Yi",
+        "Wenwei Zhang",
+        "Yixiao Ge",
+        "Bing Wang"
+      ],
+      "abstract": "As environments and task demands change, previously useful experience may become less effective, requiring embodied agents to continually evolve their stored experience. Experiences are inherently interdependent: revising one can alter when and how others apply, calling for experiences and their relations to evolve together. We present EmbodiEvo, a self-improvement framework that uses execution feedback to drive continual experience evolution. At its core is a Compositional Experience Graph that explicitly represents experiences and their relations. State-Grounded Experience Composition retrieves paths connecting current and target states, composing experiences from different tasks to guide execution in new tasks. Joint Experience Evolution uses execution trajectories and usage feedback to jointly plan updates to experiences and their relations while accounting for their dependencies. Extensive experiments demonstrate that EmbodiEvo continually improves held-out task success, outperforming the strongest baselines by 9.0%, 5.7%, and 10.0% on EB-Habitat, EB-ALFRED, and EmbodiedCLBench benchmarks, respectively.",
+      "categories": [],
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 2,
+        "organization": "xpeng-robotics"
+      },
+      "url": "https://arxiv.org/abs/2612.03276",
+      "pdfUrl": "https://arxiv.org/pdf/2612.03276",
+      "topics": [
+        "Agents",
+        "Evaluation"
+      ],
+      "score": 92,
+      "heuristicScore": 14,
+      "tier": "lead",
+      "why": "Matches Agents and Evaluation · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.06314",
+      "title": "ScaleTok: How Should Latent Token Budgets Scale for Diffusion Transformers?",
+      "authors": [
+        "Yusuf Dalva",
+        "Arpit Bansal",
+        "Ashwini Pokle",
+        "Peyman Milanfar",
+        "Mauricio Delbracio"
+      ],
+      "abstract": "Training generative vision models natively across multiple resolutions and aspect ratios is costly with standard patch-based tokenizers. The visual token count grows linearly with image area, while the cost of computing self-attention scores in a diffusion transformer (DiT) grows quadratically with token count. We introduce ScaleTok, a continuous visual tokenizer that decouples latent sequence length from the patch grid. Its Continuous Aspect-Aware Positional Embeddings (CAPE) crop a shared coordinate grid to each aspect ratio before interpolation, enabling us to compare fixed, square-root, and linear allocation while training a single tokenizer per configuration jointly across four ImageNet-1K geometries. To distinguish the capacity available inside the tokenizer from the visual budget passed to the generator, we vary the number of padded text positions while holding the class name and visual budget fixed. With a ViT-B/16 backbone, these additional positions improve reconstruction FID under fixed and square-root allocation at larger image sizes but worsen it under linear allocation, suggesting a register-like role when the visual budget is constrained. We show that the visual budget can grow with the square root of image area while retaining both reconstruction fidelity and generation quality. At 512x512 with 256 text-token positions, square-root allocation approaches linear reconstruction fidelity with half as many visual tokens and yields comparable generation FID at roughly half the estimated DiT-XL cost per denoising step.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 2,
+        "organization": "Google"
+      },
+      "url": "https://arxiv.org/abs/2612.06314",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06314",
+      "topics": [
+        "Language Models"
+      ],
+      "score": 92,
+      "heuristicScore": 14,
+      "tier": "lead",
+      "why": "Matches Language Models · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.04936",
+      "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
+      "authors": [
+        "Xiaohe Bo",
+        "Ruifeng Hu",
+        "Jianxun Lian",
+        "Haotian Li",
+        "Ji Zhu",
+        "Hao Liao",
+        "Xu Chen"
+      ],
+      "abstract": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also make it difficult for researchers to assess progress, scrutinize evidence, and intervene effectively. To address these challenges, we propose three core principles for Trustworthy Auto-Research: Self-Improvement, Auditability, and Human Agency. Guided by these principles, we introduce Copanion, an AI research agent that combines autonomous exploration with effective, intermittent human participation. Copanion integrates experience-driven method evolution, structured evidence contracts, and interactive Generative-UI Reports, alongside proactive and reactive human steering and budget-aware execution. Across open-ended scientific research, ML engineering, and LLM post-training tasks, Copanion improves paper-review scores by 7.0% over the strongest baseline, develops recommender models surpassing human-designed SOTA and Codex-developed methods, and achieves 25% higher reasoning accuracy than Codex on post-training. Evidence audits show greater artifact completeness with 51.7% fewer file reads per claim than the best baseline, while case studies demonstrate how human steering corrects goal drift and renews stalled exploration. Copanion provides a practical foundation for trustworthy autonomous research, uniting sustained scientific progress with auditable evidence and human agency.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2
+      },
+      "url": "https://arxiv.org/abs/2612.04936",
+      "pdfUrl": "https://arxiv.org/pdf/2612.04936",
+      "topics": [
+        "Agents",
+        "Reasoning",
+        "Language Models"
+      ],
+      "score": 92,
+      "heuristicScore": 14,
+      "tier": "lead",
+      "why": "Matches Agents and Reasoning · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.05048",
+      "title": "Native Draft Architectures for Speculative Decoding in the Coding Era",
+      "authors": [
+        "Haoyang Su",
+        "Weiran Huang"
+      ],
+      "abstract": "Modern AI increasingly relies on language model agents that solve tasks by iteratively generating and editing code. Repeatedly producing long code blocks makes token-by-token decoding a major latency bottleneck. Speculative decoding accelerates generation while preserving model outputs by combining a fast draft model with parallel target verification. Unlike natural language, executable code consists largely of predictable syntax and repeated identifiers broken by occasional branching points. However, existing speculative decoding methods fail to exploit the distinct structure of code. Learned drafters rely on stateless Transformer blocks designed for single-step text prediction, while retrieval methods stop at exact substring copies. We introduce Spancast, a native non-Transformer draft architecture with Masked Parallel Tree Decoding. Spancast replaces Transformer layers with Grouped State Channel for stateful recurrence across tokens and Null-Key Attention to skip the prefix via a zero-value key. Masked Parallel Tree Decoding drafts spans in parallel and expands likely branches in constant steps. Spancast surpasses existing learned and retrieval baselines in average acceptance length, lowers inter-token latency across target models, and transfers zero-shot to unseen target models.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 1,
+        "githubRepo": "https://github.com/Hoyant-Su/Spancast"
+      },
+      "url": "https://arxiv.org/abs/2612.05048",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05048",
+      "topics": [
+        "Efficiency",
+        "Language Models",
+        "Agents"
+      ],
+      "score": 92,
+      "heuristicScore": 14,
+      "tier": "lead",
+      "why": "Matches Efficiency and Language Models · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.05654",
+      "title": "TensorLean: Formal Verification of Production GPU Kernels",
+      "authors": [
+        "Wei Qiang",
+        "Ganxiang Yang",
+        "Yi Rong",
+        "Ronghui Gu"
+      ],
+      "abstract": "GPU kernels are the computational core of modern AI, yet a single correctness bug can silently corrupt frontier models and ML frameworks, putting training and inference at risk. Formal verification promises correctness across all inputs, launch configurations, and schedules, but it has never reached production GPU kernels. We present TensorLean, the first framework to formally verify production GPU kernels. To reduce manual effort, TensorLean verifies the kernel's compiled PTX against tensor-level specifications that can be shared across kernels and their thousands of instances. Given the kernel's PTX, TensorLean builds a symbolic happens-before graph over formalized PTX semantics to capture all valid inputs, launch configurations, and concurrent schedules in a single run. On this graph, it first verifies data-race freedom and termination, thereby reducing concurrent executions to finite, sequential ones. It then uses a push/pull model to compute PTX memory updates and proves their functional correctness against the specification over reals with SMT solvers. Finally, TensorLean extends the correctness guarantee to the kernel's actual floating-point PTX via inductive round-off bound inference. For scalability, TensorLean further automatically infers tile-loop invariants and decomposes proof goals via user-provided assertion hints. We mechanize the PTX semantics and soundness proofs in Lean 4 and evaluate TensorLean on 2,078 kernel instances covering all 143 kernels in FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel. It proves 1,180 instances correct and uncovers 66 unique, previously unknown correctness bugs in 888 of the remaining instances, all reported to developers.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 11,
+        "comments": 2,
+        "organization": "Columbia University",
+        "githubRepo": "https://github.com/TensorLean/TensorLean"
+      },
+      "url": "https://arxiv.org/abs/2612.05654",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05654",
+      "topics": [],
+      "score": 90,
+      "heuristicScore": 13.8,
+      "tier": "lead",
+      "why": "11 upvotes on Hugging Face."
+    },
+    {
+      "id": "2611.36740",
+      "title": "Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex",
+      "authors": [
+        "Abdulkadir Gokce",
+        "Yingtian Tang",
+        "Martin Schrimpf"
+      ],
+      "abstract": "Task-optimized neural networks are the leading in-silico models of sensory cortex, yet the field lacks a unified understanding of which modeling choices drive improved brain alignment. Prior NeuroAI work is fragmented across datasets and modalities, making it difficult to determine robust scaling trends. Here, we systematically investigate the scaling laws of model-to-brain alignment across 8 neural datasets (spanning electrophysiology, fMRI, EEG, and MEG) and over 600 models with diverse architectures and pretraining configurations. We report three scaling trends: (1) Pretraining saturation: Alignment improves with pretraining compute and data scale but saturates across all recording modalities. (2) Complementary fine-tuning: Hybrid task & neural data optimization yields consistent improvements in alignment that generalize across datasets and modalities. (3) Mapping scaling: Increasing the number of neural samples to fit model-to-brain mappings yields log-linear gains with the largest impact on alignment. Finally, we propose a novel subject-shared cross-attention mapping which drastically reduces parameter count and improves alignment. Taken together, these results establish multimodal scaling laws that guide resource allocation for next-generation brain models.",
+      "categories": [],
+      "publishedAt": "2026-11-27T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 0,
+        "comments": 1,
+        "organization": "EPFL NeuroAI Lab",
+        "githubRepo": "https://github.com/epflneuroailab/multimodal-brain-scaling"
+      },
+      "url": "https://arxiv.org/abs/2611.36740",
+      "pdfUrl": "https://arxiv.org/pdf/2611.36740",
+      "topics": [
+        "Language Models",
+        "Multimodal & Vision",
+        "Alignment & Safety"
+      ],
+      "score": 86,
+      "heuristicScore": 13.2,
+      "tier": "notable",
+      "why": "Matches Language Models and Multimodal & Vision · 0 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.06302",
+      "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+      "authors": [
+        "Maya Vishnevsky",
+        "Shelly Golan",
+        "Guy Ohayon",
+        "Daniel Cohen-Or",
+        "Or Patashnik"
+      ],
+      "abstract": "Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a diffusion model to generate highly creative image samples that extend beyond its initial output distribution. This is achieved by rewarding the model for generating images that are perceptually distant from its original outputs, using a distance function derived from the model itself. At the same time, we keep its distribution close to the pre-trained one through a KL penalty. Despite using no external supervision or reward functions, our model preserves the pre-trained model's image quality while producing highly novel samples. We further show that existing reinforcement-learning methods for diffusion-model post-training can fine-tune such models directly, as they optimize KL-regularized reward objectives of the same form. These off-the-shelf methods can therefore use the model's own novelty signal to amplify its creative capacity, making the process self-reinforcing. We demonstrate our method across settings ranging from a simple two-dimensional distribution and unconditional MNIST generation to a large-scale text-to-image model. Across these domains, the fine-tuned models produce outputs that depart from the typical generations of their pretrained counterparts while preserving coherent structure. The resulting models generate such outputs through standard sampling, eliminating the need for per-sample optimization or specialized inference-time steering.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 5,
+        "comments": 3,
+        "organization": "Tel Aviv University"
+      },
+      "url": "https://arxiv.org/abs/2612.06302",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06302",
+      "topics": [
+        "Reinforcement Learning",
+        "Multimodal & Vision"
+      ],
+      "score": 84,
+      "heuristicScore": 12.8,
+      "tier": "notable",
+      "why": "Matches Reinforcement Learning and Multimodal & Vision · 5 upvotes on Hugging Face."
+    },
+    {
+      "id": "2611.32562",
+      "title": "Sol^{3}: Accelerating Video Diffusion for Free via Hierarchical Sparse Attention Routing",
+      "authors": [
+        "Guoxin Fan",
+        "Weilun Feng",
+        "Chuanguang Yang",
+        "Mingqiang Wu",
+        "Xiaokun Liu",
+        "Jitao Lu",
+        "Zhulin An",
+        "Libo Huang",
+        "Boyu Diao",
+        "Di Gao",
+        "Yongjun Xu"
+      ],
+      "abstract": "Sol-Attn (Sparsifying online attention) combines sparse exact computation with low-cost representative approximation to accelerate training-free inference in diffusion video models. However, intra-block attention can focus on only a few tokens. While preserving these key interactions exactly, the block-level decision incurs the cost of evaluating many low-response members. We propose Sol^{3}, a training-free hierarchical sparse attention method that further refines how exact computations are allocated. First, we introduce Gaussian-guided hierarchical routing, which determines the scope of exact computation step by step, from blocks to tokens, using statistical thresholds at each level. Only a subset of members within Mixed blocks that require refinement is selected for exact computation, while representative terms approximate the remaining members. We further design heterogeneous routing statistics that combine block-center correlations with variations in Key and Value within blocks to identify blocks that are difficult to approximate. Among these Mixed blocks, we uniformly compare raw token relevance to select members requiring exact computation. Experiments on video generation, audio-video co-generation, and world simulation tasks demonstrate that Sol^{3} achieves 86% attention sparsity and delivers a 3.07times attention speedup while preserving quality. Our code is available at https://github.com/FofGofx/sol3.",
+      "categories": [],
+      "publishedAt": "2026-11-24T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 2,
+        "organization": "Institute of Computing Technology",
+        "githubRepo": "https://github.com/FofGofx/sol3"
+      },
+      "url": "https://arxiv.org/abs/2611.32562",
+      "pdfUrl": "https://arxiv.org/pdf/2611.32562",
+      "topics": [
+        "Multimodal & Vision"
+      ],
+      "score": 81,
+      "heuristicScore": 12.4,
+      "tier": "notable",
+      "why": "Matches Multimodal & Vision · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.02599",
+      "title": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
+      "authors": [
+        "Nicolás Ugrinovic",
+        "Xiaoxuan Ma",
+        "Takaaki Shiratori",
+        "Kris Kitani"
+      ],
+      "abstract": "Reconstructing an outdoor driving scene requires assembling partially observed buildings, vehicles, and street objects into a coherent 3D world. We propose ARC3D, in which an LLM agent reconstructs such scenes from multi-view video and LiDAR as scene models that are complete, with geometry extending beyond the visible surfaces, and decomposable into separate object instances. Our key contribution is an agentic harness (i.e. a controller) that runs an LLM agent in a build-audit-fix loop, using a toolkit of predefined tools and a parametric scene representation, in which each object is described by a specification: a short list of values that determine its shape and placement. To build the scene, the agent measures each object with these tools (e.g. a vehicle's height from LiDAR) and writes the values into its specification, which a deterministic builder converts into a separate mesh. Because each mesh is generated in full from these values rather than fitted to the visible surfaces, it includes unobserved parts (e.g. building's roof and rear). The scene is then audited by explicit checks that detect physical errors, such as floating vehicles, and mismatches with the input frames. Finally, the agent fixes the failing objects by adjusting their specifications, and the loop repeats until all checks are passed or an iteration budget is exhausted. This results in scene models that are complete and decomposable. To evaluate completeness despite the lack of complete geometric ground truth, we augment nuScenes and KITTI-360 with building layouts from open map data. Experiments on these datasets and SS3DM show that ARC3D recovers more complete geometry than existing reconstruction methods and, compared to a general-purpose coding agent, places objects more plausibly and aligns better with the input frames. Project page: https://nicolasugrinovic.github.io/ARC3D/",
+      "categories": [],
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 2,
+        "organization": "Carnegie Mellon University School of Computer Science",
+        "githubRepo": "https://github.com/nicolasugrinovic/ARC3D"
+      },
+      "url": "https://arxiv.org/abs/2612.02599",
+      "pdfUrl": "https://arxiv.org/pdf/2612.02599",
+      "topics": [
+        "Agents",
+        "Language Models"
+      ],
+      "score": 78,
+      "heuristicScore": 12,
+      "tier": "notable",
+      "why": "Matches Agents and Language Models · 1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.02323",
+      "title": "A transductive framework for boosting zero-shot out-of-distribution detection",
+      "authors": [
+        "Matheus V. Todescato",
+        "Galadrielle Humblot-Renaux",
+        "Thomas B. Moeslund",
+        "Joel L. Carbonera"
+      ],
+      "abstract": "Zero-shot image classification approaches based on vision-language models (VLMs) typically follow the inductive inference paradigm, treating test samples independently. To compensate for the lack of labeled data, a growing body of work instead leverages information from the entire unlabeled test set to improve predictive performance - this is known as transduction. However, existing zero-shot transductive approaches such as GTA-CLIP, ADAPT, and ZLaP were developed under the closed-set assumption that all test samples belong to a known class. This work is the first to consider the more challenging yet more realistic scenario in which zero-shot transductive inference is performed in an open-set setting, with out-of-distribution (OOD) samples contaminating the test set. We investigate the open-set robustness of transductive classifiers, revealing large performance differences. Since no existing approach provides an explicit OOD detection mechanism, we propose TACO (Transductive Anchor-based CLIP for OOD detection), a versatile framework that can be integrated with existing transductive classifiers. TACO consistently boosts OOD detection performance by a large margin, especially when committing to a specific detection threshold. We validate TACO across a wide range of benchmarks, showing the strong potential of transductive OOD detection. Code is available at github.com/mvtodescato/TACO.",
+      "categories": [],
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 0,
+        "comments": 2,
+        "organization": "Visual Analysis and Perception Lab, Aalborg University",
+        "githubRepo": "https://github.com/mvtodescato/TACO"
+      },
+      "url": "https://arxiv.org/abs/2612.02323",
+      "pdfUrl": "https://arxiv.org/pdf/2612.02323",
+      "topics": [
+        "Robustness & Continual Learning",
+        "Multimodal & Vision",
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 78,
+      "heuristicScore": 12,
+      "tier": "notable",
+      "why": "Matches Robustness & Continual Learning and Multimodal & Vision · 0 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.05100",
+      "title": "From Intervention to Skill: Evolving Small--large Language Model Collaboration",
+      "authors": [
+        "Zhenning Shi",
+        "Ran Wei",
+        "Ning Song",
+        "Yongqi Li"
+      ],
+      "abstract": "Small--large language model collaboration improves inference efficiency by assigning routine decisions to a smaller model and invoking a stronger model when additional capability is needed. Existing approaches primarily optimize this allocation for the current interaction, leaving the value of a large-model intervention largely transient. We study whether past interventions can instead enable collaboration to evolve. We introduce Intervention-to-Skill (I2S), which converts execution-supported large-model interventions into reusable skills. I2S localizes the decision opportunity at which stronger assistance is requested, grounds its effect in environment feedback, and uses trajectory context to identify a reusable procedural residual. The resulting skills persist across tasks and evolve with new evidence, allowing the effective small-model policy to improve while both acting models remain fixed. Across ALFWorld, WebShop, and ScienceWorld with Qwen3-8B paired with Qwen3-32B, DeepSeek-V4-Flash, and Gemini-2.5-Flash, I2S consistently improves task quality over strong routing and skill-based baselines. Compared with SkillGen, task-quality gains reach 27.1 score points and weighted token usage is reduced by up to 63.2%. As skills accumulate, task quality increases while large-model involvement decreases, and acquired skills are repeatedly reused in later small-model decisions. These results establish small--large collaboration as a cumulative adaptation process in which previous assistance reshapes the future division of labor between models.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "organization": "ModalityDance",
+        "githubRepo": "https://github.com/ModalityDance/I2S"
+      },
+      "url": "https://arxiv.org/abs/2612.05100",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05100",
+      "topics": [
+        "Language Models"
+      ],
+      "score": 77,
+      "heuristicScore": 11.8,
+      "tier": "notable",
+      "why": "Matches Language Models · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.05410",
+      "title": "Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech",
+      "authors": [
+        "Bagzhan Karl"
+      ],
+      "abstract": "Most text-to-speech systems are trained on read speech and sound like it: even, clean and a little too perfect. People talking to each other pause, hesitate, speed up and change pitch, and these habits are learned most easily from conversation, which rarely comes with transcripts. We present Caesura, an English text-to-speech model built in two stages. First, a 515M speech language model is pretrained without any text on about 96k hours of conversational speech, as Mimi codec tokens. Second, the same model is taught to read: the script, a voice prompt and an optional turn of the other speaker are placed before the target speech in one sequence, and the model is fine-tuned on 7,053 hours of transcribed speech. New inputs start at zero, so fine-tuning begins exactly from the pretrained model. With equal reading budgets, starting from the pretrained model gives a validation loss 0.19 nats lower on the first codebook and 0.86 nats lower on the acoustic codebooks than starting from scratch, and predicted naturalness (UTMOS) 0.9 higher, although single takes are not read more accurately. We find that text normalisation, not phoneme input or model changes, fixes most reading errors on hard words; that the model reads with a tempo close to real speech and adds fillers on its own; and that the voice prompt is used strongly while the other speaker's turn is hardly used, so the reply does not yet take its manner from it. A manner level from calm to lively, with guidance at inference, sets how many fillers the model adds. On a 30-text comparison set, with the best of five takes chosen by a different recogniser than the scoring one and no manner level, Caesura reaches a word error rate of 0.016 (0.025 with a single take), against 0.014 and 0.002 for single takes of two commercial systems, at the same speaking rate. Code and weights are released under Apache-2.0.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "organization": "Manifestro",
+        "githubRepo": "https://github.com/Manifestro/caesura"
+      },
+      "url": "https://arxiv.org/abs/2612.05410",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05410",
+      "topics": [
+        "Language Models"
+      ],
+      "score": 77,
+      "heuristicScore": 11.8,
+      "tier": "notable",
+      "why": "Matches Language Models · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.04759",
+      "title": "Nostos: Towards Place Permanence in Interactive World Generation",
+      "authors": [
+        "Guoxi Huang"
+      ],
+      "abstract": "When a user explores an interactive video world and returns to an earlier viewpoint, the surrounding scene should still be there even as characters and vehicles move on. Current streaming world models lack this place permanence: even with a full lifelong key-value (KV) cache, past tokens remain in their original camera views, so the scene drifts upon return. We present Nostos, a view-aligned projective memory for streaming video diffusion transformers (DiTs) that adds only 0.115% trainable parameters without modifying the backbone or its KV cache. At each segment, Nostos retrieves recent and long-lag past views by 3D frustum overlap, warps them into the live camera in pixel space, and re-encodes them with causal reliability cues. Simply injecting warped views would drag moving subjects back to past poses. Instead, a reader trained on causal past prefixes uses a static-surface prior and Null-slotted cross-attention to reuse static structure and keep foreground actors coherent and moving. Conditioning only the high-noise denoising steps anchors coarse 3D layout, while unconditioned low-noise steps avoid blurring fine texture under monocular warp errors. Nostos raises revisit background PSNR over native Hy-Nomas from 10.78 to 16.46 dB on third-person game loops and 8.55 to 14.46 dB in CARLA, and lifts held-out first-person endpoint PSNR from 9.72 to 13.67 dB. Across these benchmarks, it also outperforms Matrix-Game 3.5, Memorizon, and SANA-WM in revisit fidelity, even when they receive the initial frame on text-only prompts, and generalizes to single-image-initialized worlds.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "githubRepo": "https://github.com/BinCVER/nostos"
+      },
+      "url": "https://arxiv.org/abs/2612.04759",
+      "pdfUrl": "https://arxiv.org/pdf/2612.04759",
+      "topics": [
+        "Language Models",
+        "Multimodal & Vision",
+        "Evaluation",
+        "Efficiency"
+      ],
+      "score": 76,
+      "heuristicScore": 11.6,
+      "tier": "notable",
+      "why": "Matches Language Models and Multimodal & Vision · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.02295",
+      "title": "SkillVec: Extracting Composable Skills via Weight-Space Editing",
+      "authors": [
+        "Rituraj Sharma",
+        "Noah Provenzano",
+        "Tu Vu"
+      ],
+      "abstract": "General-purpose LLM agents are increasingly expected to perform complex tasks that necessitate combining multiple specialized capabilities, which may be learned independently. While parameter-efficient adaptation methods such as LoRA offer a practical way to internalize individual skills as lightweight parameter updates, these adapters are not necessarily composable---directly combining them often suffers from negative interference. We introduce SkillVec, a method for extracting skill representations from independently trained LoRA adapters that naturally support composition. Our approach exploits the asymmetric structure of LoRA weight updates to remove sensitivity to common input directions and, when multiple training runs are available, preserve output directions that are consistently learned across these runs. Each skill vector is extracted independently and can be combined with others through simple addition without further training or coordination. We evaluate the effectiveness of SkillVec by composing a set of six diverse skills across six open-weight language models. SkillVec attains an average score of 70.5%, outperforming the strongest evaluated model merging baseline by 9.2 points while retaining approximately 96% of the base models' original performance on general knowledge and reasoning benchmarks. Furthermore, we demonstrate that independently trained telecom-support and multilingual skills can cooperate within a joint task (i.e., operating telecom tools and communicating in a specific language), achieving higher joint success than both merging baselines and joint multitask training across the base models we evaluate on.",
+      "categories": [],
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 2,
+        "organization": "Virginia Polytechnic Institute and State University",
+        "githubRepo": "https://github.com/Rituraj003/SkillVec"
+      },
+      "url": "https://arxiv.org/abs/2612.02295",
+      "pdfUrl": "https://arxiv.org/pdf/2612.02295",
+      "topics": [
+        "Language Models",
+        "Reasoning",
+        "Agents",
+        "Evaluation"
+      ],
+      "score": 73,
+      "heuristicScore": 11.2,
+      "tier": "notable",
+      "why": "Matches Language Models and Reasoning · 1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.02329",
+      "title": "PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation",
+      "authors": [
+        "Binzhu Xie",
+        "Sicheng Zhang",
+        "Hao Xu",
+        "Donghao Zhou",
+        "Muzammal Naseer",
+        "Pheng-Ann Heng",
+        "Shi Qiu"
+      ],
+      "abstract": "Video generation models synthesize visually plausible hand--object interactions, yet visual plausibility does not imply physical validity. How an object is manipulated by a hand depends on both the object's physical properties and the way the hand interacts with it. The same hand action can produce different object responses under different physical conditions. The challenge is therefore to generate hand actions and object responses that are consistent with each other and with the specified physical conditions. We propose PhysGenHOI, a framework that generates hand--object interaction videos aligned with the physical condition. Specifically, we introduce explicit physical reasoning to generate a physics program and verify it in simulation. In addition, we retrieve a hand motion according to the interaction type and fit it to the object, ensuring the coordination between the hand action and the simulated response. The simulated object response and fitted hand motion together form PhysState, which conditions a pretrained video model. Moreover, we apply a dedicated physics-reward optimization to encourage the generated hand and object motions to follow PhysState while maintaining background consistency. Experiments on 300 configurations spanning physical quantities of mass, mass distribution, friction, restitution, torque, and fragility show improved physical consistency and visual realism over state-of-the-art baselines. PhysGenHOI also generates frame-aligned human--robot video pairs in a pick-and-place case, demonstrating potential use in scalable robot learning. Project page: https://binzhuxie.github.io/PhysGenHOI/.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 2,
+        "organization": "The Chinese University of Hong Kong"
+      },
+      "url": "https://arxiv.org/abs/2612.02329",
+      "pdfUrl": "https://arxiv.org/pdf/2612.02329",
+      "topics": [
+        "Multimodal & Vision",
+        "Reasoning"
+      ],
+      "score": 73,
+      "heuristicScore": 11.2,
+      "tier": "notable",
+      "why": "Matches Multimodal & Vision and Reasoning · 1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2611.25460",
+      "title": "LoongForge-Embodied: A Unified Framework for Training Heterogeneous Embodied Models",
+      "authors": [
+        "LoongForge Team"
+      ],
+      "abstract": "Training Vision-Language-Action (VLA) models and World-Action Models (WAMs) is computationally expensive, while their heterogeneous architectures and fragmented training stacks make system optimizations difficult to reuse across models. To address these challenges, we present LoongForge-Embodied, a native-PyTorch framework that unifies and accelerates the training of heterogeneous embodied models. At its core, LoongForge-Embodied introduces a common abstraction layer that decouples model-specific implementations from shared training infrastructure, enabling cross-model reuse without constraining individual architectures or execution requirements. Buildingon this unified infrastructure, the framework combines reusable acceleration mechanisms with model-specific and hardware-aware optimization strategies across computation, execution, memory, data I/O, and distributed communication, including FP8-based communication optimizations for DDP and FSDP. Beyond training acceleration, LoongForge-Embodied integrates a unified data infrastructure with a pipeline for synthesizing robot data from egocentric data, and an efficient evaluation framework that supports concurrency and optimized computation in simulator. Experiments across representative VLA and WAM models demonstrate 1.47x-4.38x end-to-end training throughput improvements over their corresponding open-source baselines, as well as 4.1x-23.2x faster evaluation under the same protocols.",
+      "categories": [],
+      "publishedAt": "2026-11-19T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 2,
+        "organization": "LoongForge"
+      },
+      "url": "https://arxiv.org/abs/2611.25460",
+      "pdfUrl": "https://arxiv.org/pdf/2611.25460",
+      "topics": [
+        "Multimodal & Vision",
+        "Evaluation"
+      ],
+      "score": 72,
+      "heuristicScore": 11,
+      "tier": "notable",
+      "why": "Matches Multimodal & Vision and Evaluation · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.05462",
+      "title": "A Ground-Truth Lab Dataset for Testing How TLS Scanners Report ML-KEM Key Exchange",
+      "authors": [
+        "Georgios Feretzakis",
+        "Alexandros Papaspyridis"
+      ],
+      "abstract": "Organisations migrating to post-quantum cryptography use TLS scanners to check whether their servers negotiate hybrid or post-quantum key exchange, but the scanners are rarely tested against servers whose behaviour is known. We present a small regression dataset: twelve lab endpoints (nginx with OpenSSL 3.5) whose behaviour labels were confirmed by two capture parsers and, where possible, two client implementations across six recorded runs (1,764 handshakes). We scored four open-source scanners in default invocation (sslscan 2.2.3, testssl.sh 3.2.5, SSLyze 6.1.0, pqaudit 0.2.0). After a disclosed scored pilot, the primary output mappings were frozen before the primary scored output was read, and all 27,387 TCP port 443 connections the scanners made in this primary experiment were captured; in a separate comparison, SSLyze 6.3.1 gave the same mapped answers as 6.1.0. On the capability and version questions, sslscan and testssl.sh gave no wrong scored answer; SSLyze 6.x does not test for ML-KEM groups, as its 7.0.0 release notes indicate; no scanner gave a false-positive answer on hybrid or pure ML-KEM support; pqaudit 0.2.0 could not complete certificate validation against the lab's private certificate authority. The captured traffic exposed malformed ClientHellos in sslscan and testssl.sh, both since fixed upstream. Rerunning the lab on sslscan 2.2.4 and pinned development snapshots of testssl.sh and SSLyze confirmed both fixes, and the tested SSLyze snapshot correctly answered the nine strict-policy cells on which SSLyze 6.1.0 and 6.3.1 had omitted ML-KEM groups; pqaudit 0.3.0, with and without its new CA option, gave 18 correct, 2 wrong and 16 abstained answers on the four accuracy questions, plus 12 descriptive-only cells. Data, code and evidence are released for byte-for-byte replay. The dataset is narrower than existing benchmarks and claims no priority.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 2,
+        "organization": "securagen.ai P.C.",
+        "githubRepo": "https://github.com/securagenai/pqc-tls-benchmark-dataset"
+      },
+      "url": "https://arxiv.org/abs/2612.05462",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05462",
+      "topics": [
+        "Data",
+        "Evaluation"
+      ],
+      "score": 67,
+      "heuristicScore": 10.2,
+      "tier": "notable",
+      "why": "Matches Data and Evaluation · 1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.03699",
+      "title": "Beyond Correspondence: Cross-View Robot State Geometric Similarity from VGGT-Ω",
+      "authors": [
+        "Tsun-Yi Yang",
+        "Ishan Khatri",
+        "Michael Arthur Leopold Pearce",
+        "Jarrod Lewis Williams",
+        "Thomas J. Cashman"
+      ],
+      "abstract": "In robotic manipulation, task success often hinges on fine-grained geometric detail, which motivates a consistency measure that is invariant to viewpoint and imaging conditions yet sensitive to changes in scene configuration, object pose, and contact state. A straightforward strategy is to compute consistency from learned depth or dense correspondence maps. However, because these are aggregated over the whole image without isolating an object of interest, fine foreground detail is diluted and static backgrounds inflate the score. We observe that pretrained VGGT-Ω features contain strong evidence of geometric consistency or the lack thereof, particularly for dynamic objects such as robots, allowing us to learn geometric-state similarity with only lightweight supervision. Thus we propose learned perceptual geometric-state similarity (LPEGS), a compact comparator that extracts salient information from frozen VGGT-Ω features. Controlled experiments on synthetic data characterize the sensitivity of LPEGS to physical changes with controlled viewpoint and lighting variation. LPEGS transfers zero-shot across robot recordings, camera viewpoints, and scene appearances, and generalizes beyond rigid object manipulation. These results show that pretrained geometric transformers encode features suited to geometric consistency, and that our lightweight, learned feature selector can successfully isolate them.",
+      "categories": [],
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "organization": "Graphcore",
+        "githubRepo": "https://github.com/shamangary/lpegs"
+      },
+      "url": "https://arxiv.org/abs/2612.03699",
+      "pdfUrl": "https://arxiv.org/pdf/2612.03699",
+      "topics": [
+        "Language Models",
+        "Data"
+      ],
+      "score": 63,
+      "heuristicScore": 9.6,
+      "tier": "notable",
+      "why": "Matches Language Models and Data · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.05855",
+      "title": "PunctumOmni: An Evidence-Centric Audiovisual Question Answering Dataset for Temporally Grounded Omni-MLLMs",
+      "authors": [
+        "Abduljalil Radman",
+        "Iram Fatima Aulakh",
+        "Ines Riahi",
+        "Zixin Guo",
+        "Jorma Laaksonen"
+      ],
+      "abstract": "Correct answers alone do not establish whether omni-modal large language models (omni-MLLMs) identify the audiovisual evidence supporting their predictions. We introduce PunctumOmni, a dataset constructed entirely with open-weight models that provides explicit supervision for temporal evidence grounding and answer prediction, together with PunctumOmni-Bench, a human-reviewed benchmark that jointly challenges both capabilities. Using the PunctumOmni dataset, we also develop PunctumOmni models through supervised fine-tuning (SFT) of Qwen2.5-Omni, Qwen3-Omni, and MiniCPM-o-4.5, and reinforcement learning (RL) of Qwen2.5-Omni, improving temporal evidence grounding and joint answer--evidence performance. On PunctumOmni-Bench, our Qwen2.5-Omni-based PunctumOmni model trained with SFT followed by RL achieves 38.02% mIoU, improving temporal evidence grounding by 29.93 percentage points over the base model and surpassing Gemini-2.5-Pro and Gemini-3.5-Flash by 13.41 and 5.27 percentage points, respectively. Extensive evaluations on external benchmarks demonstrate temporal grounding transfer and gains in answer accuracy. PunctumOmni-Bench remains challenging, with the best evaluated model achieving only 38.02% mIoU.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 0,
+        "comments": 2,
+        "githubRepo": "https://github.com/abdurad/PunctumOmni"
+      },
+      "url": "https://arxiv.org/abs/2612.05855",
+      "pdfUrl": "https://arxiv.org/pdf/2612.05855",
+      "topics": [
+        "Data",
+        "Language Models",
+        "Reinforcement Learning",
+        "Evaluation"
+      ],
+      "score": 60,
+      "heuristicScore": 9.2,
+      "tier": "notable",
+      "why": "Matches Data and Language Models · 0 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.06280",
+      "title": "IPE: Inverse Physics Engine for Video",
+      "authors": [
+        "Nuo Chen",
+        "Bangya Liu",
+        "Jian Zhang",
+        "Guandao Yang",
+        "Wuyang Chen",
+        "Atlas Wang",
+        "Leonidas Guibas",
+        "Gordon Wetzstein",
+        "Zhiwen Fan"
+      ],
+      "abstract": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to each scene. While static visual cues merely bound an attribute within a plausible interval, pinpointing its exact value requires analyzing how that attribute shapes object dynamics across frames. Accordingly, IPE formulates estimation via Bayesian fusion in a shared latent space, computing the per-cell product of an appearance prior and a kinematic likelihood to yield a dense posterior. To ensure the kinematic likelihood extracts physical properties exclusively from motion, we introduce counterfactual mid-training, which adapts a pretrained video generator on counterfactual groups of simulated clips sharing an identical initial frame while varying a single attribute. Because both the appearance prior and the kinematic likelihood predict their own variance, the resulting posterior naturally weights each cue by its precision and handles scenes both with and without physical interaction. IPE outperforms the strongest closed-source baseline GPT-6 Astra across most real-world video benchmarks.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "organization": "Physical Automation Intelligence Lab",
+        "githubRepo": "https://github.com/phai-lab/IPE"
+      },
+      "url": "https://arxiv.org/abs/2612.06280",
+      "pdfUrl": "https://arxiv.org/pdf/2612.06280",
+      "topics": [
+        "Evaluation"
+      ],
+      "score": 58,
+      "heuristicScore": 8.8,
+      "tier": "radar",
+      "why": "Matches Evaluation · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.03578",
+      "title": "Complete3D: Unified 3D Scene Reconstruction and Completion",
+      "authors": [
+        "Zirui Wang",
+        "Weikai Huang",
+        "Jieyu Zhang",
+        "Xiang Li",
+        "James M. Rehg",
+        "Zhongzheng Ren"
+      ],
+      "abstract": "Robot simulation and embodied AI require complete, faithful 3D environments, yet occlusions and limited viewpoint coverage leave real-world captures incomplete. Reconstruction methods recover observed surfaces but offer limited completion, while completion methods risk altering observed geometry. We present Complete3D, a unified framework for reconstruction and completion from captured or image-predicted point clouds, with optional posed images and layout guidance. Complete3D combines three innovations. First, it integrates spatially aligned multimodal evidence to distinguish observed surfaces, observed free space, and unknown regions. Second, decoded-space preservation objectives constrain structure, geometry, and appearance generation in observation-supported regions while allowing learned priors to complete unknown space, without additional inference-time optimization. Third, privileged teacher-student adaptation uses predictions from richer observations to train on sparse real captures without treating incomplete scans as complete ground truth. Using image-predicted point clouds, Complete3D reduces observed-region Chamfer distance relative to GenRecon by 22.6% on ScanNet++ and 44.4% on Replica, while increasing unobserved-region recall by 7.1 and 7.2 percentage points, respectively. By enabling point-goal navigation in completed scenes, Complete3D turns incomplete captures into functional simulation environments for embodied AI.",
+      "categories": [],
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "githubRepo": "https://github.com/Ziruiwang409/Complete3D"
+      },
+      "url": "https://arxiv.org/abs/2612.03578",
+      "pdfUrl": "https://arxiv.org/pdf/2612.03578",
+      "topics": [
+        "Multimodal & Vision"
+      ],
+      "score": 58,
+      "heuristicScore": 8.8,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2610.10703",
+      "title": "Seeing Through the Glare: A Multi-Source Benchmark and Ocular-Adaptive Pixel MeanFlow for Eyeglass Reflection Removal",
+      "authors": [
+        "Tao Liu",
+        "Youwei Pang",
+        "Kailai Zhou",
+        "Jiaming Zuo",
+        "Hanqi Liu",
+        "Wei Ji",
+        "Peng-Tao Jiang",
+        "Xiaofeng Liu",
+        "Weisi Lin",
+        "Xiaoqi Zhao"
+      ],
+      "abstract": "Eyeglass reflection removal is important across smartphone imaging, video conferencing, and other face-centric visual applications. The task is challenging because reflections range from mild photometric contamination to severe ocular occlusion, requiring selective correction and plausible reconstruction without altering identity or natural appearance. Existing datasets cover limited reflection conditions, constraining generalization to complex real-world scenes and systematic evaluation. We introduce OcuBench, a multi-source benchmark comprising 10,280 controllable synthetic pairs, 732 real-input pseudo-pairs, and 458 independent real-world test images, supporting both paired evaluation and assessment beyond generated supervision. We further propose OcuFlow, an ocular-adaptive pixel MeanFlow (pMF) framework for efficient, detail-preserving restoration. It combines geometry-adaptive representation with one-step pMF to focus reconstruction on reflection-obscured ocular regions, together with native-resolution frequency-preserving synthesis to retain reliable observed details. Experiments across diverse reflection conditions demonstrate that OcuFlow achieves consistent advantages in reflection removal quality, ocular fidelity, and efficiency. In a blind user study, it receives 67.32% of selections, 6.2times the next-best share. The code and dataset will be released at https://github.com/NTU-AI4X/OcuFlow.",
+      "categories": [],
+      "publishedAt": "2026-11-21T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 0,
+        "comments": 2,
+        "githubRepo": "https://github.com/NTU-AI4X/OcuFlow"
+      },
+      "url": "https://arxiv.org/abs/2610.10703",
+      "pdfUrl": "https://arxiv.org/pdf/2610.10703",
+      "topics": [
+        "Evaluation",
+        "Data"
+      ],
+      "score": 58,
+      "heuristicScore": 8.8,
+      "tier": "radar",
+      "why": "Matches Evaluation and Data · 0 upvotes on Hugging Face."
+    },
+    {
+      "id": "2611.28177",
+      "title": "Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores",
+      "authors": [
+        "Willi Poh",
+        "Kevin Rösch",
+        "Christoph Stiller"
+      ],
+      "abstract": "In NAVSIMv1, the standard benchmark for end-to-end driving, 89.6% of the test scenes lie within 4m of a training scene. We show that this geographic overlap inflates the reported scores. We propose a geographically disjoint split of NAVSIMv1 and an evaluation that compares models trained on either split on the same scenes, which neither has seen in training. All sensor-based models we test, DiffusionDrive, Latent TransFuser, and DrivoR, lose 3.4 to 6.1 PDMS points on these scenes, mainly by leaving the road and coming close to other objects, against 1.5 points for a baseline without sensors. The loss concentrates where a training drive of the original split passed the same place. At all other places, models trained on the original split are no better than those trained on the geographic split. Models trained on the original split predict road geometry that no camera can see. The gap persists when the auxiliary map loss is removed, so the models memorize locations even without being supervised to. On nuScenes, the geographic split cuts SparseDrive's mapping accuracy by 59% and also degrades its planning. Driving scores on logged scenes thus partly measure how well a model remembers the test locations. We release the split to evaluate generalization to new places: https://github.com/w-poh/geosplit-navsim .",
+      "categories": [],
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 3,
+        "organization": "Karlsruhe Institute of Technology",
+        "githubRepo": "https://github.com/w-poh/geosplit-navsim"
+      },
+      "url": "https://arxiv.org/abs/2611.28177",
+      "pdfUrl": "https://arxiv.org/pdf/2611.28177",
+      "topics": [
+        "Evaluation"
+      ],
+      "score": 52,
+      "heuristicScore": 8,
+      "tier": "radar",
+      "why": "Matches Evaluation · 1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.03383",
+      "title": "D^2RO: Local-Global Dual-Relation Reading Order Prediction in End-to-End Document Layout Analysis",
+      "authors": [
+        "Jiyu Zhuang",
+        "Yongkun Du",
+        "Cheng Cui",
+        "Tingquan Gao",
+        "Changda Zhou",
+        "Xueqing Wang",
+        "Ting Sun",
+        "Yi Liu",
+        "Pinxuan Chen",
+        "Zhixian Li",
+        "Zhineng Chen"
+      ],
+      "abstract": "End-to-end document layout analysis jointly performs element localization and reading-order prediction (ROP) within a single forward pass and has attracted attention for its simplicity and efficiency. ROP, as a critical subtask, arranges layout elements into an intended sequence with human reading conventions. Existing methods model it in a single flat manner -- as one global permutation, or as a single global relative relation over all element pairs -- collapsing order evidence of different scopes onto one plane. However, reading order is not a single flat relation but a structured one spanning different scopes and semantic levels. We therefore rethink reading-order formulation in end-to-end layout analysis and characterize it hierarchically with two relations -- a local direct-successor and a global relative relation -- capturing local step-by-step continuity and global overall ordering, and thread this local-global dual-relation principle through task formulation, model architecture, and decoding. Building on this, we propose D^2RO, a hierarchical dual-relation framework on a purely visual, query-based analyzer: it jointly predicts both relations from shared element queries and coordinates local paths with global order via a Successor-to-Relative (S2R) module, while a four-point box supports relation reasoning under real-world distortions. Across one original and five real-world scenarios, three difficulty levels, and four recognition backends, D^2RO consistently attains the lowest reading-order Edit Distance, with its advantage widening as complexity grows -- the Edit Distance reduction over the prior best method rising from 18.99% on Easy to 41.38% on Hard; it also adapts to diverse recognition models and improves their parsing performance.",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 2
+      },
+      "url": "https://arxiv.org/abs/2612.03383",
+      "pdfUrl": "https://arxiv.org/pdf/2612.03383",
+      "topics": [
+        "Reasoning"
+      ],
+      "score": 47,
+      "heuristicScore": 7.2,
+      "tier": "radar",
+      "why": "Matches Reasoning · 1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.04567",
+      "title": "SPRINT: Scalable Private Retrieval with Indexed Neighbor Trees",
+      "authors": [
+        "Xuefeng Xu",
+        "Graham Cormode",
+        "Hakan Ferhatosmanoglu"
+      ],
+      "abstract": "Vector search is a core operation in systems for recommendation and retrieval-augmented generation, but query embeddings can reveal sensitive information. Private vector search must hide not only the query itself but also the data-dependent search path, while keeping retrieval accurate and affordable at scale. Existing private vector search methods either incur high server-side computation, require many rounds of client-server interaction, or suffer from poor retrieval quality. We present SPRINT, a private-search framework that treats search as a sequence of fixed-size retrieval steps: the server privately returns candidates, while the client scores them and chooses what to explore next. This separation lets the client make query-dependent search decisions without exposing them to the server. SPRINT realizes this design with a balanced hierarchy whose levels can be retrieved independently using private information retrieval (PIR), with sibling vectors packed to reduce PIR work. The hierarchy supports progressive results and a tunable logarithmic number of rounds, while total server-side computation is sublinear in the database size, without an additional multiplicative dependence on the number of rounds. SPRINT also shares retrieved candidates across a batch of queries, reducing amortized server computation. Experiments on real-world datasets show significantly improved accuracy-efficiency trade-offs over existing methods and substantial benefits from batched query processing.",
+      "categories": [],
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 2,
+        "githubRepo": "https://github.com/xuefeng-xu/sprint"
+      },
+      "url": "https://arxiv.org/abs/2612.04567",
+      "pdfUrl": "https://arxiv.org/pdf/2612.04567",
+      "topics": [],
+      "score": 39,
+      "heuristicScore": 6,
+      "tier": "radar",
+      "why": "1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.02533",
+      "title": "A possible path towards intelligence",
+      "authors": [
+        "Carlo A. Trugenberger",
+        "Tobias Hartung",
+        "M. Cristina Diamantini",
+        "Karl Jansen"
+      ],
+      "abstract": "How neural architecture supports simultaneously coherent computation and associations between distant concepts remains an open question. We propose that one crucial ingredient of intelligence is a critical neural network, poised at a structural phase transition between an extremely recurrent (large-world) and a completely random (small world) architecture. We present a toy model of such a critical network and a biologically motivated information processing algorithm on it. We show that, in the critical region, the network self-organises as a random tiling of computational units of a characteristic scale, consisting of loop-rich regions combined with integrating long connections to distant regions. In this critical region, the spectral dimension of the network is in the range 2-2.22, corre- sponding to the measured diffusion dimension of the human connectome. We show that criticality leads to an optimal learning of both details and long-scale features and to a Lévy jump distribution between conceptually distant attractors in thinking, a feature we identify with the creativity of intelligent systems.",
+      "categories": [],
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 0,
+        "comments": 2
+      },
+      "url": "https://arxiv.org/abs/2612.02533",
+      "pdfUrl": "https://arxiv.org/pdf/2612.02533",
+      "topics": [],
+      "score": 20,
+      "heuristicScore": 3,
+      "tier": "radar",
+      "why": "0 upvotes on Hugging Face."
+    }
+  ],
+  "dispatches": [
+    {
+      "id": "90482f39a383",
+      "title": "Top 100 Papers of 2026 — NeurIPS 2026 Preview with alphaXiv",
+      "url": "https://latent.space/p/top_100_papers_of_2026_neurips_2026_preview_with_alphaxiv/",
+      "source": "Latent Space",
+      "kind": "newsletter",
+      "date": "2026-12-06T05:37:01.000Z",
+      "summary": "Which AI papers from 2026 are worth reading in full? We asked five people to bring one pick each. We got four papers. Daniel and swyx both picked Recursive Language Models. Explore all 100 papers in our 2026 Paper Index ( https://lspapers.netlify.app/ ..."
+    },
+    {
+      "id": "819f28e69b8a",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "source": "OpenAI",
+      "kind": "lab",
+      "date": "2026-12-05T09:00:00.000Z",
+      "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected."
+    },
+    {
+      "id": "f60278455815",
+      "title": "How to Peel with a Knife: Aligning Fine-Grained Manipulation with Human Preference",
+      "url": "https://bair.berkeley.edu/blog/2026/12/02/peel/",
+      "source": "BAIR",
+      "kind": "lab",
+      "date": "2026-12-02T09:00:00.000Z",
+      "summary": "Many essential robotic manipulation tasks – ranging from food preparation to surgery and craftsmanship – remain stubbornly out of reach for autonomous systems. What makes these tasks so difficult? Unlike standard operations (e.g. pick-and-place) where success is binary, tasks…"
+    }
+  ],
+  "topics": [
+    {
+      "name": "Language Models",
+      "count": 13
+    },
+    {
+      "name": "Evaluation",
+      "count": 9
+    },
+    {
+      "name": "Multimodal & Vision",
+      "count": 8
+    },
+    {
+      "name": "Agents",
+      "count": 5
+    },
+    {
+      "name": "Reasoning",
+      "count": 4
+    },
+    {
+      "name": "Data",
+      "count": 3
+    },
+    {
+      "name": "Efficiency",
+      "count": 2
+    },
+    {
+      "name": "Reinforcement Learning",
+      "count": 2
+    },
+    {
+      "name": "Interpretability",
+      "count": 1
+    },
+    {
+      "name": "Alignment & Safety",
+      "count": 1
+    },
+    {
+      "name": "Robustness & Continual Learning",
+      "count": 1
+    }
+  ],
+  "stats": {
+    "screened": 78,
+    "matched": 29,
+    "alreadyFeatured": 49,
+    "published": 29
+  }
+}
