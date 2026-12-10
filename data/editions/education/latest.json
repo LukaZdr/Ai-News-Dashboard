@@ -1,8 +1,8 @@
 {
   "edition": "education",
-  "date": "2026-12-09",
-  "number": 24,
-  "generatedAt": "2026-12-09T21:31:18.711Z",
+  "date": "2026-12-10",
+  "number": 25,
+  "generatedAt": "2026-12-10T23:19:00.855Z",
   "editor": {
     "mode": "heuristic",
     "note": "1 triage batch(es) failed; those papers are ranked heuristically. Editor’s note unavailable today."
@@ -10,178 +10,356 @@
   "lede": null,
   "readFirst": [
     {
-      "id": "2612.12297",
-      "why": "Matches Student Modelling and Learners & Classrooms.",
-      "takeaway": "Knowledge tracing typically models student learning from sequences of problems and correctness outcomes."
-    },
-    {
-      "id": "2612.12287",
+      "id": "2612.14193",
       "why": "Matches Tutoring Systems and Pedagogy & Alignment.",
-      "takeaway": "Large language models are increasingly adapted to serve as tutor models that provide guidance to students."
+      "takeaway": "Large language models for education are optimized to follow effective pedagogy: they scaffold student learning and help students evaluate and self-correct their reasoning, without giving direct answers."
     },
     {
-      "id": "2612.13392",
-      "why": "Matches Learners & Classrooms.",
-      "takeaway": "Recent multimodal large language models (MLLMs) can solve Olympiad-level reasoning problems from clean images yet struggle to read basic symbols and spatial relations in human-legible photographs."
+      "id": "2612.14610",
+      "why": "Matches Tutoring Systems and Learners & Classrooms.",
+      "takeaway": "Many students' blind trust in generative AI has raised concerns about over-reliance and cognitive offloading in AI-assisted learning."
+    },
+    {
+      "id": "2612.14109",
+      "why": "Matches Student Modelling and Learners & Classrooms.",
+      "takeaway": "Caregivers play an important role in middle school learning, yet learning analytics research has rarely examined how tutoring-system data should be represented when students and caregivers use the same information at home."
     }
   ],
   "papers": [
     {
-      "id": "2612.12297",
-      "title": "Behavior-Informed Student Modeling in Programming Practice",
+      "id": "2612.14193",
+      "title": "Optimizing Tutor LLMs for Pedagogy While Maintaining Student Engagement",
       "authors": [
-        "Griffin Pitts",
-        "Arjun Mamidala",
-        "Aum Pandya",
-        "Bita Akram"
+        "Xueyan Li",
+        "Jakub Macina",
+        "Jonas Geiping",
+        "Mrinmaya Sachan"
       ],
-      "abstract": "Knowledge tracing typically models student learning from sequences of problems and correctness outcomes. In programming practice, these interaction sequences can be supplemented with behavioral information such as submission timing and compile errors. We investigate whether incorporating behavioral information can improve Deep Knowledge Tracing (DKT) models. We compare two representations of programming behavior: Attempt-Level Signals, which summarize students' progress on the current problem and recent activity, and Sequential Behavior Patterns, which capture recurring within-problem behaviors across multiple submissions. Using data from 912 CS1 students across two semesters, we evaluate how each representation affects DKT performance. Attempt-Level Signals produced the largest improvement in next-attempt prediction and generalized across semesters. Sequential Behavior Patterns produced smaller overall gains but were more informative for predicting students' first compilable problem submission, while Attempt-Level Signals were more useful for subsequent submissions. These findings suggest that behavioral representations are useful at distinct points in students' problem-solving, motivating further study of behavioral signals for modeling and support.",
+      "abstract": "Large language models for education are optimized to follow effective pedagogy: they scaffold student learning and help students evaluate and self-correct their reasoning, without giving direct answers. These tutors are typically trained with supervised learning and reinforcement learning against a simulated student that is an assistant LLM. Such simulated students are always enthusiastic and respond at every turn, unlike real students. As a result, when a student becomes less cooperative, current tutors give away solutions too often and struggle to keep the learner engaged. To address this, we train tutors with reinforcement learning against a user model: an LLM trained to imitate human users, rather than being a helpful assistant. Like real students, it can lose interest and quit the conversation at any time, so the tutor must keep it engaged to teach it anything. We train using a combination of two rewards: an engagement reward to keep the student's attention, and a learning reward to maintain pedagogy. We find that the engagement reward is key to learning, as staying engaged enables longer conversations where learning happens in later turns. Overall, our tutors achieve higher judged learning than prior tutor models while leaking solutions less. We release two open-source tutors, one for easier and one for harder math problems.",
       "categories": [
-        "cs.AI",
-        "cs.CY",
-        "cs.LG"
+        "cs.LG",
+        "cs.AI"
       ],
       "announceType": "new",
-      "publishedAt": "2026-12-09T00:00:00-05:00",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
       "sources": [
         "arxiv"
       ],
-      "url": "https://arxiv.org/abs/2612.12297",
-      "pdfUrl": "https://arxiv.org/pdf/2612.12297",
-      "topics": [
-        "Student Modelling",
-        "Learners & Classrooms",
-        "Programming Education"
-      ],
-      "score": 100,
-      "heuristicScore": 13.7,
-      "tier": "lead",
-      "why": "Matches Student Modelling and Learners & Classrooms."
-    },
-    {
-      "id": "2612.12287",
-      "title": "DGTune: Dynamic Hierarchical Gradient Aggregation for Multi-Dimensional Tutor Model Optimization",
-      "authors": [
-        "Zhiwei Zhang",
-        "Jianrong Wang",
-        "Kequan Chen",
-        "Dengcheng Hu",
-        "Jianling Li"
-      ],
-      "abstract": "Large language models are increasingly adapted to serve as tutor models that provide guidance to students. Existing tutor model training methods often optimize a single pedagogical objective or provide optimization signals for only a limited subset of pedagogical dimensions, which may enhance the targeted capabilities at the expense of others. To address this problem, we propose DGTune, a tutor model training method that jointly optimizes tutoring ability across multiple pedagogical dimensions. Building on an existing pedagogical taxonomy, DGTune models tutor response quality along multiple interrelated pedagogical dimensions and constructs a separate optimization objective for each dimension. To capture the heterogeneous gradient relationships among these objectives, DGTune further incorporates Dynamic Hierarchical Conflict-Averse Aggregation (DHCA), which dynamically groups gradients according to their similarity and performs intra- and inter-group conflict-aware aggregation. Experiments across multiple datasets demonstrate that DGTune outperforms competing methods on most evaluated pedagogical dimensions.",
-      "categories": [
-        "cs.CL"
-      ],
-      "announceType": "new",
-      "publishedAt": "2026-12-09T00:00:00-05:00",
-      "sources": [
-        "arxiv"
-      ],
-      "url": "https://arxiv.org/abs/2612.12287",
-      "pdfUrl": "https://arxiv.org/pdf/2612.12287",
+      "url": "https://arxiv.org/abs/2612.14193",
+      "pdfUrl": "https://arxiv.org/pdf/2612.14193",
       "topics": [
         "Tutoring Systems",
         "Pedagogy & Alignment",
         "Learners & Classrooms"
       ],
-      "score": 95,
-      "heuristicScore": 13,
+      "score": 100,
+      "heuristicScore": 23.2,
       "tier": "lead",
       "why": "Matches Tutoring Systems and Pedagogy & Alignment."
     },
     {
-      "id": "2612.13392",
-      "title": "Homework in the Wild: Revealing the Perception-Reasoning Imbalance in Multimodal Foundation Models",
+      "id": "2612.14610",
+      "title": "How Does AI-Empowered Socratic Questioning Influence Students' Trust and Reliance?",
       "authors": [
-        "Fan Gao",
-        "Yahui Liu",
-        "Zhaoxing Zhang",
-        "Jiyang Qi",
-        "Jiahui Yang",
-        "Dongjia Zhao",
-        "Chunsheng Shi",
-        "Chao Yuan",
-        "Cheng Chen",
-        "Mu Chuan"
+        "Sihan Sun",
+        "Yankun Ma",
+        "Zhihao Cui",
+        "Ying Zhang",
+        "Shurui Bai"
       ],
-      "abstract": "Recent multimodal large language models (MLLMs) can solve Olympiad-level reasoning problems from clean images yet struggle to read basic symbols and spatial relations in human-legible photographs. We term this mismatch between advanced reasoning and fragile visual perception the Perception-Reasoning Imbalance. To investigate this imbalance, we introduce Homework in the Wild (HIW-100), a benchmark comprising 100 homework problem groups that pair naturally captured student photographs with corresponding digital versions. Across 15 frontier MLLMs, accuracy drops by 21.0-60.0 percentage points on photographs, with a mean drop of 33.9 points. Extended reasoning, using token budgets up to 96K or provider-specific maximum reasoning settings, does not close this gap: the best observed wild-image accuracy is 69.0%, and some models regress by up to 13.0 points. Error analysis identifies perceptual errors in 87.8% of 288 audited clean-correct/wild-incorrect responses, involving glyph recognition, spatial relation binding, and separation of printed content from student annotations. Attention analysis, together with image rotation correction and handwriting removal, provides further evidence for these perceptual failures. Motivated by these findings, we develop a self-alignment method that trains a model on its own verified clean-image solutions paired with synthetically degraded views. This approach improves wild accuracy by 7.0-9.0 points and reduces the clean-wild gap by 23.7%-31.6%, alongside a 2-3-point decline in clean-image accuracy. Together, our benchmark, diagnostic analyses, and self-alignment method provide a systematic approach to identifying and reducing perceptual failures in real-world multimodal reasoning.",
+      "abstract": "Many students' blind trust in generative AI has raised concerns about over-reliance and cognitive offloading in AI-assisted learning. This study distinguishes between destructive trust and critical trust. Destructive trust refers to trusting AI primarily for its convenience, efficiency, or apparent effectiveness, which may lead to over-reliance and adverse learning outcomes. Critical trust, in contrast, involves careful evaluation, awareness of AI limitations, and a balance between confidence and questioning. We developed a Socratic Questioning AI Agent that defers direct answers and engages students through six types of Socratic questions to explore whether this approach can promote critical trust. We examined how 40 postgraduate students used and responded to the designed agent. Self-reported questionnaire results showed an increasing trend in trust, a significant decrease in perceived ease of use, and no significant change in reliance. Further analysis of students' reflective writing revealed active cognitive engagement while using the agent, consistent with critical rather than destructive trust. These findings suggest that the pedagogical design may reshape the typical relationship between trust and reliance in AI-assisted learning.",
       "categories": [
-        "cs.CV",
+        "cs.HC"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.14610",
+      "pdfUrl": "https://arxiv.org/pdf/2612.14610",
+      "topics": [
+        "Tutoring Systems",
+        "Learners & Classrooms",
+        "Pedagogy & Alignment"
+      ],
+      "score": 71,
+      "heuristicScore": 16.4,
+      "tier": "lead",
+      "why": "Matches Tutoring Systems and Learners & Classrooms."
+    },
+    {
+      "id": "2612.14109",
+      "title": "Family-Facing Learning Analytics in AI-Supported Math Homework: Between Visibility and Agency",
+      "authors": [
+        "Conrad Borchers",
+        "Ziwen Yan",
+        "Cindy Peng",
+        "LuEttaMae Lawrence",
+        "Vincent Aleven"
+      ],
+      "abstract": "Caregivers play an important role in middle school learning, yet learning analytics research has rarely examined how tutoring-system data should be represented when students and caregivers use the same information at home. We studied two AI-supported homework prototypes. Shared Goal-Setting presented students and caregivers with progress toward practice and mastery goals and configurable caregiver notifications. Instructional Conversation Support presented caregivers with current problem-solving traces and AI-generated suggestions for messages they could send to the student. We conducted two design workshops and six remote interviews with 16 middle school students and 10 caregivers. Caregivers favored interpretable progress information and content-specific guidance tied to students' current work. Students valued flexibility in goal setting and control over when caregiver involvement was activated. They also reacted negatively when system-generated motivational language was presented as wording for a caregiver to send. Our primary contribution is to identify family-facing learning analytics as a distinct design problem and to show how analytics-based homework support can balance caregiver actionability with student autonomy. The findings distinguish visibility from intervention and motivate role-specific designs for progress reporting, help activation, and generated communication.",
+      "categories": [
+        "cs.CY"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.14109",
+      "pdfUrl": "https://arxiv.org/pdf/2612.14109",
+      "topics": [
+        "Student Modelling",
+        "Learners & Classrooms",
+        "Tutoring Systems",
+        "Pedagogy & Alignment"
+      ],
+      "score": 70,
+      "heuristicScore": 16.2,
+      "tier": "lead",
+      "why": "Matches Student Modelling and Learners & Classrooms."
+    },
+    {
+      "id": "2612.14118",
+      "title": "Critical Success Factors in Generative AI Implementation in Education: A Multi-Vendor Case Study Analysis",
+      "authors": [
+        "Anagi Gamachchi",
+        "Ruwan Nagahawatta",
+        "Chandima Wickramatunga",
+        "Chintha Kaluarachchi",
+        "Kaushalya Nallaperuma"
+      ],
+      "abstract": "Generative artificial intelligence (GenAI) is being implemented rapidly across education, yet the conditions supporting successful, responsible, and sustainable implementation remain fragmented. This study examines critical success factors (CSFs) in 78 educational GenAI implementation cases published by OpenAI, Anthropic, Microsoft, and Google Cloud. Using hybrid deductive-inductive qualitative coding, we evaluated 18 literature-derived CSFs and identified additional education-specific conditions. Impact Evaluation, User-Centric Design, and Customisation were the most frequently evidenced established factors. Three candidate education-specific CSFs were identified: Pedagogical Alignment, Change Management and AI Readiness, and Accessible and Equitable Deployment. Sensitivity analyses showed that the leading patterns remained broadly stable across evidence thresholds and vendor compositions, although responsible implementation factors were less consistently disclosed. The study integrates the 21 CSFs into a three-layer architecture comprising Educational Value and Fit, Operational Embedding and Capability, and Responsible and Adaptive Sustainment, providing guidance for institutions, vendors, and policymakers.",
+      "categories": [
+        "cs.CY",
+        "cs.ET"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.14118",
+      "pdfUrl": "https://arxiv.org/pdf/2612.14118",
+      "topics": [
+        "Learners & Classrooms",
+        "Pedagogy & Alignment"
+      ],
+      "score": 28,
+      "heuristicScore": 6.6,
+      "tier": "lead",
+      "why": "Matches Learners & Classrooms and Pedagogy & Alignment."
+    },
+    {
+      "id": "2612.14896",
+      "title": "DiscoAgent: LLM-Based Agents That Discover Context to Operationalize Theory in Trace-Based Learning Analytics",
+      "authors": [
+        "Dominik Glandorf",
+        "Seyed Parsa Neshaei",
+        "Fares Fawzi",
+        "Ekaterina Shved",
+        "Fatma-Bet\\\"ul G\\\"ures",
+        "Harvey Ngoe Kolle",
+        "Lennox Victor Ruffiner",
+        "Manuela Pineros-Rodriguez",
+        "Paola Mejia-Domenzain",
+        "Michael Hielscher",
+        "Doreen Prasse",
+        "Mrinmaya Sachan",
+        "Tanja K\\\"aser"
+      ],
+      "abstract": "Trace-based learning analytics relies on indicators that operationalize theoretical constructs within a specific learning context. Developing such context-sensitive operationalizations requires substantial expert effort, limiting their scalability. We introduce DiscoAgent, an LLM-based agentic framework for contextualizing and operationalizing theoretical constructs from trace data. DiscoAgent first builds an understanding of a learning environment by interacting with its user interface and analyzing learner traces, then specifies and implements trace-based indicators for the theoretical constructs. We evaluate DiscoAgent across six diverse learning contexts, assessing context understanding and indicator variability, predictive value, construct relevance, and evidence fidelity. We also interview ten experts about their perceptions of DiscoAgent and preferences for human--AI collaboration. We find that DiscoAgent answers 92.6% of questions about learning contexts correctly. Experts judge 86% of generated indicators as related to their intended constructs, while also identifying substantial evidence-fidelity concerns. They particularly value DiscoAgent for indicator implementation and ideation, while preferring high-level, evidence-linked transparency and iterative control. Overall, our findings demonstrate the potential of agentic AI to support context-sensitive operationalization of theory from trace data while retaining expert involvement in establishing high-quality indicators.",
+      "categories": [
         "cs.AI"
       ],
       "announceType": "new",
-      "publishedAt": "2026-12-09T00:00:00-05:00",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
       "sources": [
         "arxiv"
       ],
-      "url": "https://arxiv.org/abs/2612.13392",
-      "pdfUrl": "https://arxiv.org/pdf/2612.13392",
+      "url": "https://arxiv.org/abs/2612.14896",
+      "pdfUrl": "https://arxiv.org/pdf/2612.14896",
+      "topics": [
+        "Student Modelling"
+      ],
+      "score": 28,
+      "heuristicScore": 6.4,
+      "tier": "lead",
+      "why": "Matches Student Modelling."
+    },
+    {
+      "id": "2612.14013",
+      "title": "Post-quantum cryptography (PQC) in higher education: quantum security awareness, threat perception and anxiety among campus IT and cybersecurity leaders",
+      "authors": [
+        "Brady D. Lund",
+        "Andrew Holmes",
+        "Bryan Anderson",
+        "Hector Valdes",
+        "Lalitha Nallamothula",
+        "Hsia-Ching Chang"
+      ],
+      "abstract": "This study examines post-quantum cryptography (PQC) awareness, threat perception and anxiety among higher education IT and cybersecurity leaders, whose understanding shapes institutional preparation for quantum cybersecurity risks. Semi-structured interviews with 13 leaders at US colleges and universities, conducted in Summer 2026, were analyzed using inductive thematic analysis. A ten-item state anxiety measure adapted from the State-Trait Anxiety Inventory was summarized descriptively. Knowledge of PQC was thin, and where leaders described how they learned about it, the sources were informal. While leaders did not deny the quantum threat to public-key cryptography, some questioned its relevance or urgency for their institutions. Anxiety was low to moderate (M = 1.97 on a four-point scale), with uncertainty outweighing fear. Awareness of National Institute of Standards and Technology standards and federal directives was limited and sometimes imprecise. Higher education needs trusted, neutral, plain-language quantum-safe guidance. Training should emphasize clear next steps rather than alarm. The study addresses a gap in empirical evidence on how higher education leaders understand and feel about PQC, interpreted through institutional theory, technology adoption research and technology threat avoidance theory. The findings suggest a possible boundary condition for that theory when threats are invisible and may never produce an observable incident.",
+      "categories": [
+        "cs.CY",
+        "cs.CR"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.14013",
+      "pdfUrl": "https://arxiv.org/pdf/2612.14013",
       "topics": [
         "Learners & Classrooms"
       ],
-      "score": 44,
+      "score": 26,
       "heuristicScore": 6,
-      "tier": "lead",
+      "tier": "notable",
       "why": "Matches Learners & Classrooms."
     },
     {
-      "id": "2612.11818",
-      "title": "Active Speaker Detection in Crowded Collaborative Classroom Environments",
+      "id": "2612.13930",
+      "title": "Agreement and Run-to-Run Stability of LLM-Generated Programming Skill Profiles: An Exploratory Study",
       "authors": [
-        "Sebastian Janampa",
-        "Wenjing Shi",
-        "Sylvia Celedon-Pattichis",
-        "Marios Pattichis"
+        "Rubaiya Tarannum Mrittika",
+        "Md. Saif Mahamud",
+        "Anika Tabassum",
+        "Marzan Binte Abid",
+        "Md. Fahim Arefin"
       ],
-      "abstract": "Active speaker detection (ASD) is extremely challenging in real-life collaborative classroom environments. In collaborative classroom environments, students are arranged into 4 to 5 small groups of 3-5 students, who interact within their group. The classroom setup generates significant crosstalk that is not present in current ASD datasets. In this paper, we develop a new real-life classroom dataset for testing the performance of ASD models for cases with significant crosstalk from 20-25 speakers and face occlusions. We also introduce a new lightweight model, LRX-ASD, with significantly fewer parameters and requiring significantly lower computational resources than current ASD methods. We show that our proposed method performs similarly to state-of-the-art models on existing datasets, while outperforming all other methods on our real-life classroom dataset. Code available at https://github.com/SebastianJanampa/LRX-ASD",
+      "abstract": "Learning analytics systems need reliable learner profiles to guide instructional support, but the agreement and consistency of large language model (LLM) skill estimates remain unclear. We compared three LLMs using first-attempt responses from 69 students to 64 programming problems across seven voluntary programming contests and a 12-skill Q-matrix. Each model generated mastery scores in five separate sessions, and the cell-wise medians were compared with aggregated DINA estimates for 720 student-skill pairs. DINA served as a model-based reference, not verified ground truth. Agreement was limited (Lin's CCC = 0.277-0.354), with mean absolute errors of 13.18-14.58 percentage points. A constant DINA-median baseline had lower error (9.01), showing why simple baselines matter when mastery is imbalanced. Across repeated runs, 10-34% of student-skill pairs crossed the 50% mastery threshold. The results show disagreement and variation across runs under one prompting protocol, but do not establish diagnostic accuracy for either approach. Sparse and overlapping skill coverage also limits the interpretation of DINA profiles. Before using generated profiles to guide learner support, their uncertainty and accuracy need to be checked against independent evidence.",
       "categories": [
-        "cs.SD",
+        "cs.CY",
         "cs.AI"
       ],
-      "announceType": "cross",
-      "publishedAt": "2026-12-09T00:00:00-05:00",
+      "announceType": "new",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
       "sources": [
         "arxiv"
       ],
-      "url": "https://arxiv.org/abs/2612.11818",
-      "pdfUrl": "https://arxiv.org/pdf/2612.11818",
+      "url": "https://arxiv.org/abs/2612.13930",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13930",
+      "topics": [
+        "Learners & Classrooms",
+        "Pedagogy & Alignment",
+        "Student Modelling"
+      ],
+      "score": 25,
+      "heuristicScore": 5.8,
+      "tier": "notable",
+      "why": "Matches Learners & Classrooms and Pedagogy & Alignment."
+    },
+    {
+      "id": "2612.13735",
+      "title": "Benchmarking synthetic tabular data generators for structural coherence of behavioral and educational datasets",
+      "authors": [
+        "Mithun Thakkar"
+      ],
+      "abstract": "Synthetic tabular data is increasingly used to share private data in behavioural and educational settings. However, its suitability for structural equation modelling (SEM) remains unclear. This study asks if contemporary synthetic data generators preserve the measurement, structural, and inferential properties required for valid SEM-based analysis. A key obstacle is that most synthetic data generators were built for machine learning use cases with an explicit target variable. SEM-structured behavioural data instead contains only interrelated latent constructs. Naive substitutes such as PCA scores failed to preserve structural relationships. We resolved this by using the SEM-derived composite score of the endogenous construct as target. This is theoretically grounded since endogenous constructs act like dependent variables in linear SEM. Using PISA 2022 and TIMSS 2023 (Singapore) - we benchmark synthetic tabular data generators. We use a unified SEM-oriented evaluation pipeline, which assesses distributional fidelity, downstream utility (SEM metrics) and privacy risk on multiple synthetic data replications. To our knowledge, no study has systematically benchmarked generative architectures against SEM structural coherence criteria on behavioural data. Results show that diffusion-based generators achieve strong preservation of structural relationships and global SEM fit, while LLM-based generators are sensitive to model size and tuning. In small-sample settings, certain diffusion models show substantial privacy leakage, whereas well-tuned LLMs perform better on measurement and structural criteria. These findings highlight trade-offs between fidelity, stability, and privacy in synthetic data generation for SEM. The proposed evaluation framework provides practical guidance to deploy synthetic tabular data in behavioural and educational modelling.",
+      "categories": [
+        "cs.CY"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.13735",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13735",
       "topics": [
         "Learners & Classrooms"
       ],
-      "score": 44,
-      "heuristicScore": 6,
-      "tier": "lead",
+      "score": 21,
+      "heuristicScore": 4.8,
+      "tier": "notable",
       "why": "Matches Learners & Classrooms."
+    },
+    {
+      "id": "2612.15129",
+      "title": "Multi-level Equivalent Parallel Exam Papers Generation via Heterogeneous Graph-based Reinforcement Learning",
+      "authors": [
+        "Zhizezhang Gao",
+        "Jiaqi Liu",
+        "Kaixuan Li",
+        "Mohammed Saqr",
+        "Xia Sun",
+        "Jun Feng"
+      ],
+      "abstract": "Parallel paper generation (PPG) aims to automatically produce multiple exam papers that are distinct in content yet equivalent in assessment quality, a task increasingly important in smart education. Existing methods largely rely on metaheuristic optimization or deep knowledge tracing, but they treat students, questions, and knowledge as isolated components and overlook rich inter- and intra-layer interactions. As a result, they struggle to guarantee multi-level equivalence across generated papers. To address this, we propose GRL-EPG, a heterogeneous graph-based reinforcement learning framework that unifies student-question-knowledge modeling and multi-objective exam paper generation (EPG). Specifically, we construct a heterogeneous graph using student-question interactions, question-knowledge mappings, and knowledge texts. A multi-layer graph attention network aggregates cross-layer information, and a reinforcement learning agent jointly optimizes four key objectives when generating exam papers: difficulty, validity, rationality, and discrimination. Building on this framework, we design a PPG algorithm that replaces questions via natural knowledge-linked subsets, enhancing structural parallelism across exam papers. With introduction of reliability, we propose other three new indicators: knowledge distribution entropy, knowledge frequency quotient, and connected components entropy, to provide a comprehensive evaluation framework which assesses equivalence across four levels: group, individual, knowledge, and problem. Extensive experiments on three real-world datasets demonstrate that GRL-EPG achieves state-of-the-art performance while maintaining strong multi-level equivalence. Analysis further reveals how the model balances trade-offs among potentially conflicting exam objectives. Our code and datasets are available at https://github.com/Gzzz2022/GRL-EPG",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.15129",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15129",
+      "topics": [
+        "Learners & Classrooms",
+        "Student Modelling"
+      ],
+      "score": 17,
+      "heuristicScore": 4,
+      "tier": "notable",
+      "why": "Matches Learners & Classrooms and Student Modelling."
+    },
+    {
+      "id": "2612.13798",
+      "title": "Human Understanding at Machine Speed: A Decision Model of Research Comprehension, with Conditional Bounds and Simulations",
+      "authors": [
+        "George Koomullil"
+      ],
+      "abstract": "Research now arrives in greater volume and larger pieces, some produced and checked by machines, and understanding has not been shown to keep pace. We ask what limits a researcher's understanding of a research article, and study one part by computation: how much a short assessment of a reader can save when the system's model of that reader is wrong. We pose comprehension as a decision problem under uncertainty about what a reader knows, with the outcome fixed first: the active time needed to reach a stated quality, unaided, at a delay, on changed problems. Thirteen elementary propositions give conditional bounds. On eight published proof graphs with simulated readers, a system asks ten questions, then teaches or skips each unit. When its model of readers fits, it has about 70 percent of the saving of a tutor who knows the reader's state, 15 points of it from the prior alone. With readers of another kind, whom the model does not fit, it has about 15 percent. Choosing questions by expected saving and by reduction of uncertainty gives similar mean plan times. On small graphs solved exactly, with readers held fixed, a wrong model costs more than looking one step ahead. A scalar reader model trails the graph model at ten questions in every case and catches up with more questions when the graph or state model is wrong. A mixture is the most even in the cases tested. In a time model with assumed constants, five levers give a 2.23-fold paper throughput and a 1.46-fold index of new units retained if returns cost 0.04 of a reading. At the 0.13 we propose the figures are 1.81 and 1.18, and returns then lower throughput while raising the units held. None is an observed human learning gain. We propose a method that keeps unaided, assisted and independent evidence apart, and a protocol to test it with delayed, unaided tasks. The method is not implemented, and we report no experiment with readers.",
+      "categories": [
+        "cs.AI",
+        "cs.CY",
+        "cs.HC"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-10T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.13798",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13798",
+      "topics": [
+        "Tutoring Systems",
+        "Pedagogy & Alignment"
+      ],
+      "score": 16,
+      "heuristicScore": 3.8,
+      "tier": "notable",
+      "why": "Matches Tutoring Systems and Pedagogy & Alignment."
     }
   ],
   "dispatches": [],
   "topics": [
     {
       "name": "Learners & Classrooms",
+      "count": 8
+    },
+    {
+      "name": "Pedagogy & Alignment",
+      "count": 6
+    },
+    {
+      "name": "Tutoring Systems",
       "count": 4
     },
     {
       "name": "Student Modelling",
-      "count": 1
-    },
-    {
-      "name": "Programming Education",
-      "count": 1
-    },
-    {
-      "name": "Tutoring Systems",
-      "count": 1
-    },
-    {
-      "name": "Pedagogy & Alignment",
-      "count": 1
+      "count": 4
     }
   ],
   "stats": {
-    "screened": 961,
-    "matched": 4,
-    "alreadyFeatured": 4,
-    "published": 4,
-    "announcedOn": "2026-12-09"
+    "screened": 911,
+    "matched": 10,
+    "alreadyFeatured": 5,
+    "published": 10,
+    "announcedOn": "2026-12-10"
   }
 }
