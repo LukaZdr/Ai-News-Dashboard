@@ -1,0 +1,1765 @@
+{
+  "edition": "general",
+  "date": "2026-12-15",
+  "number": 36,
+  "generatedAt": "2026-12-15T02:26:04.481Z",
+  "editor": {
+    "mode": "heuristic",
+    "note": "3 triage batch(es) failed; those papers are ranked heuristically. Editor’s note unavailable today."
+  },
+  "lede": null,
+  "readFirst": [
+    {
+      "id": "2612.18627",
+      "why": "Matches Agents and Reasoning · 52 upvotes on Hugging Face.",
+      "takeaway": "Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote APIs, verbose chain-of-thought (CoT) code, and growing visual histories."
+    },
+    {
+      "id": "2612.16318",
+      "why": "Matches Agents and Efficiency · 114 upvotes on Hugging Face.",
+      "takeaway": "1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities."
+    },
+    {
+      "id": "2612.18226",
+      "why": "Matches Agents and Language Models · 20 upvotes on Hugging Face.",
+      "takeaway": "World models help large language model agents anticipate action outcomes, but are mostly trained to reproduce the real next observation."
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612.18627",
+      "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+      "authors": [
+        "Yixian Zhang",
+        "Yi Nie",
+        "Zuojun Li",
+        "Huanming Zhang",
+        "Jing Wei",
+        "Zhipeng Hu",
+        "Wenbo Li",
+        "Jiakai Zhou",
+        "Ke Cheng",
+        "Xu Fu",
+        "Zhijun Chen",
+        "Chunyang Zhu",
+        "Xin Xu",
+        "Jiaji Rao",
+        "Xi Luo",
+        "Lei Ke",
+        "Wenhao Tang",
+        "Qiuyi Gu",
+        "Xu Chen",
+        "Rui Ao",
+        "Kangyu Li",
+        "Minhang Huang",
+        "Chao Chen",
+        "Yuzhuo Miao",
+        "Jialin Zhang",
+        "Baodong Wu",
+        "Quanlu Zhang",
+        "Boxun Li",
+        "Wenbo Ding",
+        "Yu Wang",
+        "Feng Gao",
+        "Chao Yu"
+      ],
+      "abstract": "Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote APIs, verbose chain-of-thought (CoT) code, and growing visual histories. Compact open-weight VLMs run far faster but lag sharply on manipulation, while direct training over unconstrained coding obscures what drives generalist control. We study the action-and-feedback layer between a VLM and robot hardware, termed the Agent-Robot Interface (ARI), and uncover a bias-variance trade-off. Missing primitives or closed-loop feedback cause approximation bias, whereas redundant APIs and unconstrained coding inflate finite-data learning variance. Balancing both reveals an inverted-U effect of ARIs favoring a Minimal-Complete ARI (Min ARI) regime near expressivity saturation. Within this regime, manipulation reduces to core primitives governed by semantic-spatial grounding, 3D relative motion, and closed-loop self-correction, enabling zero-shot transfer to unseen benchmarks and physical robots. Guided by these findings, we introduce Lento 1.0, an open-weight RUA built on Qwen3.8-27B at a concrete Min ARI via pure-simulation closed-loop SFT on 6.6k trajectories without RL or real-robot data. Lento internalizes all three capabilities without explicit CoT over compact structured inputs and outputs. At runtime, RUAInfer combines cloud and cloud-edge acceleration to cut turn-to-turn latency. Across eight simulation benchmarks spanning four seen and six unseen splits, six general multimodal benchmarks, and three physical robots covering cluttered manipulation, disturbance recovery, and unseen tasks such as Sudoku, Lento outperforms open-weight RUAs and approaches GPT-6 Astra while preserving general knowledge, achieving 0.89s network-excluded real-world end-to-end latency, over 10x faster than GPT-6 Astra.",
+      "categories": [],
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 52,
+        "comments": 2,
+        "organization": "RLinf"
+      },
+      "url": "https://arxiv.org/abs/2612.18627",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18627",
+      "topics": [
+        "Agents",
+        "Reasoning",
+        "Multimodal & Vision",
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 100,
+      "heuristicScore": 31.6,
+      "tier": "lead",
+      "why": "Matches Agents and Reasoning · 52 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.16318",
+      "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+      "authors": [
+        "LingSante Team"
+      ],
+      "abstract": "We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities. We target healthcare workflows in which models must interpret evolving evidence, decide what to query, and act in the environment to deliver results. To support this setting, we use a multi-stage pipeline that progressively moves from knowledge acquisition to clinical decision execution: (1) pretraining on mixed medical and general corpora for a broad knowledge foundation, including a curated 2.4T-token medical corpus, (2) midtraining connects clinical evidence, diagnostic reasoning, and agent interaction through diagnostic paths, case reports, and tool-use trajectories, and (3) post-training turns medical reasoning, behavior alignment, and long-horizon interaction into verifiable tasks. LingSante-3.1-flash thus learns evidence-grounded judgment and state-dependent action rather than isolated capabilities. We then integrate capabilities from specialized reinforcement learning into a single model using multi-teacher on-policy distillation (MOPD), addressing both imbalances across tasks and conflicts in teacher supervision, and introduce exploratory MOPD (E-MOPD) to preserve valid student solutions that differ from teacher-preferred formulations. Across extensive evaluations, LingSante-3.1-flash shows strong performance on complex reasoning and agentic tasks in both medical and general domains. Model weights are available at https://huggingface.co/inclusionAI/LingSante-3.1-flash.",
+      "categories": [],
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 114,
+        "comments": 4,
+        "organization": "inclusionAI"
+      },
+      "url": "https://arxiv.org/abs/2612.16318",
+      "pdfUrl": "https://arxiv.org/pdf/2612.16318",
+      "topics": [
+        "Agents",
+        "Efficiency",
+        "Reasoning",
+        "Alignment & Safety",
+        "Language Models",
+        "Reinforcement Learning"
+      ],
+      "score": 100,
+      "heuristicScore": 31.5,
+      "tier": "lead",
+      "why": "Matches Agents and Efficiency · 114 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.18226",
+      "title": "CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information",
+      "authors": [
+        "Qing Zong",
+        "Yue Guo",
+        "Zecong Tang",
+        "Yisen Gao",
+        "Jiayu Liu",
+        "Yuxuan Liu",
+        "Zhanqiu Zhang",
+        "Yiwen Guo",
+        "Yangqiu Song"
+      ],
+      "abstract": "World models help large language model agents anticipate action outcomes, but are mostly trained to reproduce the real next observation. When guiding agent decisions, however, such exact predictions waste world-model capacity on irrelevant details that can also bury what the agent needs. We propose CoWISE, which learns the content and form of world-model predictions from the agent's task outcome. A cold start teaches the world model diverse text and code forms. During joint training, the agent keeps or revises each action based on world-model predictions, so the task outcome selects those that help the agent succeed. Unlike prior joint training, where the world model still reproduces the environment and gains only more training data from the improving agent, CoWISE lets it adapt what it expresses as the agent's abilities change. Since both roles share one backbone, the agent in turn internalizes the world model's abilities: beyond anticipating action outcomes, it also learns to locate important world information in real observations. With only 7B and 9B backbones, CoWISE outperforms all baselines and many frontier API-called models on four benchmarks. Analyses confirm both effects: the agent performs well alone and under noisy observations, and the world model's preferred forms vary across tasks but remain consistent across backbones, showing that task outcome indeed shapes them.",
+      "categories": [
+        "cs.CL"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 20,
+        "comments": 2,
+        "githubRepo": "https://github.com/HKUST-KnowComp/CoWISE"
+      },
+      "url": "https://arxiv.org/abs/2612.18226",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18226",
+      "topics": [
+        "Agents",
+        "Language Models",
+        "Multimodal & Vision",
+        "Evaluation"
+      ],
+      "score": 96,
+      "heuristicScore": 30.2,
+      "tier": "lead",
+      "why": "Matches Agents and Language Models · 20 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.18324",
+      "title": "WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models",
+      "authors": [
+        "Tianle Liang",
+        "Chong Deng",
+        "Yifu Chen",
+        "Shengpeng Ji",
+        "Yijun Chen",
+        "Jingyu Lu",
+        "Qian Chen",
+        "Xiangang Li",
+        "Xiaoda Yang",
+        "Changhao Pan",
+        "Yangzhuo Li",
+        "Fan Zhuo",
+        "Zhou Zhao"
+      ],
+      "abstract": "Large Audio Language Models (LALMs) must not only generate semantically correct responses but also produce natural, appropriate, and expressive speech. However, compared with specialized text-to-speech (TTS) models, current LALMs still lag in acoustic expressiveness. Transferring specialized TTS capabilities to LALMs is therefore an important direction for improving speech expressiveness. On-policy distillation (OPD) offers a promising approach to this transfer by leveraging teacher feedback on the student's outputs. However, conventional token-level OPD relies on compatible output representations between teacher and student models. Since LALMs and specialized TTS models often employ different speech tokenizers and codebook structures, directly matching their output distributions is challenging. We propose WaveRL, a reinforcement learning framework that uses waveforms as a common interface to distill expressive speech generation capabilities from specialized TTS models into LALMs without requiring shared speech vocabularies or explicit token alignment. Specifically, WaveRL decodes student-generated speech into waveforms and encodes them using a frozen TTS teacher. Given the response text and target expressive conditions, the teacher computes the candidate speech's conditional log likelihood as an acoustic reward. We combine this reward with semantic rewards and speech quality constraints, and employ Group Relative Policy Optimization (GRPO) to optimize the student policy. Experiments on Fun-Audio-Chat-8B and StepAudio2-mini show relative improvements of 8.4\\% and 9.1\\% in VStyle Overall, and 5.6\\% and 4.4\\% in EchoMind VES, respectively, over their respective base models. VoiceBench results further show that WaveRL largely preserves general speech understanding and interaction capabilities while improving speech expressiveness.",
+      "categories": [],
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 14,
+        "comments": 2,
+        "githubRepo": "https://github.com/MM-Speech/WaveRL"
+      },
+      "url": "https://arxiv.org/abs/2612.18324",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18324",
+      "topics": [
+        "Language Models",
+        "Reinforcement Learning",
+        "Efficiency",
+        "Alignment & Safety"
+      ],
+      "score": 92,
+      "heuristicScore": 29.1,
+      "tier": "lead",
+      "why": "Matches Language Models and Reinforcement Learning · 14 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.03355",
+      "title": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
+      "authors": [
+        "Yicheng Tao",
+        "Yitian Wang",
+        "Haotian Liu",
+        "Hongteng Xu"
+      ],
+      "abstract": "While latent communication allows agents built on large language models to exchange hidden states or key-value caches instead of decoded text, its advantage over single-model inference and text communication remains unclear. Although existing studies report accuracy gains and speedups, these gains are difficult to interpret, primarily because the evaluations lack consistent reference baselines, unified cost accounting, and causal attribution of message content. In this study, we introduce LatentCommBench, an evaluation benchmark with targeted mechanism analyses that compares seven representative training-free and learned latent communication methods. Experiments are conducted in two distinct settings: shared-input collaboration and private-evidence transfer. Specifically, we report task performance together with end-to-end latency and communication payload, thereby placing accuracy and efficiency under a unified accounting. Under these controlled comparisons, no latent method surpasses the single-model or text-based baselines in average score in either setting, and the top-performing learned interface trails text communication between the same agents by 11.81 points while transmitting approximately 12,700 times its payload. Furthermore, targeted mechanism analyses identify four factors that partially explain these shortfalls, i.e., receivers that largely ignore sample-specific message content, contextual contamination from transferred caches, numerical fragility of continuous recursion, and a low signal-to-noise ratio of the transmitted evidence. These findings call for text-anchored and causally verified evaluation of latent communication in scenarios where multi-agent collaboration is itself beneficial, and provide guidance for designing future latent channels.",
+      "categories": [],
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 9,
+        "comments": 3,
+        "organization": "Renmin University of China",
+        "githubRepo": "https://github.com/timechess/LatentCommBench"
+      },
+      "url": "https://arxiv.org/abs/2612.03355",
+      "pdfUrl": "https://arxiv.org/pdf/2612.03355",
+      "topics": [
+        "Agents",
+        "Evaluation",
+        "Language Models"
+      ],
+      "score": 85,
+      "heuristicScore": 27,
+      "tier": "lead",
+      "why": "Matches Agents and Evaluation · 9 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.17072",
+      "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+      "authors": [
+        "Peiyan Li",
+        "Tianyi Xia",
+        "Yunfan Lou",
+        "Yutao Wang",
+        "Xiyu Zhu",
+        "Tianle Jin",
+        "Chengdong Xu",
+        "Zihan Wang",
+        "Zeding Li",
+        "Junjian Chi",
+        "Qisen Ma",
+        "Wenke Xia",
+        "Zhi Wang",
+        "Wen Ye",
+        "Yixiang Chen",
+        "Jiabing Yang",
+        "Yuan Xu",
+        "Yuze Zhu",
+        "Yide Guan",
+        "Wenxuan Song",
+        "Qiwei Li",
+        "Jun Guo",
+        "Pinxin Liu",
+        "Yingdong Hu",
+        "Dong An",
+        "Keji He",
+        "Chenyang Si",
+        "Shiyu Huang",
+        "Zhibo Pang",
+        "Sizhe An",
+        "Shanghang Zhang",
+        "Hanwu Liu",
+        "Yan Huang",
+        "Liang Wang",
+        "Tao Kong",
+        "Baoqiu Cui",
+        "Tieniu Tan"
+      ],
+      "abstract": "Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights. Instead, we investigate whether coding agents can distill this experience into explicit task skills, which another agent can adapt to a different robot without new data or retraining. To validate this possibility, we introduce OpenSauce, a framework and sharing platform that separates platform-agnostic task skills from platform-bound environment MCPs (interfaces that tell the agent how to operate each platform). We evaluate OpenSauce on sim-to-sim, sim-to-real, and real-to-real transfer across eight simulation platforms and two real robot embodiments. Relative to developing from scratch, skills reduce adaptation time by 33.5-46.5% and token use by 29.8-47.7%, and raise mean test success from 41.1% to 93.3% in sim-to-sim, from 30.0% to 89.4% in sim-to-real, and from 30.0% to 94.4% in real-to-real transfer. Compared with representative vision-language-action and world action models, OpenSauce transfers better across platforms (100% vs. at most 61.3% mean success) and generalizes better under scene perturbations (83.3% vs. at most 70.7%), without demonstrations or GPU training and at over 100x lower adaptation cost (0.88 vs. 192). Moreover, a low-cost open-weight model can adapt a distilled skill at 73.9% lower cost while largely maintaining test success. We also observe that choices familiar from model training, such as when to stop, joint learning across tasks, and example order, affect cost and transfer in distillation. These results suggest that explicit skills are a promising complement to model weights. We release OpenSauce as an open-source robot skill platform and encourage the community to explore this shift from weights to skills.",
+      "categories": [],
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 66,
+        "comments": 2
+      },
+      "url": "https://arxiv.org/abs/2612.17072",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17072",
+      "topics": [
+        "Agents",
+        "Multimodal & Vision",
+        "Efficiency"
+      ],
+      "score": 79,
+      "heuristicScore": 25,
+      "tier": "lead",
+      "why": "Matches Agents and Multimodal & Vision · 66 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.18985",
+      "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+      "authors": [
+        "Weiyang Jin",
+        "Haoyu Wu",
+        "Songchun Zhang",
+        "Jun-hao Zhuang",
+        "Yaowei Li",
+        "Zihan Su",
+        "Yuming Li",
+        "Haoran Li",
+        "Xinyu Lian",
+        "Xiaoxiao Ma",
+        "Sihan Xu",
+        "Shuai Liu",
+        "Haoyang Huang",
+        "Zeyue Xue",
+        "Nan Duan",
+        "Xihui Liu"
+      ],
+      "abstract": "A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited H-pack pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label. On shared WorldArena scenes, Echo-RoboWorld achieves higher aesthetic quality (AQ) and lower FID and FVD than open baselines conditioned on text and an initial frame. In ERWBench's motion-focused evaluation, it outperforms DreamDojo with an Overall score of 75.32 versus 58.79. To probe action following, we hold or reverse the commanded trajectory and generate counterfactual futures from the same initial frame. During continued world-action pretraining at a fixed update count, expanding Mixture-H from 10k to 982k distinct windows monotonically reduces held-out action loss from 0.02561 to 0.00781. In a RoboTwin fine-tuning pilot, replacing 20% of simulator head views raises clean Elo by +52 over simulator-only training, whereas larger quotas hurt clean performance despite gains under randomization. Together, these results point to a single world model as a data platform for both pretraining and task fine-tuning.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 37,
+        "comments": 2,
+        "organization": "The University of Hong Kong",
+        "githubRepo": "https://github.com/WayneJin0918/Echo-RoboWorld"
+      },
+      "url": "https://arxiv.org/abs/2612.18985",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18985",
+      "topics": [
+        "Multimodal & Vision",
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 78,
+      "heuristicScore": 24.7,
+      "tier": "lead",
+      "why": "Matches Multimodal & Vision and Language Models · 37 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.18943",
+      "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+      "authors": [
+        "Shengming Yin",
+        "Zhening Liu",
+        "Ningyuan Tang",
+        "Zekai Zhang",
+        "Yanran Zhang",
+        "Chenyang Zhu",
+        "Kun Yan",
+        "Xiao Xu",
+        "Jiahao Li",
+        "Kaiyuan Gao",
+        "Yuxiang Chen",
+        "Jie Zhang",
+        "Xiaoyue Chen",
+        "Zikai Zhou",
+        "Lihan Jiang",
+        "Donghao Zhou",
+        "Shuo Cao",
+        "Zihao Liu",
+        "Binxuan Zhao",
+        "Jiahao Wang",
+        "Qihang Ai",
+        "Rui Song",
+        "Yitong Wang",
+        "Zhendong Wang",
+        "Yan Shu",
+        "Zhouyang Li",
+        "Niantong Li",
+        "Weixu Qiao",
+        "Guangzheng Hu",
+        "Hu Wei",
+        "Yanan Wang",
+        "Bing Zhao",
+        "Yunfei Mao",
+        "Siyu Wang",
+        "Hongqing Chen",
+        "Chang Si",
+        "Zhixiang Ruan",
+        "Xing Wang",
+        "Langshi Chen",
+        "Man Yuan",
+        "Deqing Li",
+        "Yujia Wu",
+        "Keyue Jiang",
+        "Xingrui Wang",
+        "Kuan Zhou",
+        "Yu Wu",
+        "Hao Meng",
+        "Xiaofei Sun",
+        "Na Ni",
+        "Zenan Liu",
+        "Tingkun Wen",
+        "Xiaoxiao Xu",
+        "Lin Qu",
+        "Dayiheng Liu",
+        "An Yang",
+        "Fei Zong",
+        "Hongzhu Shi",
+        "Hai Xu",
+        "Wei Wang",
+        "Yichang Zhang",
+        "Jiamang Wang",
+        "Lionel M. Ni",
+        "Heung-Yeung Shum",
+        "Bo Zheng",
+        "Chenfei Wu"
+      ],
+      "abstract": "Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 17,
+        "comments": 2,
+        "organization": "Qwen",
+        "githubRepo": "https://github.com/QwenLM/Qwen-Image-2.1"
+      },
+      "url": "https://arxiv.org/abs/2612.18943",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18943",
+      "topics": [
+        "Multimodal & Vision",
+        "Efficiency",
+        "Alignment & Safety",
+        "Agents",
+        "Reinforcement Learning"
+      ],
+      "score": 77,
+      "heuristicScore": 24.3,
+      "tier": "lead",
+      "why": "Matches Multimodal & Vision and Efficiency · 17 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.17541",
+      "title": "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
+      "authors": [
+        "Hyeongmin Lee",
+        "Seonghu Jeon",
+        "Sunghwan Hong",
+        "Jaeyoon Jung",
+        "Suhwan Choi",
+        "Jin Hyeon Kim",
+        "Seungryong Kim",
+        "Yunsung Lee"
+      ],
+      "abstract": "A robot arm that works with an uncontrolled partner, such as another robot or a person, must keep pace with that partner. We ask whether a policy learned from demonstrations can keep pace with a partner whose timing differs from that of its demonstrations. To find out, we introduce CollaParte, a benchmark built from bimanual demonstrations in which the two arms no longer share one policy. The learned policy controls only the left arm, and the right arm moves on its own as the partner. The partner keeps its role and trajectory but changes its timing by pausing or by moving slower or faster. We find that the success rates of current policies drop sharply under these changes. When the partner takes a long pause at a point where the left arm must wait for it, as in a handover, the success rate of $\\pi_{0.5}$ falls from 46% to 10%. Yet the same policy recovers its full 46% success if held still until the partner is ready. The policies know what to do, but not when. They follow the timing of their demonstrations rather than their partner's. We trace this to action leakage in action chunking. While a policy waits, the chunk of actions it learns to predict already contains the departure that follows the wait, so it learns to guess when to move on instead of waiting for its partner. We propose Fermata, three simple remedies that prevent early departures: they replace the leaked departure with the held waiting pose, mask it from the loss, or hold the left arm with a learned wait detector. Each remedy more than doubles the success rate of $\\pi_{0.5}$ under long pauses, from 10% to between 27% and 34%. On a physical bimanual robot, replacing this departure with the held waiting pose raises success under an 8 s pause from 22% to 50%.",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "announceType": "cross",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 41,
+        "comments": 3,
+        "organization": "maum-ai",
+        "githubRepo": "https://github.com/worv-ai/collaparte"
+      },
+      "url": "https://arxiv.org/abs/2612.17541",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17541",
+      "topics": [
+        "Evaluation"
+      ],
+      "score": 73,
+      "heuristicScore": 23.2,
+      "tier": "notable",
+      "why": "Matches Evaluation · 41 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.13193",
+      "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
+      "authors": [
+        "Yunze Liu",
+        "Jing Wang",
+        "Jin Cao",
+        "Haonan Ge",
+        "Wenkun He",
+        "Zhuoyang Zhang",
+        "Dantong Niu",
+        "Yunong Liu",
+        "Boyi Li",
+        "Zhen Dong",
+        "Yuke Zhu",
+        "Linxi \"Jim\" Fan",
+        "Song Han",
+        "Han Cai"
+      ],
+      "abstract": "Robota-RSI automates recursive self-improvement of robot-use harnesses. Coding agents revise harness instructions and executable tools using execution feedback while model weights remain fixed. Pre-training learns one shared strategy and executable library across source tasks. Consolidation packages tool compositions, checks, and recovery into skills exposed as native tools, producing Robota-Harness. Post-training adapts the strategy of a separate copy to each target task, retaining the inherited skills. On 34 RoboDojo configurations, Robota-Harness raises Opus 5.5 success from 9.1% to 49.4%. On jointly successful layouts, it runs 1.49 times faster and reduces model cost by 45.5% relative to the pretrained harness. The Opus-pretrained and consolidated harnesses transfer unchanged to PEAR and GPT-6.2 Astra. Direct reuse of Robota-Harness yields 24.4% and 65.3% success, respectively. With a platform adapter, the same strategy and tools also transfer to LIBERO-Long, raising Opus 5.5 success from 56% to 80% on unseen initial states. On ten RoboWild tasks, post-training from Robota-Harness reaches mean final task progress of 0.488 versus 0.293 from scratch after 30 updates per task. Post-training in a real-to-sim reconstruction of a dual-arm YAM cell transfers to the real robot for Mahjong Kong and Logo Assembly.",
+      "categories": [],
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 13,
+        "comments": 2,
+        "organization": "NVIDIA",
+        "githubRepo": "https://github.com/robota-ai/robota"
+      },
+      "url": "https://arxiv.org/abs/2612.13193",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13193",
+      "topics": [
+        "Language Models",
+        "Agents"
+      ],
+      "score": 71,
+      "heuristicScore": 22.4,
+      "tier": "notable",
+      "why": "Matches Language Models and Agents · 13 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.12533",
+      "title": "AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization",
+      "authors": [
+        "Haowen Gao",
+        "Shasha Guo",
+        "Liang Pang",
+        "Haoran Chen",
+        "Zhaoyang Liu",
+        "Huawei Shen",
+        "Xueqi Cheng"
+      ],
+      "abstract": "Adapting tool-using agents to new API ecosystems presents two challenges. First, the scarcity of demonstrations involving unfamiliar APIs limits the initial policy's ability to generate successful trajectories. Under binary outcome rewards, GRPO assigns zero advantages when all rollouts in a group fail. Second, vanilla GRPO assigns a uniform trajectory-level advantage across generated tokens, overlooking differences among necessary, redundant, and erroneous API calls. We introduce AnyTool-Agent, a two-stage framework that leverages API specifications and sandbox execution to address these challenges. API-Guided Compositional Synthesis constructs tasks bottom-up from target API combinations and existing environment entities. Expert trajectories that pass semantic verification provide supervised fine-tuning demonstrations, while their core API sequences, after successful replay in fresh sandboxes, provide verified references for reinforcement learning. Execution-Grounded Policy Optimization (EGPO) combines reference matching, deterministic execution feedback, and within-group scarcity weighting of reference APIs to score actions without additional model inference during RL. Centered action scores multiplicatively reweight the outcome advantage while preserving the sum of action-level advantages within each trajectory. On AppWorld, our synthesis method covers 2.4 times as many distinct APIs as random exploration at 800 retained tasks per method. Compared with an AppWorld adaptation of APIGen-MT, our method yields 2.16 times as many verified demonstrations per recorded token and, under matched demonstration counts and SFT budgets, improves SFT avg@4 by 10.26 percentage points. Across three backbones on AppWorld and two on BFCL multi-turn, EGPO improves avg@4 over vanilla GRPO by 2.53-6.60 and 3.81-7.38 percentage points, respectively, from matched SFT initializations.",
+      "categories": [],
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 2,
+        "githubRepo": "https://github.com/Siaaaaaa1/anytool-agent"
+      },
+      "url": "https://arxiv.org/abs/2612.12533",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12533",
+      "topics": [
+        "Agents",
+        "Reinforcement Learning"
+      ],
+      "score": 68,
+      "heuristicScore": 21.4,
+      "tier": "notable",
+      "why": "Matches Agents and Reinforcement Learning · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.16368",
+      "title": "ResiSight: Adapting Decoders to Visual Token Compression via On-Policy Self-Distillation",
+      "authors": [
+        "Jiatong Si",
+        "Zhengyang Liang",
+        "Zhihan Zhang",
+        "Lizi Liao"
+      ],
+      "abstract": "Visual-token compression speeds up vision-language models, but the discarded tokens can hold evidence the model needs. Adapting the decoder to the retained tokens helps, yet supervised fine-tuning learns only from reference responses, not from the errors a compressed model makes in its own generations. On-policy self-distillation (OPSD) supervises these generations with a teacher that sees all visual tokens, but its targets can depend on evidence the student no longer has, which can teach the student to hallucinate. We present ResiSight, an OPSD framework that adapts one decoder across visual-token budgets while regulating this guidance. Our key idea is to query the same teacher on each student prefix with all visual tokens and with only the retained ones: since the two views differ only in visual input, their disagreement indicates reliance on removed evidence. A Cross-Budget Compatibility Gate (CBCG) turns this disagreement into a soft weight on full-view supervision, and Paired Hellinger Rescue (PHR) focuses distillation on response positions whose predictions the image stabilizes. On Qwen3.5-9B at 11.1% token retention, ResiSight outperforms the compressed model and six training-based baselines on four benchmarks, even with FastV and PyramidDrop rankings unseen in training. At 1% retention, it improves basic OPSD on three hallucination benchmarks and affirms absent objects less often.",
+      "categories": [],
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 12,
+        "comments": 2,
+        "organization": "Singapore Management University"
+      },
+      "url": "https://arxiv.org/abs/2612.16368",
+      "pdfUrl": "https://arxiv.org/pdf/2612.16368",
+      "topics": [
+        "Efficiency",
+        "Language Models",
+        "Multimodal & Vision",
+        "Evaluation"
+      ],
+      "score": 64,
+      "heuristicScore": 20.3,
+      "tier": "notable",
+      "why": "Matches Efficiency and Language Models · 12 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.16826",
+      "title": "EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents",
+      "authors": [
+        "Nicholas Kluge Corrêa",
+        "Anna Höpfner",
+        "Aniket Sen"
+      ],
+      "abstract": "Benchmarks for tool-using agents should measure task performance, not fact recall, lenient grading, or luck with a working search engine. We introduce EvidenceQuest, a benchmark of 120 Brazilian Portuguese web-agent tasks built around four requirements: capability isolation, evaluation verifiability, grader reliability, and environmental reproducibility. Tasks are woven from chains of evidence in long-lived public sources and filtered with closed-book probes; numeric answers are scored by a typed, deterministic grader without an LLM judge (99.0% agreement with human review on 300 audited answers); and a frozen snapshot serves all tools offline, so runs replay exactly. Across 26 models, scores range from 0% to 99.2%, while thirteen models without tools solve only 2.7% of attempts. Local and live scores correlate at r=0.99, yet live search endpoints can substantially affect performance (degraded in five of ten live runs, costing one model up to 15 points), making live results less reliable and reproducible. Reasoning yields mixed results: in eleven of thirteen model pairs, its larger generation budget degrades accuracy. We release the tasks, harness, snapshot, and all traces for community use and further development.",
+      "categories": [],
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "organization": "Polyglot",
+        "githubRepo": "https://github.com/Polygl0t/EvidenceQuest"
+      },
+      "url": "https://arxiv.org/abs/2612.16826",
+      "pdfUrl": "https://arxiv.org/pdf/2612.16826",
+      "topics": [
+        "Agents",
+        "Evaluation",
+        "Reasoning",
+        "Language Models"
+      ],
+      "score": 63,
+      "heuristicScore": 20,
+      "tier": "notable",
+      "why": "Matches Agents and Evaluation · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.18769",
+      "title": "RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement",
+      "authors": [
+        "Lucian Gu",
+        "Hugo Liu",
+        "Phoenix Yang",
+        "Qianjun Pan",
+        "Harold Liu",
+        "Daniel Zhao",
+        "Tong Li",
+        "Bob Ye",
+        "Cyrus Lin",
+        "Gilfoyle Xu",
+        "Yan Qiao",
+        "Orleans Ou",
+        "Kai Chen"
+      ],
+      "abstract": "Whether an artificial intelligence (AI) system can learn from its own research experience to become a stronger researcher, and ultimately accelerate its own improvement, is one of the defining open problems of the field. As frontier agents begin executing long-horizon machine learning and scientific workflows, turning self-improvement (SI) and recursive self-improvement (RSI) from speculation into empirical science has become a central challenge. Yet existing evaluations leave a major blind spot: autonomous research benchmarks freeze the agent and grade only a single task outcome, whereas agent self-evolution benchmarks rely on short, simplified tasks that neither reflect real research complexity nor test whether gains transfer or compound. We introduce RSI-Compass, an open, extensible evaluation framework and benchmark suite for measuring autonomous research, self-improvement, and recursive self-improvement under leakage-free controls. Evaluating six frontier research systems and three distinct self-evolution paradigms uncovers three main findings: (i) no single frontier system dominates across AI systems and scientific discovery; (ii) outer-loop self-improvement reliably boosts long-horizon research, enabling a mid-tier agent to rival or surpass stronger static frontier systems; yet (iii) naive evolution is brittle, as aggressive updates trigger negative transfer when target models scale up and harness gains attenuate across environments. Built to be plug-and-play and algorithm-agnostic, RSI-Compass provides open tasks, verifiable containers, and a live leaderboard for researchers building and benchmarking the next generation of self-improving agents. Code: https://github.com/hypervolve-ai/rsi-compass",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 16,
+        "comments": 2,
+        "organization": "Hypervolve AI",
+        "githubRepo": "https://github.com/hypervolve-ai/rsi-compass"
+      },
+      "url": "https://arxiv.org/abs/2612.18769",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18769",
+      "topics": [
+        "Agents",
+        "Evaluation"
+      ],
+      "score": 61,
+      "heuristicScore": 19.3,
+      "tier": "notable",
+      "why": "Matches Agents and Evaluation · 16 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.10413",
+      "title": "SuperArt: Articulated Object Decomposition with Consistent Superquadrics",
+      "authors": [
+        "Daeun Lee",
+        "Minkyun Seo",
+        "Tiago Novello",
+        "Elisabetta Fedele",
+        "Jaesik Park",
+        "Francis Engelmann"
+      ],
+      "abstract": "Superquadric decomposition provides compact and interpretable representations of 3D objects. Recent works have explored superquadrics for jointly modeling the geometry and motion of articulated objects through per-instance optimization. Meanwhile, current feed-forward methods process point clouds from each articulation state independently, making it difficult to obtain consistent decompositions and recover motion. To this end, we present SuperArt, a framework that jointly recovers a shared superquadric decomposition and articulated motion from multi-state point clouds. It alternates attention within and across states to predict shared geometry and groups superquadrics that move together. Each group is assigned a shared screw axis and state-specific joint parameters. On PartNet-Mobility, it achieves competitive L1 Chamfer errors with less variation across states than per-state decomposition methods. Beyond reconstruction, our superquadric representation yields more accurate articulation estimates than the baselines without primitive representations. We further demonstrate its applicability to robotic manipulation and rearticulable object generation.",
+      "categories": [],
+      "publishedAt": "2026-12-07T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 28,
+        "comments": 3,
+        "organization": "Seoul National University"
+      },
+      "url": "https://arxiv.org/abs/2612.10413",
+      "pdfUrl": "https://arxiv.org/pdf/2612.10413",
+      "topics": [
+        "Interpretability"
+      ],
+      "score": 60,
+      "heuristicScore": 18.9,
+      "tier": "notable",
+      "why": "Matches Interpretability · 28 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.09384",
+      "title": "SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow",
+      "authors": [
+        "Hongcheng Gao",
+        "Yipeng Wei",
+        "Hongda Li",
+        "Xinyi Zhou",
+        "Jianwei Wen",
+        "Yi Li",
+        "Shuo Sun",
+        "Yu Lei",
+        "Weiheng Li",
+        "Yajiao Wang"
+      ],
+      "abstract": "Large language models (LLMs) are adept at generating general-purpose code but struggle in semiconductor engineering, where programs must follow the interfaces and conventions of specific industrial software, and such code is scarce in general training data. We present SiliconCoder, a 27B code LLM for semiconductor engineering that improves domain coding ability through a knowledge-tree-driven data flywheel and two-stage training. The flywheel maps industrial workflow stages to software packages and organizes each package's functions into a knowledge tree. Model performance on held-out tree-anchored tasks identifies evolving knowledge and capability gaps, guiding multiple rounds of targeted data collection and synthesis of automatically verifiable coding tasks with ground-truth answers. We first distill verified teacher responses, then train on the model's own verified responses once distillation gains plateau. When all samples for a task fail verification, its ground-truth answer guides error diagnosis and repair, yielding verified repair trajectories for training. Across 10 coding benchmarks spanning register-transfer-level (RTL) design, VHDL, Python hardware description languages (HDLs), SPICE netlists, and design-rule scripting, SiliconCoder scores higher than its base model on every benchmark, averaging 70.93% versus 52.47% while generating 37.2% fewer output tokens on average. With about 100times fewer parameters, it performs on par with its 2.8T-parameter distillation teacher Kimi K3 and beats it on five benchmarks, and outperforms Gemini 3.0 Flash and Claude Sonnet 5.0.",
+      "categories": [],
+      "publishedAt": "2026-12-06T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 15,
+        "comments": 2,
+        "organization": "Zhiman AI",
+        "githubRepo": "https://github.com/Zhiman-BJ/SiliconCoder"
+      },
+      "url": "https://arxiv.org/abs/2612.09384",
+      "pdfUrl": "https://arxiv.org/pdf/2612.09384",
+      "topics": [
+        "Language Models",
+        "Evaluation",
+        "Efficiency"
+      ],
+      "score": 59,
+      "heuristicScore": 18.8,
+      "tier": "notable",
+      "why": "Matches Language Models and Evaluation · 15 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.12662",
+      "title": "Vibrics: Evaluating, Diagnosing, and Refining Video Generation Pipelines",
+      "authors": [
+        "Haowen Gao",
+        "Haoran Chen",
+        "Yuexiang Xie",
+        "Can Wang",
+        "Shasha Guo",
+        "Liang Pang",
+        "Xuanrui Lin",
+        "Zhaoyang Liu",
+        "Yaliang Li",
+        "Huawei Shen",
+        "Xueqi Cheng"
+      ],
+      "abstract": "Evaluating video generation pipelines requires assessing both the quality of generated videos and how user requirements are preserved and realized across pipeline stages. Existing evaluators focus largely on final outputs, often overlooking fine-grained requirements and offering limited insight into pipeline failures. We introduce Vibrics, a unified framework that constructs request-specific rubrics from original requests and reference media and freezes them before examining candidates for scoring. A Judge Agent adaptively gathers evidence to assess criteria across rewritten prompts, available process traces, and generated videos. Video assessments yield Fulfillment (request satisfaction), Craft (visual quality), and their combined Utility. Informed by our analysis of human aesthetic preferences, the agent integrates criterion-level findings and audiovisual evidence into holistic judgments. Cross-stage assessments distinguish requirements lost during rewriting from those retained in the prompt but unrealized in the video. We construct Vibrics-Bench, crossing five prompt sources with five video generators across 240 open-ended requests covering 6,000 videos. Across 120 requests, Vibrics achieves 74.7% mean ordering accuracy against expert judgments. Human preferences extend beyond aggregate attribute ratings. Rubric-guided evaluation reduces repeated-score standard deviation from 0.48 to 0.13. Human and automatic evaluations reveal generator-dependent rewriting gains and larger average changes in Fulfillment than Craft. Finally, Vibrics-Refine uses criterion-level diagnoses to revise production plans and prompts, targeting unmet requirements while aiming to preserve successful elements. In five-way expert comparisons of regenerated videos, it achieves a first-place share of 54.4%, more than three times the 17.1% achieved by VISTA.",
+      "categories": [],
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 8,
+        "comments": 2,
+        "githubRepo": "https://github.com/Siaaaaaa1/vibrics-project"
+      },
+      "url": "https://arxiv.org/abs/2612.12662",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12662",
+      "topics": [
+        "Multimodal & Vision",
+        "Agents",
+        "Evaluation"
+      ],
+      "score": 59,
+      "heuristicScore": 18.5,
+      "tier": "notable",
+      "why": "Matches Multimodal & Vision and Agents · 8 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.14829",
+      "title": "X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents",
+      "authors": [
+        "Hengtao Wu",
+        "Zhanxun Liu",
+        "Ningkai Wu",
+        "Yifan Duan",
+        "Xie Chen"
+      ],
+      "abstract": "Real-time voice agents are evolving from pure conversation to performing tasks for users during interaction, making it essential to sustain natural dialogue while long-running tasks execute. Recent frontend-backend dual-agent architectures separate real-time conversation from backend execution, yet the frontend model still handles speaking and acting within a single generation stream, causing mutual interference. We present X-Live, a full-duplex voice agent system for real-time conversation and asynchronous background task execution. Its frontend model, X-Live Dual, uses an action-gated dual-branch architecture that generates natural dialogue and tool control concurrently across two parallel branches. Existing benchmarks, such as Full-Duplex-Bench v3, primarily focus on synchronous tool invocation and do not cover long-running asynchronous workflows. To bridge this gap, we introduce AsyncVoiceBench, a streaming speech benchmark for concurrent multi-task control and multi-turn dialogue. On Full-Duplex-Bench v3, X-Live leads open-source systems and matches or surpasses GPT-Realtime. On AsyncVoiceBench, it more than doubles the strongest external baseline's Pass@1 (0.470 vs. 0.230) and achieves substantial gains in response quality (0.471), naturalness (0.618), and follow-up answer rate (72.4%), demonstrating the effectiveness of dual-branch parallelism for speaking and acting. Code, models, dataset, and benchmark are available at https://hengtaowu.github.io/xlive.",
+      "categories": [],
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 2,
+        "githubRepo": "https://github.com/HengtaoWu/xlive"
+      },
+      "url": "https://arxiv.org/abs/2612.14829",
+      "pdfUrl": "https://arxiv.org/pdf/2612.14829",
+      "topics": [
+        "Agents",
+        "Evaluation",
+        "Data"
+      ],
+      "score": 58,
+      "heuristicScore": 18.2,
+      "tier": "notable",
+      "why": "Matches Agents and Evaluation · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.18003",
+      "title": "Self-Awareness in Frontier Language Models",
+      "authors": [
+        "Pengrui Han",
+        "Peiyang Song",
+        "Xueqiang Xu",
+        "Ge Liu",
+        "Jiaxuan You"
+      ],
+      "abstract": "A model that can predict its own behavior can help users decide when to rely on it and help researchers monitor its behavior. Prior work has studied self-prediction on a limited amount of individual tasks using fixed datasets, limiting the generality of any finding derived and of measurement framework itself. We argue that this form of self-awareness should be a top-level dimension of model evaluation, parallel to, for example, robustness and generalization. We introduce the Self-Awareness Index, a scalable framework that measures the alignment between a model's predictions and observed behavior. It requires no reference answers and can be seamlessly generalized to new behaviors, tasks, and models. We evaluate 18 frontier models on five behavioral categories using 12 datasets spanning six general task domains, measuring accuracy, discrimination, and privilege. Our evaluation reveals three core patterns. First, models often predict the direction of differences in their behavior across questions even when their numerical predictions are inaccurate. Second, results on a single task vary substantially, but a stable ordering of models emerges once tasks and behaviors are combined. Third, models that predict these differences well for one behavior tend to do so for the others, suggesting a general component of self-awareness.",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 2,
+        "organization": "University of Illinois at Urbana-Champaign"
+      },
+      "url": "https://arxiv.org/abs/2612.18003",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18003",
+      "topics": [
+        "Language Models",
+        "Alignment & Safety",
+        "Evaluation",
+        "Robustness & Continual Learning"
+      ],
+      "score": 56,
+      "heuristicScore": 17.6,
+      "tier": "notable",
+      "why": "Matches Language Models and Alignment & Safety · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.17741",
+      "title": "SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions",
+      "authors": [
+        "William Watson",
+        "Nicole Cho",
+        "Chip Huyen",
+        "Brian Jabarian",
+        "Niloofar Mireshghallah"
+      ],
+      "abstract": "We introduce SwingState, a capability and safety benchmark for AI forecasting agents. First, it evaluates forecast accuracy against the collective judgment reflected in prediction market prices. Second, it enables human oversight and control by tracing and intervening in agents' forecasting decisions. Seven language models predict 506 races' outcomes in the 2026 U.S. midterm elections over the course of five weeks up to Election Day. SwingState archives each agent's objective, search query, prediction market quotes, and subsequent forecasts. We then replay selected decision points to understand how counterfactual information influences agentic behavior. Polymarket's prices achieve a lower average Brier loss (lower is better) than every agent across the five weeks, even after agents see its prices. Moreover, we learn that agents frequently fail to construct concrete search plans and execute on them--and cannot always calibrate their forecasts with new information. Interestingly, we find that agents prematurely choose to stop researching, hastily arriving at a decision. Yet requiring them to search one more time reduces their Brier loss by 0.92 points. Finally, agents exhibit large heterogeneity: Claude Opus 5.5 forecasts best but searches poorly, and pairing GPT-6 Luna's search with Opus's reading achieved a lower Brier loss than any model working alone on hard races. Although frontier AI agents fall short of collective human intelligence in forecasting electoral behavior, understanding their decisions offers an opportunity to improve them. As such, we release 121,236 forecasts and 23,465 search records at https://www.swingstatebench.com.",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CY",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 4,
+        "comments": 3,
+        "organization": "Carnegie Mellon University",
+        "githubRepo": "https://github.com/nextBillyonair/SwingState"
+      },
+      "url": "https://arxiv.org/abs/2612.17741",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17741",
+      "topics": [
+        "Evaluation",
+        "Agents",
+        "Language Models"
+      ],
+      "score": 54,
+      "heuristicScore": 17,
+      "tier": "notable",
+      "why": "Matches Evaluation and Agents · 4 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.15490",
+      "title": "StreamJIT: Duplex inference for Timely Proactive Video Interaction",
+      "authors": [
+        "Xuyi Yang",
+        "Xiaohan Wang",
+        "Wenhao Zhang",
+        "Chenlong Wang",
+        "Ziyu Xu",
+        "Hohin Kwan",
+        "Zheng Ji",
+        "Songlin Yang",
+        "Anyi Rao"
+      ],
+      "abstract": "Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-in-Time), which decouples answer preparation from notification delivery to enable low-latency responses and accurate proactive notifications. Its duplex architecture advances perception and candidate answer generation in parallel on shared visual features, moving part of answer computation before triggering while maintaining continuous observation. A temporal notification module learns when to deliver these candidates through request-level sequence supervision, treating valid notification times for each event as alternatives while jointly constraining event coverage, response timing, and notification counts. We further introduce JIT-Respond and request fulfillment rate (RFR) to evaluate complete request fulfillment across single-occurrence, recurring-event, and no-event monitoring scenarios. On JIT-Respond, StreamJIT achieves an RFR of 38.96%, compared with 15.58% for its Qwen3-VL-4B-Instruct backbone baseline. This work highlights the effectiveness of duplex architecture for streaming video models, paving the way for future bounded-memory streaming systems.",
+      "categories": [],
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 24,
+        "comments": 2,
+        "organization": "MMLab@HKUST",
+        "githubRepo": "https://github.com/YXY0807/StreamJIT"
+      },
+      "url": "https://arxiv.org/abs/2612.15490",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15490",
+      "topics": [],
+      "score": 53,
+      "heuristicScore": 16.9,
+      "tier": "notable",
+      "why": "24 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.17342",
+      "title": "MAGE: Metric Agentic Geometry Estimation using Accidental Rulers",
+      "authors": [
+        "Guangzhao He",
+        "Linyi Jin",
+        "Pratul P. Srinivasan",
+        "Hadar Averbuch-Elor",
+        "Wei-Chiu Ma",
+        "George Kopanas",
+        "Noah Snavely",
+        "Aleksander Holynski",
+        "Jonathan T. Barron",
+        "Philipp Henzler",
+        "Dor Verbin"
+      ],
+      "abstract": "Modern geometry estimation models can reliably recover relative scene geometry from an image or video, but often struggle to accurately estimate its metric scale. Learning to estimate scale accurately requires large amounts of real-world data, which are difficult to collect outside of controlled indoor environments or driving vehicles. As a result, current metric depth estimators rely heavily on synthetic datasets or narrow sensor domains, causing severe generalization errors when applied to arbitrary and unconstrained real-world inputs. In this work, we unlock vast quantities of in-the-wild supervision by leveraging accidental rulers - objects present in images and videos, whose physical dimensions are known or can be found on the Internet. To utilize these cues, we introduce an agentic pipeline that automatically identifies these rulers, retrieves their physical size distributions, and uses them as scale references to convert relative geometry into accurate metric depth. Using this pipeline, we curate a diverse metric depth dataset of 100K frames derived from 2.3 million video clips, and use it to train a monocular metric depth model. Our model outperforms existing state-of-the-art baselines, reducing average absolute relative error by 24.2% on standard metric depth benchmarks across a varied collection of indoor and outdoor datasets, demonstrating that our agentic data curation pipeline offers a highly effective approach to obtaining scalable 3D vision training data grounded in real-world metric scale.",
+      "categories": [],
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 4,
+        "comments": 2,
+        "organization": "GoogleDeepMind"
+      },
+      "url": "https://arxiv.org/abs/2612.17342",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17342",
+      "topics": [
+        "Agents",
+        "Data",
+        "Evaluation"
+      ],
+      "score": 53,
+      "heuristicScore": 16.6,
+      "tier": "notable",
+      "why": "Matches Agents and Data · 4 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.03282",
+      "title": "Harnessing Intact Semantic Representation for Discrete Visual Generation",
+      "authors": [
+        "Yueming Pan",
+        "Xiaolong Sun",
+        "Tianci Bi",
+        "Yongjian Zhang",
+        "Jingwen Fu",
+        "Ruoyu Feng",
+        "Shuyuan Tu",
+        "He Zhang",
+        "Chang Liu",
+        "Nanning Zheng"
+      ],
+      "abstract": "Discrete diffusion for visual generation offers a promising path toward unified multimodal modeling through its compatibility with language models and efficient parallel sampling. However, its image generation quality still lags behind continuous diffusion models. Recent advances in continuous diffusion have leveraged semantic priors from pretrained visual encoders to improve generation quality, yet their potential remains underexploited in discrete diffusion. In this paper, we propose Intact Semantic Representation-Guided Discrete Diffusion (IRD), a framework that jointly generates semantic representations and reconstruction-oriented image latents, leveraging high-level semantic guidance while preserving low-level image details. We observe that vanilla joint modeling can predict meaningful semantic information even at early denoising stages, yet progressive unmasking in discrete diffusion retains only a subset of predicted tokens, preventing complete semantic information from being carried forward and hindering generation quality. To overcome the limitation of incomplete propagation, we introduce a dedicated self-conditioning mechanism, which reuses previous-step uncommitted predictions to provide intact semantic guidance throughout the denoising process. Experiments on class-conditional ImageNet 256x256 demonstrate that IRD achieves a state-of-the-art FID of 1.17 among discrete diffusion methods, delivering generation quality comparable to leading continuous diffusion models. Code will be publicly available at https://github.com/yuemingPAN/IRD.",
+      "categories": [],
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 10,
+        "comments": 2,
+        "organization": "Xi'an Jiaotong University",
+        "githubRepo": "https://github.com/yuemingPAN/IRD"
+      },
+      "url": "https://arxiv.org/abs/2612.03282",
+      "pdfUrl": "https://arxiv.org/pdf/2612.03282",
+      "topics": [
+        "Multimodal & Vision",
+        "Language Models"
+      ],
+      "score": 52,
+      "heuristicScore": 16.4,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision and Language Models · 10 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.17597",
+      "title": "EfficientJev: Data-Free Typed Decision Acceleration with Binary Balanced Permutations",
+      "authors": [
+        "Hyesung Jeon",
+        "Horia Margarit",
+        "Khushi Gupta",
+        "Jinwon Lee",
+        "Jae-Joon Kim"
+      ],
+      "abstract": "Typed decisions have emerged for large language model agents to make frequent decisions efficiently in dynamically changing contexts. This efficiency comes from fast prefill-based option scoring instead of slow generation, but the scoring is largely biased by the option order. Permutation at runtime reduces this bias error by averaging the scores over several option orders (Layouts). However, its computational cost grows in proportion to the number of Layouts, up to K! for K options, so making it efficient yet accurate remains a challenge. We introduce EfficientJev, a novel data-free framework that accelerates typed decisions without post-training or calibration. EfficientJev introduces the Binary Balanced Layout set that largely reduces the order bias with only O(log K) Layouts. We extend this approach with cross-Layout KV reuse, which approximates the given Layout set from a few exact Layouts, and propose permutation-aware sparse inference, both of which further reduce latency for any given Layout set. Across 16 models and 18 benchmarks, EfficientJev achieves higher accuracy than prior works at 1.3 to 3.8x lower latency and matches or exceeds reasoning on most models at 8.5 to 156x lower latency.",
+      "categories": [
+        "cs.CL"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 7,
+        "comments": 2,
+        "organization": "AI at Meta"
+      },
+      "url": "https://arxiv.org/abs/2612.17597",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17597",
+      "topics": [
+        "Reasoning",
+        "Language Models",
+        "Agents",
+        "Evaluation"
+      ],
+      "score": 51,
+      "heuristicScore": 16.2,
+      "tier": "radar",
+      "why": "Matches Reasoning and Language Models · 7 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.15773",
+      "title": "DecisionScore: Exploring Decision Models for Summarization Evaluation",
+      "authors": [
+        "Haohan Yuan",
+        "Xi Niu",
+        "Zhen Tan",
+        "Depeng Xu",
+        "Haopeng Zhang"
+      ],
+      "abstract": "Two widely used approaches to automatic summarization evaluation are pre-trained language model (PLM)-based evaluators and prompted large language model (LLM) judges. The former are efficient but often limited in flexibility, while the latter are flexible but costly. Recent decision models build on the language understanding and instruction-following capabilities of LLMs and are specifically post-trained for decision-making. They directly return answer probabilities without autoregressive generation. In this work, we introduce Decision-as-a-Judge, a new paradigm for summarization evaluation. Our framework, DecisionScore, explores decision models for faithfulness and coverage evaluation in zero-shot and fine-tuned settings. DecisionScore-ZS outperforms all baselines in overall faithfulness at an estimated API cost as low as 1/70 of G-Eval's. DecisionScore-FT provides a unified 2B local evaluator that requires only one forward pass per summary-level judgment and outperforms all local baselines in overall faithfulness and on both coverage benchmarks. On an independent benchmark featuring LLM-generated summaries, DecisionScore-FT achieves the strongest agreement with human faithfulness judgments among the evaluated methods. Our analysis further examines the roles of the underlying model and scoring mechanism, revealing how decision probabilities capture quality differences missed by generated ratings. We will release our code and fine-tuned model.",
+      "categories": [],
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 2,
+        "organization": "University of North Carolina at Charlotte",
+        "githubRepo": "https://github.com/HaohanYuan01/DecisionScore"
+      },
+      "url": "https://arxiv.org/abs/2612.15773",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15773",
+      "topics": [
+        "Evaluation",
+        "Language Models"
+      ],
+      "score": 51,
+      "heuristicScore": 16,
+      "tier": "radar",
+      "why": "Matches Evaluation and Language Models · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.17769",
+      "title": "CALM: Construct Alignment in Language Models",
+      "authors": [
+        "Jiaee Cheong",
+        "Onur Altay Topalo\\u{g}lu",
+        "Yusuf Meri\\c{c} Karada\\u{g}",
+        "G\\\"ulay Oklan",
+        "\\.Ismail Talaz",
+        "Doruk Berke Yurtsizoglu",
+        "Paul Liang",
+        "Sinan Kalkan"
+      ],
+      "abstract": "Evaluation of large language models (LLMs) and vision-language models (VLMs) relies on the assumption that evaluation measures the constructs they claim to assess. Yet, whether these measurements are construct-aligned remains largely un- explored, which may lead to incorrect assumption about model capability. We formalize construct alignment as the consistency between a target construct, model behavior, and its evaluation measurement, and introduce CALM, a framework for evaluating construct alignment across black-box and open-source foundation models. CALM uses atomic semantic interventions that modify a target construct while minimizing changes to non-target content, and evaluates whether model behavior and measurements respond consistently to these interventions. We conduct experiments across multiple constructs (fairness, privacy, robustness, safety and truthfulness), datasets, tasks, models, settings, and metrics. Our results reveal that CALM is effective at detecting construct misalignment and there exists variation in alignment across constructs and models, with alignment often dependent on context and operationalization. We further find that model rankings are largely unpreserved across most settings, suggesting that conclusions about model capability can depend substantially on how constructs are operationalized.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.17769",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17769",
+      "topics": [
+        "Alignment & Safety",
+        "Language Models",
+        "Multimodal & Vision",
+        "Evaluation",
+        "Robustness & Continual Learning"
+      ],
+      "score": 47,
+      "heuristicScore": 15,
+      "tier": "radar",
+      "why": "Matches Alignment & Safety and Language Models."
+    },
+    {
+      "id": "2612.18631",
+      "title": "Can We Linearize Transformers without Training? An Analysis of Random Feature Approximation for Attention Maps",
+      "authors": [
+        "Hikari Otsuka",
+        "Daiki Chijiwa",
+        "Daichi Fujiki",
+        "Susumu Takeuchi",
+        "Masato Motomura"
+      ],
+      "abstract": "Linearizing causal softmax attention using random features (RFs) is a promising approach for reducing the computational and memory costs that grow with sequence length in autoregressive models. Since RF approximation replaces the exponential kernel with an inner product of random feature maps without modifying pretrained model parameters, it can in principle enable training-free attention linearization. Nevertheless, existing RF-based linearization methods have struggled to preserve pretrained model performance without additional training. To understand this gap, we theoretically analyze the limitations of approximating the exponential kernel in softmax attention with RFs. We prove that unbiased RF-based linearization suffers from unavoidable kernel-approximation errors that grow exponentially, even under practical input configurations. Furthermore, we empirically validate our theoretical results and investigate how kernel-approximation errors affect downstream task performance in training-free linearization. We find that a small number of unbiased RF-based kernel approximations with large errors can substantially contribute to downstream performance degradation.",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 7,
+        "comments": 2,
+        "githubRepo": "https://github.com/Hikari43/RF-for-TFL"
+      },
+      "url": "https://arxiv.org/abs/2612.18631",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18631",
+      "topics": [
+        "Language Models"
+      ],
+      "score": 47,
+      "heuristicScore": 15,
+      "tier": "radar",
+      "why": "Matches Language Models · 7 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.15199",
+      "title": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding",
+      "authors": [
+        "Zheng Cao",
+        "Yuncong Yang",
+        "Jiaben Chen",
+        "Kushaan Naskar",
+        "Haoyu Zhen",
+        "Chuang Gan"
+      ],
+      "abstract": "Scaling action-conditioned world models across robots and environments requires interpreting what actions mean in each setup. The same numerical command can produce different visual consequences across embodiments, camera configurations, and control conventions, complicating both learning from heterogeneous robot data and adaptation to unfamiliar setups. We introduce DejaWorld, a framework for training and adapting action-conditioned video world models through in-context dynamics grounding. During training, DejaWorld learns to select relevant video-action examples from each query's setup and use them as context for prediction, enabling a shared model to learn across heterogeneous robot data. At inference time, the same mechanism enables in-context adaptation to unseen setups without parameter updates or dedicated calibration. Experiments show that prediction quality improves as experience accumulates during deployment. Policy experiments further show that DejaWorld improves task success by enabling a GPT-based vision-language policy to preview the visual consequences of candidate actions before deciding which to execute. DejaWorld thus extends world-model scaling beyond training, turning accumulated experience into more accurate predictions and better robot decisions.",
+      "categories": [],
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 4,
+        "comments": 2
+      },
+      "url": "https://arxiv.org/abs/2612.15199",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15199",
+      "topics": [
+        "Multimodal & Vision"
+      ],
+      "score": 47,
+      "heuristicScore": 15,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision · 4 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.17905",
+      "title": "R$^2$EC: A Reasoning-centric Referring Expression Comprehension Benchmark with Progressive Reasoning Agent",
+      "authors": [
+        "Zongjian Wu",
+        "Tong Zhang",
+        "Shijie Zhang",
+        "Lei Zhang"
+      ],
+      "abstract": "Referring Expression Comprehension (REC) aims to detect visual targets by the given images and corresponding natural language expressions. Despite recent advances in vision-language models, existing REC benchmarks cover limited reasoning scenarios and impose restrictive task settings, typically assuming that each expression maps to a unique object. To address these limitations, we introduce R$^2$EC, a reasoning-centric benchmark for open-world REC. R$^2$EC features three key advancements: (1) diverse reasoning scenarios including forged sample reasoning, artistic and sports understanding, visually intensive settings, and more; (2) variable target counts covering none-target, single-target, and multi-target scenarios; (3) flexible image inputs supporting single-image and multi-image inputs. Furthermore, as conventional metrics are insufficient for this generalized task setting, we propose Generalized Grounding Accuracy Metric (GGA), a unified metric for evaluating REC performance across diverse scenarios. Finally, we develop a progressive reasoning agent (ProRA), which decouples complex expressions into core semantics and sub-evidences via a three-stage Observation-Candidate Generation-Verification cascade, alleviating target omission and confusion between visually similar instances. Extensive experiments demonstrate that R$^2$EC substantially challenges existing models in complex reasoning scenarios, paving the way for reasoning-centric REC.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.17905",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17905",
+      "topics": [
+        "Reasoning",
+        "Agents",
+        "Evaluation",
+        "Language Models",
+        "Multimodal & Vision"
+      ],
+      "score": 47,
+      "heuristicScore": 14.8,
+      "tier": "radar",
+      "why": "Matches Reasoning and Agents."
+    },
+    {
+      "id": "2612.15898",
+      "title": "Agentic Skill Attribution via Causal Graph Discovery",
+      "authors": [
+        "Yuzhu Mao",
+        "Liang Zhao"
+      ],
+      "abstract": "As large language model (LLM) agents are deployed in increasingly complex interactive environments, reusable skill documents have emerged as a modular way to store procedural knowledge. These documents can be incorporated into the agent's input context as needed. However, recent benchmarks reveal that even carefully crafted skill documents can contain redundant or harmful chunks that degrade task performance. This motivates the problem of agentic skill attribution, which asks how individual skill chunks influence task success. To address this problem, this paper proposes Skill Attribution via Causal Discovery (SACD), a framework that recovers the skill-behavior-outcome attribution pathway by modeling agent-environment interactions as a heterogeneous graph over task contexts, skill chunks, agent behaviors, and task success. SACD collects both skill-level and behavior-level interventional data to mitigate confounding in observational rollouts, and adapts differentiable causal discovery to jointly learn the underlying causal structure and mechanisms. The learned model supports two attribution settings: post-hoc diagnosis, which identifies beneficial, harmful, or neutral chunks based on the behaviors promoted within executed trajectories, and pre-hoc prediction, which estimates skill-induced behavior and outcome distributions prior to execution. Across multiple benchmarks, SACD's post-hoc diagnosis enables harmful-chunk removal that improves success rates by 20.3% on average, and neutral-chunk pruning that compresses skill text by 31.5% with negligible performance loss. In pre-hoc settings, SACD also consistently outperforms correlation-based and standard causal discovery baselines in behavior and outcome prediction. These results highlight SACD's potential for interpreting, auditing, and improving agent skill documents.",
+      "categories": [],
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 1,
+        "organization": "Emory University ",
+        "githubRepo": "https://github.com/yz-mao/SACD"
+      },
+      "url": "https://arxiv.org/abs/2612.15898",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15898",
+      "topics": [
+        "Agents",
+        "Language Models",
+        "Evaluation",
+        "Efficiency"
+      ],
+      "score": 47,
+      "heuristicScore": 14.8,
+      "tier": "radar",
+      "why": "Matches Agents and Language Models · 1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.16349",
+      "title": "Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion",
+      "authors": [
+        "Jusen Du",
+        "Yuyang Zhao",
+        "Yu Cheng",
+        "Song Han",
+        "Han Cai"
+      ],
+      "abstract": "Sparse attention accelerates video diffusion transformers by computing softmax attention on a small subset of key blocks, but the attention on the remaining blocks is either discarded or approximated from the current queries and keys. We view attention as a mixture of regional outputs, which separates how much attention each region receives from how this attention is distributed within the region. In video models, this distribution is highly regular. Once normalized within each key frame, the spatial attention of each head follows a head-specific pattern that recurs across frames and inputs, and a per-head template calibrated offline reduces the conditional KL divergence by 66.3% relative to a uniform pattern. Building on this structure, we propose Frame Attention, which computes exact attention on routed blocks and reconstructs the remaining blocks at low cost from the calibrated templates, weighted by attention masses estimated from pooled queries and keys. We evaluate Frame Attention on Wan2.1-1.3B and LTX-Video and further scale it to the 33B-parameter MiniMax-H3. With about 10% exact attention, it generates the videos closest to those of dense attention and achieves the highest overall VBench scores among the sparse methods, while running 5.3times faster than FlashAttention and 1.7times faster end to end. Code is available at https://github.com/JusenD/FrameAttention",
+      "categories": [],
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 10,
+        "comments": 2,
+        "githubRepo": "https://github.com/JusenD/FrameAttention"
+      },
+      "url": "https://arxiv.org/abs/2612.16349",
+      "pdfUrl": "https://arxiv.org/pdf/2612.16349",
+      "topics": [
+        "Language Models"
+      ],
+      "score": 46,
+      "heuristicScore": 14.4,
+      "tier": "radar",
+      "why": "Matches Language Models · 10 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.17323",
+      "title": "Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding",
+      "authors": [
+        "Deheng Zhang",
+        "Letian Shi",
+        "Sayan Deb Sarkar",
+        "Runyi Yang",
+        "Yuqian Fu",
+        "Lei Sun",
+        "Kanzhi Wu",
+        "Luc Van Gool",
+        "Ajad Chhatkuli",
+        "Danda Pani Paudel"
+      ],
+      "abstract": "Video spatial reasoning requires models to integrate visual information across frames to understand spatial relationships. Models trained with final-answer-only supervision can exploit biases in the training distribution without learning to identify the visual evidence that supports their predictions. This motivates explicit supervision of both what spatial evidence a model should extract and how it should reason from that evidence. We present Thinking with Spatial Evidence, a framework for learning task-driven 3D evidence grounding and spatial question answering by reasoning on the same geometric evidence. Our approach decomposes spatial question answering into two stages. First, the vision-language model (VLM) predicts task-driven object instances as frame-wise oriented 3D bounding boxes. Using estimated camera poses, these predictions are aligned and fused into a shared reference coordinate frame. Second, the VLM answers the question based on both the video and the predicted 3D evidence. We supervise evidence grounding and evidence-conditioned spatial reasoning with stage-specific objectives. For evidence grounding, we combine structured-output supervision with a multi-view reprojection objective that enforces geometric consistency across views. For question answering, we distill geometric computation rules into the answering VLM through chain-of-thought (CoT) supervision, and generate response from the video, question, and boxes. Compared with a direct-answer-only baseline, our model improves performance by 13.1 points on ReVSI. By directly supervising the 3D evidence underlying spatial answers, Thinking with Spatial Evidence teaches models not only to predict the correct answer, but also to identify and reason from the spatial evidence. Our code, checkpoints will be publicly available. Project page: https://insait-institute.github.io/EvidenceThinker/",
+      "categories": [],
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 2,
+        "organization": "Institute for Computer Science, Artificial intelligence and Technology "
+      },
+      "url": "https://arxiv.org/abs/2612.17323",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17323",
+      "topics": [
+        "Reasoning",
+        "Multimodal & Vision",
+        "Language Models"
+      ],
+      "score": 46,
+      "heuristicScore": 14.4,
+      "tier": "radar",
+      "why": "Matches Reasoning and Multimodal & Vision · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.18117",
+      "title": "Beyond Recall: A Fine-Grained Multimodal Benchmark for Agent Memory across Images, Videos, and Documents",
+      "authors": [
+        "Chenyu Wang",
+        "Junkai Chen",
+        "Zhongkai Xue",
+        "Zhetao Guo",
+        "Shu Wu"
+      ],
+      "abstract": "Existing agent-memory benchmarks test factual recall from text, while multimodal benchmarks place visual evidence in a single turn or short context. They rarely distribute multimodal evidence across sessions occurring at different times, and their broad task categories make it difficult to evaluate specific memory abilities. We introduce Beyond Recall, a fine-grained benchmark for long-term agent memory containing 1,865 unique images, 85 multi-page PDF documents, and 314 videos. We organize the benchmark into 11 tasks across three dimensions: retrieval, reasoning, and management. Its questions require task-relevant multimodal evidence, reducing the chance of answering them from text alone. We construct the benchmark through a human-in-the-loop pipeline. Human experts create evidence, distractors, questions, and answers from real-world multimodal materials, while language models summarize topics and adapt context from open-source datasets into multi-session conversations. Human reviewers then check the resulting examples for evidence grounding, consistency, ambiguity, and answer leakage. Beyond Recall contains 1,163 long-term conversation trajectories, 1,269 question-answer pairs, and 23,775 timestamped sessions. We evaluate agent-memory frameworks, retrieval-augmented pipelines, and full-context baselines under a unified protocol. Performance varies greatly across memory abilities, and no single method performs best on all tasks. Across the evaluated retrieval and memory systems, complete evidence access averages 70.0%, yet average answer accuracy on these cases is only 40.7%. Together with our error analysis, this gap shows that current systems still struggle to use multimodal evidence effectively and combine information across sessions.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.18117",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18117",
+      "topics": [
+        "Agents",
+        "Multimodal & Vision",
+        "Evaluation",
+        "Reasoning",
+        "Language Models"
+      ],
+      "score": 45,
+      "heuristicScore": 14.2,
+      "tier": "radar",
+      "why": "Matches Agents and Multimodal & Vision."
+    },
+    {
+      "id": "2612.12443",
+      "title": "ProbTraj: Benchmarking and Post-Training for Probabilistic Forecasting",
+      "authors": [
+        "Yichen Guo",
+        "Haowen Wang",
+        "Yixuan Zhang",
+        "Hengshen Chen",
+        "Lin William Cong",
+        "Vincent",
+        "Bob"
+      ],
+      "abstract": "We present ProbTraj for benchmarking and post-training probabilistic forecasters. ProbTraj-Bench pairs precisely defined events with forecast cutoffs, frozen evidence, and resolved outcomes, evaluating probability quality alongside valid-output coverage. A complementary trajectory-based method distills tool use and evidence analysis from a separate teacher corpus, then optimizes forecasts with an outcome-dominated reward. On the benchmark's 586-case market-blind development set, the final ProbTraj-SFT and ProbTraj-RL models achieve accuracies of 68.38% and 72.12%, with Brier scores of 0.2037 and 0.1453, respectively. The SFT-to-RL comparison shows a 3.74-percentage-point accuracy gain and a 28.67% relative reduction in Brier score. Together, our benchmark and post-training method provide a unified framework for developing and evaluating AI probabilistic forecasting systems.",
+      "categories": [],
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 3,
+        "organization": "Nanyang Technological University"
+      },
+      "url": "https://arxiv.org/abs/2612.12443",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12443",
+      "topics": [
+        "Evaluation",
+        "Agents"
+      ],
+      "score": 44,
+      "heuristicScore": 14,
+      "tier": "radar",
+      "why": "Matches Evaluation and Agents · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.18514",
+      "title": "Who Punishes LLM Alignment? User Characteristics and the Evaluation of Ethical Response Refusals",
+      "authors": [
+        "Stefan Pasch",
+        "Min Chul Cha"
+      ],
+      "abstract": "Ethical response refusals are a key mechanism for aligning large language models (LLMs) with safety constraints, yet recent evidence shows that users systematically penalize such refusals in comparative evaluations. While this \"refusal penalty\" is well documented, little is known about why some users accept boundary-setting behavior more readily than others. Drawing on human-computer interaction research, we argue that responses to ethical refusals depend on users' evaluative priorities when interacting with LLMs. In particular, users differ in the extent to which they prioritize safety considerations versus instrumental response qualities such as helpfulness or fluency. We further examine whether usage intensity shapes these evaluations, as frequent users may develop stronger expectations of system utility and less need for model safety. Using the PRISM alignment dataset, we examine how these factors jointly shape refusal evaluations. Our results show that safety preferences significantly mitigate negative reactions to refusals, whereas preferences for instrumental qualities, helpfulness, fluency, or creativity, do not. Heavy users penalize refusals more strongly, an effect substantially mediated by lower safety preferences. These findings suggest that acceptance of safety-aligned behavior depends primarily on users' safety orientation rather than response quality preferences, highlighting the importance of user heterogeneity in evaluating aligned AI systems.",
+      "categories": [
+        "cs.HC",
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.18514",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18514",
+      "topics": [
+        "Language Models",
+        "Alignment & Safety",
+        "Evaluation",
+        "Data"
+      ],
+      "score": 43,
+      "heuristicScore": 13.6,
+      "tier": "radar",
+      "why": "Matches Language Models and Alignment & Safety."
+    },
+    {
+      "id": "2612.17179",
+      "title": "From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking",
+      "authors": [
+        "Cristian Gutierrez-Gomez",
+        "Arnau Ayguade",
+        "Bernat Homs",
+        "Emanuele Parisi",
+        "Razine Moundir Ghorab",
+        "Gokcen Kestor",
+        "Miquel Moreto",
+        "Dario Garcia-Gasulla"
+      ],
+      "abstract": "Design verification is central to hardware development, where creating sufficient tests and closing design coverage remain key challenges. Existing post-training methods for LLM-based design verification pose testbench generation primarily as a stimulus-generation task optimizing for coverage, leaving functional checking largely unexplored. While stimulus generation can be supervised using a golden design and coverage, functional checking also requires a diverse population of faulty design variants to distinguish correct from incorrect behavior. This creates a scaling challenge, as each testbench must be evaluated against multiple variants for rich supervision. To address this, we programmatically generate hidden populations of netlist-level mutations. Building on this, we introduce CheckmateRTL, an end-to-end post-training recipe for SystemVerilog testbench stimulus-generation and functional checking. Our approach combines teacher distillation with reinforcement learning from verifiable rewards (RLVR) across syntax, stimulus, and checking objectives via six verifiable rewards. Applied to 9B and 27B models on CVDP non-agentic tasks, our 27B model surpasses frontier models GLM-5.2-FP8 (753B) and Kimi-K2.5 (1T). Despite non-agentic training, it also transfers to CVDP Heavy Agentic. The largest gain is in functional checking, where our 27B model reaches 36.2% pass@1 on non-agentic CVDP cid013, 12.8% points ahead of frontier and RTL-specialized baselines. Our pipeline uses exclusively open-source tooling. We also port existing design verification benchmarks from commercial EDA tools to open-source alternatives and openly release the benchmark ports, datasets, and trained models.",
+      "categories": [],
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "organization": "Artificial Intelligence Institute - Barcelona Supercomputing Center"
+      },
+      "url": "https://arxiv.org/abs/2612.17179",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17179",
+      "topics": [
+        "Reinforcement Learning",
+        "Language Models",
+        "Agents",
+        "Evaluation",
+        "Efficiency"
+      ],
+      "score": 43,
+      "heuristicScore": 13.6,
+      "tier": "radar",
+      "why": "Matches Reinforcement Learning and Language Models · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.17478",
+      "title": "A Biomedical Text Corpora Dataset for Interpreting Clinical Vision-Language Models",
+      "authors": [
+        "Jiemin Liang",
+        "Corey Miller",
+        "Yiming Xiao"
+      ],
+      "abstract": "Vision-language models (VLMs) are increasingly applied in biomedical imaging. However, their opaque internal representations hinder transparency and interpretability in clinical contexts. Recent explainable AI techniques, such as TextSpan interpret VLM components using concise descriptive phrases, yet existing corpora lack the breadth of domain-specific terminology necessary to represent biomedical imaging concepts. To address this limitation, biomedical imaging phrases were compiled from four complementary sources: RadLex, Radiology Objects in Context Version 2 (ROCOv2), POCUS Atlas descriptions, and MIMIC-CXR reports. Dataset construction included removal of exact and semantic duplicates, category-relevance assessment by three large language models, recategorization, and manual quality control. The resulting dataset comprises 2,750 concise phrases, each annotated with one of nine validated semantic-category labels. This domain-specific vocabulary facilitates interpretation of biomedical VLM representations, supports concept-based retrieval and annotation, and advances research on transparent medical artificial intelligence systems.",
+      "categories": [
+        "cs.CL"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.17478",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17478",
+      "topics": [
+        "Multimodal & Vision",
+        "Language Models",
+        "Data",
+        "Interpretability"
+      ],
+      "score": 43,
+      "heuristicScore": 13.5,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision and Language Models."
+    },
+    {
+      "id": "2612.17689",
+      "title": "Autonomous LLM-Guided Search Translates 2D Chemical Probing into Accurate 3D RNA Tertiary Ensembles",
+      "authors": [
+        "Tristan Melfi",
+        "Irina Espejo Morales",
+        "Alan Chen",
+        "Alisha N. Jones"
+      ],
+      "abstract": "Accurate 3D RNA structural models are vital for understanding biological function and designing RNA-targeting therapeutics. However, traditional biophysical approaches such as X-ray crystallography, NMR, and cryo-EM remain technically challenging and time-consuming, leaving the Protein Data Bank (PDB) with ~2,000 RNA structures compared to nearly 200,000 proteins. This severe data scarcity renders direct, end-to-end deep learning models (such as AlphaFold) ineffective for RNA. While high-throughput 2D chemical probing experiments offer an accessible alternative by measuring local nucleotide flexibility, their use has traditionally been restricted to informing 2D secondary structure prediction. Given the hierarchical nature of RNA, with primary sequence determining 2D structure and 2D structure governing 3D folds, it seems plausible that RNA 3D structures could be modeled from 2D chemical probing data. Here, we demonstrate that an autonomous AI agent, powered by a frozen Large Language Model (LLM), can bridge this gap by directly translating 2D chemical reactivity profiles into 3D distance restraints for tertiary structure reconstruction. Equipped with domain-specific tools for quantifying base flexibility, deriving distance restraints, and iteratively validating structures, our agent autonomously orchestrates the multi-step reasoning required to fold an RNA in 3D space. On a dataset of 148 RNAs, the agent generated structures as close as 3.18{\\AA} to a target PDB structure by heavy-atom RMSD, validating 2D probing as a robust proxy for 3D modeling while compressing nearly three years of manual heuristic engineering into three months of autonomous development. These results establish a novel paradigm for RNA structure determination and demonstrate that reframing biophysical modeling as an LLM-guided constrained search can unlock entirely new methods from accessible experimental data.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.17689",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17689",
+      "topics": [
+        "Interpretability",
+        "Language Models",
+        "Reasoning",
+        "Agents",
+        "Data"
+      ],
+      "score": 42,
+      "heuristicScore": 13.2,
+      "tier": "radar",
+      "why": "Matches Interpretability and Language Models."
+    },
+    {
+      "id": "2612.17862",
+      "title": "Where Does 4-Bit Quantization Break the Safety of Vision-Language Models?",
+      "authors": [
+        "Oitijhya Hoque",
+        "Tasinul Islam Ahon",
+        "Sheikh Azizul Hakim"
+      ],
+      "abstract": "Vision-language models (VLMs) are widely deployed with 4-bit weights to satisfy memory constraints, but their safety is typically evaluated on unquantized 16-bit models. We investigate whether 4-bit quantization degrades visual representations or the language backbone's refusal mechanisms, and identify which multimodal inputs are most susceptible to failure. Across four VLMs and two safety benchmarks, post-training 4-bit methods (FP4, NF4, AWQ, and GPTQ) significantly increase unsafe response rates by up to 4.8 percentage points. Moreover, net safety changes obscure severe underlying verdict churn, flipping individual outcomes several times more often than stochastic baseline reruns. Component-level experiments show that safety loss is predominantly localized to the language backbone, while quantizing the vision encoder leaves safety largely unchanged in most models. Activation patching along the prompt agrees with this in Qwen and InternVL, where restoring 16-bit activations at text token positions repairs over 60\\% of safe-to-unsafe flips, more than twice the recovery achieved at image positions. Degradation is also strongly input-dependent: typographic attacks where harmful instructions are embedded as text within image flip to unsafe 1.7 to 3.2 times more frequently than purely depicted visual harm. A residual-stream rotation and a LoRA adapter, fitted to match the 16-bit model without safety labels, bring the unsafe rate of FP4 Qwen back to the 16-bit level or below. Keeping 0.8B parameters of attribution-selected modules in 16-bit brings the unsafe rate close to the 16-bit level. General multimodal capability is preserved after these interventions.",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.17862",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17862",
+      "topics": [
+        "Multimodal & Vision",
+        "Language Models",
+        "Efficiency",
+        "Evaluation"
+      ],
+      "score": 42,
+      "heuristicScore": 13.2,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision and Language Models."
+    },
+    {
+      "id": "2612.15909",
+      "title": "Self-Supervised Camera-Controllable World Models with Latent Transform Attention",
+      "authors": [
+        "Youngjoon Jeong",
+        "Hyunwoo Ryu",
+        "Jinwoo Kim",
+        "Thomas W. Mitchel",
+        "Floor Eijkelboom",
+        "Gihoon Kim",
+        "Takeru Miyato",
+        "Vincent Sitzmann",
+        "Taesup Kim"
+      ],
+      "abstract": "Latent actions learned from unlabeled video are a promising alternative to action labels for training controllable video world models. However, a latent action only relates a pair of views, so a set of latent actions can be locally sound yet globally unsound: each is valid for its own pair of views, but together they may not correspond to any globally consistent whole. Recent methods address this by regularizing latent actions to be compositional, but such regularization is often too strict and does not necessarily make the model exploit this structure. We instead let compositionality emerge from the way the model uses latent actions. To this end, we introduce Latent Transform Attention (LTA), which represents latent actions as orthogonal matrices and uses them inside attention as relative transformations between views. In this way, reconstruction itself depends on compositions of latent actions, which encourages compositionality without explicit regularization. We learn compositional, order-dependent actions through novel view synthesis with only a reconstruction loss and transfer them to a pretrained video diffusion model to train the camera-controllable video world model. Across novel view synthesis and video world models, LTA controls camera motion more accurately than prior latent action models, with larger gains for more views and longer videos than seen in training. It is also competitive with conditioning on estimated SE(3) camera poses, suggesting that an explicit SE(3) parameterization may not be required.",
+      "categories": [],
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "githubRepo": "https://github.com/joon-stack/LTA"
+      },
+      "url": "https://arxiv.org/abs/2612.15909",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15909",
+      "topics": [
+        "Multimodal & Vision"
+      ],
+      "score": 41,
+      "heuristicScore": 12.8,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.13771",
+      "title": "Async Attention",
+      "authors": [
+        "Jonas Knupp",
+        "Sohir Maskey",
+        "Philipp Scholl",
+        "Kristian Kersting"
+      ],
+      "abstract": "Long-context LLM decoding is slow and memory-intensive since layers wait for attention to read a growing KV cache that fills scarce GPU memory. We introduce asynchronous attention (async attention), which delays the use of attention outputs to later steps, taking attention off the critical path. During decode, async attention can run in parallel with subsequent layers, be batched across adjacent tokens to share KV-cache reads, or run as sparse attention/retrieval on CPU over an offloaded KV cache / vector database, hiding its latency while keeping GPU memory usage constant. Prefill and sequence-parallel training are not sped up. We run controlled ablations at a scale of ~12B-parameter MoEs and ~3.5T training tokens. Average accuracy drops by 0.3 percentage points. In exchange, across context lengths of 128k-10M, async attention reduces the attention decode latency by 1.9-4.9x (dense on GPU), 3.3-7.5x (sparse on GPU), and at least 52-124x (sparse on CPU).",
+      "categories": [],
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 5,
+        "comments": 2
+      },
+      "url": "https://arxiv.org/abs/2612.13771",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13771",
+      "topics": [
+        "Language Models",
+        "Efficiency"
+      ],
+      "score": 40,
+      "heuristicScore": 12.6,
+      "tier": "radar",
+      "why": "Matches Language Models and Efficiency · 5 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.18988",
+      "title": "Looking Without Seeing: Visual Grounding Is Frozen at the Prompt in Vision-Language Models",
+      "authors": [
+        "Mahyar Ghazanfari",
+        "Milad Heidari Sorkhehdizaj",
+        "Peng Wei"
+      ],
+      "abstract": "Vision-language models (VLMs) keep attending to image tokens while they generate, and many methods prune, amplify, or otherwise manipulate that generation-time attention. We ask what it adds once the prompt has been read. In option-based visual question answering, little. Cutting a model's access to the image during generation changes 34% of its answers, yet the changes that alter correctness are nearly as likely to help as to hurt (46% vs. 54%); cutting the same access at the prompt makes 73% of them harmful. Pooled over ten VLMs (2B to 32B), 87% of the image's accuracy gain is already secured when only the prompt can see the image. Generation does integrate what it reads: another image's keys and values hurt more than none. But the content is largely redundant. Answers that need the image survive generation-time blinding as often as they survive a strength-matched knockout of random prompt text. State corruption and a cross-image transplant place the prompt-time encoding in mid-depth question-token states. Blinded models keep describing the image without noticing the loss, and chain-of-thought does not move the depth at which the answer locks in. The redundancy shrinks the more the output must specify. On the same A-OKVQA images, multiple-choice answers keep about 100% of the gain at the prompt, option-free answers 83% in 7-8B models and up to 95% at 14B, and detailed descriptions about a third. In captioning, blinding during generation raises object hallucination fourfold on average. Evicting image keys and values after the prompt frees 69% of the decode-time KV cache at a cost of 2.1 points, and survival under blinding is a training-free confidence signal.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-14T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.18988",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18988",
+      "topics": [
+        "Multimodal & Vision",
+        "Language Models",
+        "Reasoning",
+        "Efficiency"
+      ],
+      "score": 39,
+      "heuristicScore": 12.2,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision and Language Models."
+    }
+  ],
+  "dispatches": [
+    {
+      "id": "91f25bb73689",
+      "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+      "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "source": "Hugging Face Blog",
+      "kind": "lab",
+      "date": "2026-12-14T21:49:44.000Z",
+      "summary": ""
+    },
+    {
+      "id": "263a017c80a5",
+      "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+      "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+      "source": "Microsoft Research",
+      "kind": "lab",
+      "date": "2026-12-14T17:01:03.000Z",
+      "summary": "The ability to avoid giving actionable answers to harmful requests is important for AI safety. Microsoft researchers found that Fool’s Gold, a defense that makes harmful AI answers unreliable, remained effective against Sparbliterate, a new technique that removed refusal more…"
+    },
+    {
+      "id": "ed86357ab265",
+      "title": "Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models’ regulatory uncertainty",
+      "url": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+      "source": "Interconnects",
+      "kind": "newsletter",
+      "date": "2026-12-14T13:46:03.000Z",
+      "summary": "The (American) frontier also moves with the release of Kimi K3.1 Pro, Inkling-Small and Amazon Ergo"
+    },
+    {
+      "id": "16c7959b587c",
+      "title": "BAIR at CDC 2026",
+      "url": "https://bair.berkeley.edu/blog/2026/12/14/bair-at-cdc-2026/",
+      "source": "BAIR",
+      "kind": "lab",
+      "date": "2026-12-14T09:00:00.000Z",
+      "summary": "The 65th IEEE Conference on Decision and Control (CDC) takes place December 15–18, 2026, at the Hilton Hawaiian Village in Honolulu, Hawaiʻi, preceded by workshops on December 14. Berkeley researchers are presenting 30 papers on topics including safe learning, predictive…"
+    },
+    {
+      "id": "b6c654697312",
+      "title": "Scaling Laws for Rosetta Neurons: Universality, Superposition, and Specialization",
+      "url": "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/",
+      "source": "BAIR",
+      "kind": "lab",
+      "date": "2026-12-14T08:00:00.000Z",
+      "summary": "Figure 1. A neuron-level scaling law. We study how neuron populations scale using Rosetta Neurons (Dravid*, Gandelsman* et al., 2023): “universal” MLP neurons that recur across different models. We identify these neurons separately within language and vision models, and observe…"
+    },
+    {
+      "id": "ae819e39d3f5",
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "source": "Simon Willison",
+      "kind": "newsletter",
+      "date": "2026-12-13T22:16:51.000Z",
+      "summary": ""
+    },
+    {
+      "id": "4bc087cc5206",
+      "title": "Finite Difference Flow Optimization: RL Post-Training for Flow-Based Image Generators",
+      "url": "https://bair.berkeley.edu/blog/2026/12/13/fdfo/",
+      "source": "BAIR",
+      "kind": "lab",
+      "date": "2026-12-13T09:00:00.000Z",
+      "summary": "/* Figures of this post. Captions use the blog's caption format. */ .fdfo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 0; } .fdfo-pairs { display: grid; gap: 20px; margin: 18px 0 0; } .fdfo-frame { position: relative; } .fdfo-frame img,…"
+    }
+  ],
+  "topics": [
+    {
+      "name": "Agents",
+      "count": 14
+    },
+    {
+      "name": "Evaluation",
+      "count": 14
+    },
+    {
+      "name": "Language Models",
+      "count": 12
+    },
+    {
+      "name": "Multimodal & Vision",
+      "count": 7
+    },
+    {
+      "name": "Efficiency",
+      "count": 6
+    },
+    {
+      "name": "Alignment & Safety",
+      "count": 4
+    },
+    {
+      "name": "Reinforcement Learning",
+      "count": 4
+    },
+    {
+      "name": "Reasoning",
+      "count": 3
+    },
+    {
+      "name": "Data",
+      "count": 2
+    },
+    {
+      "name": "Interpretability",
+      "count": 1
+    },
+    {
+      "name": "Robustness & Continual Learning",
+      "count": 1
+    }
+  ],
+  "stats": {
+    "screened": 726,
+    "matched": 638,
+    "alreadyFeatured": 1,
+    "published": 42,
+    "announcedOn": "2026-12-14"
+  }
+}
