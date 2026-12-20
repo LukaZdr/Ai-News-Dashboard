@@ -1,0 +1,150 @@
+{
+  "edition": "general",
+  "date": "2026-12-20",
+  "number": 41,
+  "generatedAt": "2026-12-20T12:44:28.236Z",
+  "editor": {
+    "mode": "heuristic",
+    "note": "1 triage batch(es) failed; those papers are ranked heuristically. Editor’s note unavailable today."
+  },
+  "lede": null,
+  "readFirst": [
+    {
+      "id": "2612.29449",
+      "why": "Matches Language Models · 2 upvotes on Hugging Face.",
+      "takeaway": "We introduce AMoMo, a world motion model that uses the future as a query to predict contact and the subsequent metric 3D motion from a single RGB image and a language instruction."
+    },
+    {
+      "id": "2612.23820",
+      "why": "Matches Alignment & Safety · 1 upvotes on Hugging Face.",
+      "takeaway": "Thermal geo-localization enables Unmanned Aerial Vehicles (UAVs) to navigate without a Global Navigation Satellite System (GNSS) during daytime and nighttime."
+    },
+    {
+      "id": "2612.24627",
+      "why": "Matches Evaluation · 1 upvotes on Hugging Face.",
+      "takeaway": "Research in artificial intelligence now moves faster than static surveys can capture."
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612.29449",
+      "title": "AMoMo: The Future as a Query for World Motion Models",
+      "authors": [
+        "Xiaoqian Liang",
+        "Hongyuan Chen",
+        "Yongshan Zhu",
+        "Binbin Huang",
+        "Anpei Chen"
+      ],
+      "abstract": "We introduce AMoMo, a world motion model that uses the future as a query to predict contact and the subsequent metric 3D motion from a single RGB image and a language instruction. In one forward pass of a pretrained video diffusion transformer, we aggregate the attention from future tokens to the observed tokens on the image grid and fuse it with instruction-conditioned features from observed frame, without generating any future image. A decoder combines this readout with the observed depth to predict a heatmap and a depth map for each waypoint, and camera geometry lifts them into 3D. We train the decoder jointly with LoRA adapters in the video DiT, using trajectory supervision only. Across seven test sets, AMoMo lowers the average displacement error to 13.8 cm from 24.7 cm for the strongest baseline, and runs in 0.35 s per prediction. The code and data are available at https://yubel426.github.io/AMoMo",
+      "categories": [],
+      "publishedAt": "2026-12-17T18:59:59.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 2,
+        "organization": "Inception3D Lab",
+        "githubRepo": "https://github.com/Inception3D/aMoMo"
+      },
+      "url": "https://arxiv.org/abs/2612.29449",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29449",
+      "topics": [
+        "Language Models"
+      ],
+      "score": 100,
+      "heuristicScore": 8.8,
+      "tier": "lead",
+      "why": "Matches Language Models · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.23820",
+      "title": "Rotation-Aware UAV Thermal Geo-localization with Uncertainty-Guided Heading Search",
+      "authors": [
+        "Jiuhong Xiao",
+        "Ning Zhang",
+        "Adrian Bojko",
+        "Giuseppe Loianno"
+      ],
+      "abstract": "Thermal geo-localization enables Unmanned Aerial Vehicles (UAVs) to navigate without a Global Navigation Satellite System (GNSS) during daytime and nighttime. Matching thermal images to a satellite crop requires heading pre-alignment and failure detection. We present RotSTHN, a rotation-aware deep homography estimator whose architecture tolerates heading errors on low-contrast, textureless terrain far beyond those covered by existing methods. We further introduce Rotation-Aware Test-Time Augmentation (RotTTA), which extends this tolerance to arbitrary headings: we define multiple candidate headings, rotate the satellite crop to each of them, keep the least uncertain match, and calibrate the rejection threshold in a data-driven manner. For failure detection, the same uncertainty rejects unreliable matches, and a χ^2 test against a Kalman filter's prediction removes the remaining outliers. In replays of nine recorded flights with two different thermal cameras, during the day and at night, accepted matches have a mean error of 5.7-27.4m. When heading errors up to pm180^circ and odometry drift up to 3% are injected on four of them, and each estimate determines where the next match searches, the system localizes reliably without losing track. Under these challenging conditions, it achieves a 51--93% lower mean error than the state-of-the-art solution at pm180^circ.",
+      "categories": [],
+      "publishedAt": "2026-12-15T06:08:04.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 2,
+        "organization": "New York University"
+      },
+      "url": "https://arxiv.org/abs/2612.23820",
+      "pdfUrl": "https://arxiv.org/pdf/2612.23820",
+      "topics": [
+        "Alignment & Safety"
+      ],
+      "score": 82,
+      "heuristicScore": 7.2,
+      "tier": "lead",
+      "why": "Matches Alignment & Safety · 1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.24627",
+      "title": "SCILINEAGE, a Structural Framework for Survey Timing Audit, White Space Prediction, and Living Domain Genealogies",
+      "authors": [
+        "Haoyang Su"
+      ],
+      "abstract": "Research in artificial intelligence now moves faster than static surveys can capture. As tens of thousands of preprints appear each year, the bottleneck is no longer writing prose for a known topic. Instead, two upstream problems must be solved. It must first be decided when and where a new survey is warranted. It must then be tracked how a domain evolves without erasing its history. Existing automated tools operate within a single static review. A fixed topic is assumed in advance, and flat outlines are rebuilt from scratch on each run. As a result, emerging areas are missed during early citation lag, and taxonomy continuity is lost across updates. To address both problems, SCILINEAGE is introduced as a structural framework operating above individual reviews. At the macro level, emerging domains are discovered and named from open scholarly structure without predefined categories. This discovery combines bibliographic coupling, researcher migration, survey coverage, and public ecosystem activity. Once a new area is detected, a living domain genealogy is maintained at the micro level. Epistemic triples are extracted from full manuscripts, leaves are refined by gated local splitting, and shared principles are linked across branches by retroactive lifting. Synchronized survey views are then compiled incrementally with verbatim verification. Across historical backtests, contemporary streams, and recent benchmarks, nascent domains are detected months ahead of survey waves. Meanwhile, taxonomic stability and verifiable attribution are preserved where static or full regeneration pipelines fail.",
+      "categories": [],
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 2,
+        "githubRepo": "https://github.com/Hoyant-Su/SciLineage"
+      },
+      "url": "https://arxiv.org/abs/2612.24627",
+      "pdfUrl": "https://arxiv.org/pdf/2612.24627",
+      "topics": [
+        "Evaluation"
+      ],
+      "score": 80,
+      "heuristicScore": 7,
+      "tier": "lead",
+      "why": "Matches Evaluation · 1 upvotes on Hugging Face."
+    }
+  ],
+  "dispatches": [
+    {
+      "id": "33e277dfbecc",
+      "title": "Anthropic’s guardrails against open science will rapidly increase AI risk",
+      "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+      "source": "Interconnects",
+      "kind": "newsletter",
+      "date": "2026-12-19T14:24:43.000Z",
+      "summary": "Dear Anthropic: Knowledge in your hands isn’t safer than knowledge in ours. Safety is a problem you cannot solve on your own."
+    }
+  ],
+  "topics": [
+    {
+      "name": "Language Models",
+      "count": 1
+    },
+    {
+      "name": "Alignment & Safety",
+      "count": 1
+    },
+    {
+      "name": "Evaluation",
+      "count": 1
+    }
+  ],
+  "stats": {
+    "screened": 58,
+    "matched": 3,
+    "alreadyFeatured": 55,
+    "published": 3
+  }
+}
