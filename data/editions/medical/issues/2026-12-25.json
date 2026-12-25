@@ -1,0 +1,1083 @@
+{
+  "edition": "medical",
+  "date": "2026-12-25",
+  "number": 40,
+  "generatedAt": "2026-12-25T14:12:25.801Z",
+  "editor": {
+    "mode": "heuristic",
+    "note": "2 triage batch(es) failed; those papers are ranked heuristically. Editor’s note unavailable today."
+  },
+  "lede": null,
+  "readFirst": [
+    {
+      "id": "2612.40064",
+      "why": "Matches Multimodal Fusion and Medical Imaging.",
+      "takeaway": "Accurate brain tumor segmentation from multimodal magnetic resonance imaging requires modeling cross-modal complementarity while exploiting modality-specific information."
+    },
+    {
+      "id": "2612.40438",
+      "why": "Matches Multimodal Fusion and Medical Imaging.",
+      "takeaway": "Multimodal medical image registration remains challenging due to substantial cross-modal appearance discrepancies and the propagation of segmentation errors into deformation fields."
+    },
+    {
+      "id": "2612.41323",
+      "why": "Matches Clinical Data & EHR and Clinical Translation.",
+      "takeaway": "While clinical notes serve as a backbone for several research fields, access to large-scale real-world clinical text remains limited by privacy, governance, and data-quality challenges."
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612.40064",
+      "title": "UniME-V2: Unlocking the Potential of Two-Stage Heterogeneous Learning for Brain Tumor Segmentation with Missing Modalities",
+      "authors": [
+        "Peibo Song",
+        "Jinshuo Zhang",
+        "Xiaotian Xue",
+        "Zihao Wang",
+        "Jinhua Liu",
+        "Shujun Fu",
+        "Jun Liu",
+        "Fangxun Bao",
+        "Si Yong Yeo"
+      ],
+      "abstract": "Accurate brain tumor segmentation from multimodal magnetic resonance imaging requires modeling cross-modal complementarity while exploiting modality-specific information. In clinical practice, however, one or more modalities are often unavailable, degrading performance and motivating incomplete modality learning. Our previous work, UniME, exemplifies two-stage heterogeneous learning by pretraining a unified Vision Transformer encoder before adding modality-specific convolutional encoders. Despite its empirical success, the mechanism behind this framework remains unclear, as training the same hybrid architecture from scratch notably underperforms UniME. In this paper, we propose and empirically examine a shortcut hypothesis: when trained from scratch, modality-specific skip connections allow the decoder to bypass the unified encoder, reducing its role in representation learning. Our analyses support this view, showing that under two-stage training, the unified encoder drives segmentation, whereas the modality-specific encoders serve mainly for fine-grained refinement. Building on this insight, we reposition unified representation learning at the core and introduce the UniME-V2 family, integrating multi-stream cross-modal modeling, pre-decoding feature enrichment, and continued representation learning during fine-tuning. Moreover, we scale UniME-V2 to four sizes and extensively evaluate it across diverse clinical settings, including treatment stages, tumor types, and patient populations, demonstrating its effectiveness with a favorable accuracy-complexity trade-off. The code is available at https://github.com/Hooorace-S/UniME-V2.",
+      "categories": [
+        "eess.IV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40064",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40064",
+      "topics": [
+        "Multimodal Fusion",
+        "Medical Imaging",
+        "Diagnosis & Disease",
+        "Clinical Translation"
+      ],
+      "score": 100,
+      "heuristicScore": 24.1,
+      "tier": "lead",
+      "why": "Matches Multimodal Fusion and Medical Imaging."
+    },
+    {
+      "id": "2612.40438",
+      "title": "Geometry-Consistent Multimodal Abdominal Image Registration with Structural-Prior-Guided Pre-alignment",
+      "authors": [
+        "Quanhai Bai",
+        "Lihui Wang",
+        "Kunheng Fan",
+        "Qing Lu",
+        "Mingzhi Chen"
+      ],
+      "abstract": "Multimodal medical image registration remains challenging due to substantial cross-modal appearance discrepancies and the propagation of segmentation errors into deformation fields. We propose a two-stage multimodal deformable registration framework. First, organ probability maps serve as structural priors, with robust optimal transport and Hungarian assignment enabling rigid anatomical pre-alignment. Second, a geometry-consistent representation encodes spatially traceable cross-modal anatomical information for high-resolution residual deformation estimation within organ-centered regions of interest. Multi-scale supervision and deformation regularization are employed to suppress folding and anatomically implausible deformations. Evaluated on an in-house paired CT-MR abdominal dataset and the public Learn2Reg dataset, the proposed framework achieved more accurate organ and internal-lesion alignment with improved deformation regularity compared with representative learning-based methods. Qualitative results demonstrated better preservation of organ boundaries and internal topological structures. Furthermore, the geometry and registration networks trained on the in-house liver dataset were directly transferred to multiple Learn2Reg organs without retraining, demonstrating favorable cross-organ generalization. These results highlight the effectiveness of geometry-consistent representation and structural-prior-driven initialization in improving registration accuracy, deformation plausibility, and generalization.",
+      "categories": [
+        "eess.IV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40438",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40438",
+      "topics": [
+        "Multimodal Fusion",
+        "Medical Imaging"
+      ],
+      "score": 56,
+      "heuristicScore": 13.6,
+      "tier": "lead",
+      "why": "Matches Multimodal Fusion and Medical Imaging."
+    },
+    {
+      "id": "2612.41323",
+      "title": "eCREAM-medCorpus-v1.1, a freely accessible dataset of 9.3 million clinical notes from emergency departments of five Italian hospitals",
+      "authors": [
+        "Pietro Ferrazzi",
+        "Martina Calderaro",
+        "Pedro Gabriel Campana",
+        "Felice Catania",
+        "Lisa Fontana",
+        "David Frontini",
+        "Giulia Ghilardi",
+        "Tiziano Labruna",
+        "Alberto Lavelli",
+        "Giovanni Nattino",
+        "Fabiola Signorini",
+        "Manuela Speranza",
+        "Roberto Zanoli",
+        "Daniela Zatelli",
+        "Guido Bertolini",
+        "Bernardo Magnini"
+      ],
+      "abstract": "While clinical notes serve as a backbone for several research fields, access to large-scale real-world clinical text remains limited by privacy, governance, and data-quality challenges. We present eCREAM-medCorpus-v1.1, a large-scale dataset of de-identified emergency department clinical notes collected from five Italia hospitals, composed by 9.3 million free-text clinical notes and 293.6 million words. The resource is released1 under a Creative Common Attribution licence (CC-BY 4.0), and it is intended to support clinical natural language processing, information extraction, language model adaptation and evaluation, and research on cross-institutional generalisation. We describe the data-generation, the de-identification procedures and validation, and the release format.",
+      "categories": [
+        "cs.CL"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41323",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41323",
+      "topics": [
+        "Clinical Data & EHR",
+        "Clinical Translation"
+      ],
+      "score": 53,
+      "heuristicScore": 12.7,
+      "tier": "lead",
+      "why": "Matches Clinical Data & EHR and Clinical Translation."
+    },
+    {
+      "id": "2612.41115",
+      "title": "From trial to practice: a feasibility study on the sustainable implementation of a clinical decision support system for fall prevention in primary care",
+      "authors": [
+        "Leonie Westerbeek",
+        "Stephanie Medlock",
+        "Annemiek J. Linn",
+        "Jeremy Casper",
+        "Ameen Abu-Hanna",
+        "Julia C. M. van Weert"
+      ],
+      "abstract": "Clinical decision support systems (CDSSs) can facilitate shared decision-making, but many effective CDSSs never reach clinical practice. This study aims to explore if and how the SNOWDROP CDSS can be sustainably implemented in general practice, and to derive a blueprint for similar innovative healthcare solutions. A two-part qualitative study examined implementation requirements (part one), and feasibility (part two). In part one, the TELOS framework guided interviews with ten stakeholders. In part two, we conducted ten interviews (seven GPs and four nurse specialists), plus seven interviews with the two main Dutch providers of clinical decision support for GPs. Interviews were transcribed verbatim and analyzed using ATLAS.ti. Participants considered integration into existing decision support systems feasible, but long-term maintenance of the prediction model and knowledge base was a central concern. One of the two providers had the in-house expertise to maintain both. This provider proposed phased regional implementation, supported by an implementation team and an advisory board. GPs and nurse specialists were receptive, provided the system could be fully integrated into their electronic medical record, requires little time to use, and provides concrete, actionable advice. Proactive screening was considered appropriate only when such advice is available, and reimbursement appeared most feasible within existing medication review structures. Effectiveness alone does not make a CDSS ready for implementation into routine clinical practice. Sustainable implementation depends on maintenance capacity, integration into existing systems and workflows, reimbursement, and regulation. Combining an early assessment of maintenance capacity with phased, actively supported implementation offers a plausible route to sustainable clinical use.",
+      "categories": [
+        "cs.HC"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41115",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41115",
+      "topics": [
+        "Precision Medicine",
+        "Clinical Data & EHR",
+        "Clinical Translation"
+      ],
+      "score": 48,
+      "heuristicScore": 11.6,
+      "tier": "lead",
+      "why": "Matches Precision Medicine and Clinical Data & EHR."
+    },
+    {
+      "id": "2612.40628",
+      "title": "Scalable Benchmarking of Large Language Model Errors of Omission in Longitudinal Electronic Health Records",
+      "authors": [
+        "Scott Fleming",
+        "Arjun Beniwal",
+        "Shreyas Bhave",
+        "Minh Phan",
+        "Nam Le",
+        "Carson Lam",
+        "Jason Alan Fries"
+      ],
+      "abstract": "When answering questions over longitudinal electronic health records (EHRs), large language models (LLMs) routinely commit errors of omission, leaving important patient history out of the response. These errors remain poorly measured because identifying them requires checking each response against the full patient record, which scales poorly and is expensive for clinicians. We developed BlindSpot, an automated, open-weight framework that generates synthetic EHR instructions and omission-focused rubrics from de-identified patient timelines (137 EHRs, 640 instructions; USD 2.81 per instruction). We compared how the resulting AI-written benchmark ranked 18 closed- and open-weight LLMs against a mirrored benchmark of 37 instructions whose rubrics three board-certified physicians independently curated through a clinician-in-the-loop AI workflow. Model rankings closely matched clinician rankings across all 137 records (Spearman correlation 0.95; 95% percentile interval, 0.82 to 0.96) and on the 37 shared charts (0.92; 0.80 to 0.95). Omissions were more frequent on instructions requiring synthesis across time points or facts (odds ratio [OR] 1.43; 95% CI, 1.24 to 1.65), with longer prompts (OR 1.59 per doubling; 1.43 to 1.76), and when required evidence started in the middle third of the prompt (OR 1.26; 1.10 to 1.44). In completed responses, 74.0% of omissions lacked the required fact in both prose and citations. Even the best-performing model (Claude Opus 5.5) committed 0.47 omissions per instruction (95% CI, 0.37 to 0.58). Cutting omissions per instruction from 1.40 to 0.47 required nearly 40-fold higher inference spend (USD 13.63 to USD 538.68 per 1,000 instructions). We release BlindSpot to scale EHR omission evaluation and expose persistent failure modes in LLM instruction following over longitudinal EHRs.",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40628",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40628",
+      "topics": [
+        "Clinical Data & EHR",
+        "Clinical Translation",
+        "Interpretable Reasoning"
+      ],
+      "score": 48,
+      "heuristicScore": 11.5,
+      "tier": "lead",
+      "why": "Matches Clinical Data & EHR and Clinical Translation."
+    },
+    {
+      "id": "2612.40632",
+      "title": "Towards Image-Oriented Supervision via Gene Expression Deconvolution",
+      "authors": [
+        "Emanuele Carelli",
+        "Kazuya Nishimura",
+        "Hajime Nagahara"
+      ],
+      "abstract": "Analyzing cellular composition in H&E-stained whole-slide images typically requires laborious cell-level annotations. To achieve annotation-free estimation, we use spatial transcriptomics with single cell RNA sequencing deconvolution as weak supervision to predict cell-type proportions directly from H\\&E patches. However, the discrepancy between molecular identity and visual appearance introduces substantial label noise. We address this with two key components: 1) a gene-to-image category mapping that aggregates morphologically indistinguishable types into visually coherent categories, and 2) a robust training scheme featuring a consistency regularizer and a proportion-aware ensemble. Experiments on three public datasets show that our method outperforms adapted state-of-the-art baselines, and ablations measure the contribution of both components under weak, continuous, and imbalanced supervision.",
+      "categories": [
+        "cs.CV",
+        "q-bio.GN",
+        "q-bio.TO"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40632",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40632",
+      "topics": [
+        "Genomics & Omics",
+        "Medical Imaging"
+      ],
+      "score": 42,
+      "heuristicScore": 10.1,
+      "tier": "lead",
+      "why": "Matches Genomics & Omics and Medical Imaging."
+    },
+    {
+      "id": "2612.40915",
+      "title": "Gromov-Wasserstein Geometric Flow for Whole Slide Image Prognosis Prediction",
+      "authors": [
+        "Qiming He",
+        "Jialin Fan",
+        "Xitong Ling",
+        "Minxi Ouyang",
+        "Mingxi Fu",
+        "Yizhi Wang",
+        "Xinyan Zhao",
+        "Xinrui Chen",
+        "Lianghui Zhu",
+        "Tian Guan",
+        "Yonghong He"
+      ],
+      "abstract": "Multiple instance learning (MIL) is used for whole-slide image (WSI)-based prognosis prediction, aggregating patch-level morphology into patient-level outcomes. Existing methods rely on feature-based attention or similarity-based aggregation, overlooking intrinsic metric geometry and higher-order relations among morphological patterns. Recent optimal transport (OT) based methods have introduced distribution-constrained patch-to-token transport, but do not match patient-specific geometry to a shared population-level reference, leaving outcome-associated morphological variation across patients insufficiently characterized. To address this, we propose GlowSurv, a Gromov--Wasserstein geometric flow framework for WSI prognosis prediction. GlowSurv relates patient-specific morphological configurations to a shared reference geometry, enabling structural information transfer across patients. Patient--Population Geometric Coupling (PPGC) aggregates patches across multiple WSIs into patient-specific prototypes while learning shared population-level reference geometry. Building on PPGC, Gromov--Wasserstein Stochastic Transport (GWST) combines GW relational transport with feature-based entropic OT through a convex mixture to establish the geometry-aware endpoint coupling for a Schr\\\"odinger-Bridge-based transport process; its transport endpoints supervise Geometric Schr\\\"odinger Flow Matching (GeoSFM) to learn a patient-conditioned continuous geometric flow toward the shared reference. Experiments across multiple cohorts with different endpoints demonstrate that GlowSurv outperforms state-of-the-art methods, highlighting the effectiveness of population-referenced geometric modeling for WSI prognosis prediction.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40915",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40915",
+      "topics": [
+        "Medical Imaging",
+        "Precision Medicine",
+        "Clinical Translation"
+      ],
+      "score": 41,
+      "heuristicScore": 10,
+      "tier": "notable",
+      "why": "Matches Medical Imaging and Precision Medicine."
+    },
+    {
+      "id": "2612.39776",
+      "title": "AutoPrepAI: Explainable Multi-Agent Data Preprocessing",
+      "authors": [
+        "Nada Gamal",
+        "Hassan Sherif",
+        "Zinab Mohamed",
+        "Maryam Hossam Eldin",
+        "Mahmoud Ayman",
+        "Mohammad El-Ramly"
+      ],
+      "abstract": "Data preprocessing accounts for 60-80% of total effort in data science projects, yet existing tools trade automation for transparency or require substantial manual effort. AutoPrepAI bridges this gap with automation, human oversight, and explainability across six agents covering missing values, duplicates, outliers, categorical inconsistencies, feature selection, and engineering. A key contribution is semantic duplicate detection via Sentence-BERT (SBERT) and Approximate Nearest Neighbor (ANN) search, recovering 83.3% of true near-duplicates versus 4.3% for exact matching; multi-column matching improves recall to 86.0%. End-to-end evaluation on UCI Adult and Diabetes 130-US Hospitals showed dataset-dependent improvements, with statistically significant gains on Diabetes over fixed-rule pre-processing. A survey of 32 machine learning and data science practitioners confirmed strong reception of AutoPrepAI, with 93.8% of them rating explainability as critical or important and 87.5% rating the system as useful or very useful.",
+      "categories": [
+        "cs.DB",
+        "cs.LG"
+      ],
+      "announceType": "cross",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.39776",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39776",
+      "topics": [
+        "Interpretable Reasoning",
+        "Clinical Translation",
+        "Diagnosis & Disease"
+      ],
+      "score": 39,
+      "heuristicScore": 9.3,
+      "tier": "notable",
+      "why": "Matches Interpretable Reasoning and Clinical Translation."
+    },
+    {
+      "id": "2612.39993",
+      "title": "Equilibrium Adaptation of Foundation Models for MRI Reconstruction",
+      "authors": [
+        "Valiyeh A. Nezhad",
+        "Tolga \\c{C}ukur"
+      ],
+      "abstract": "Medical foundation models (FMs) offer access to rich visual representations learned from multimodal datasets substantially larger than raw k-space datasets typically available to build MRI reconstruction models. However, their use in MRI has primarily focused on downstream image analysis, whereas recent attempts to incorporate their pretrained representations into image formation through feature-based regularization or unrolling have yielded limited gains over task-specific reconstruction methods. Here we propose LEAF-MRI, a physics-aware adaptation framework that reconciles pretrained priors with subject-specific measurements by establishing local equilibria at successive decoder stages of a frozen FM. Each local equilibrium adapter guides iterative refinement of a separate image-domain reconstruction state under a fixed decoder representation, restricting learned corrections to the nullspace of a stage-specific imaging operator. As the reconstruction state propagates across adapters at finer resolutions, adapter-matched data consistency incorporates progressively larger regions of acquired k-space. By decoupling iterative image refinement from the propagation of pretrained representations, LEAF-MRI computes multiple local equilibria with a single forward pass through the FM. Our theoretical analysis characterizes the uniqueness and convergence of local equilibria and explains how iterative refinement within each adapter reduces sensitivity to initialization, limiting the propagation of reconstruction errors across adapters. With less than 1% of the FM parameter count trainable, LEAF-MRI attains similar performance across FM backbones, and outperforms data-driven adaptation and unrolled integration of the same backbones as well as state-of-the-art task-specific and FM-based reconstruction methods in nearly all within- and cross-dataset evaluations on brain and knee MRI.",
+      "categories": [
+        "eess.IV",
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.39993",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39993",
+      "topics": [
+        "Medical Imaging",
+        "Multimodal Fusion",
+        "Medical Foundation Models"
+      ],
+      "score": 38,
+      "heuristicScore": 9.2,
+      "tier": "notable",
+      "why": "Matches Medical Imaging and Multimodal Fusion."
+    },
+    {
+      "id": "2612.39824",
+      "title": "Design and Analysis of Nano Medical Foundation Models",
+      "authors": [
+        "Yen-Che Hsiao",
+        "Abhishek Dutta"
+      ],
+      "abstract": "This study proposes a reproducible workflow for designing and analyzing sub-100-million-parameter decoder-only language models (LMs) from scratch for medical question answering (QA). The workflow integrates synthetic data generation, architectural hyperparameter tuning, and a three-level evaluation methodology measuring training-set memorization, paraphrase generalization, and knowledge-based generalization. A synthetic dataset of approximately 318,000 samples was generated using Qwen3-14B as the teacher model, and hyperparameter tuning led to the selection of a 51.5-million-parameter architecture. Evaluated on a gold-standard dataset using ChatGPT-5, the proposed model correctly answered 38% of questions, compared to 13% achieved by BioGPT (347M parameters), demonstrating that a tailored small model can outperform a domain-specific model nearly seven times its size. Across all capability levels, English fluency and grammatical correctness consistently exceeded 90%. To demonstrate practical utility for local, low-resource inference, the model was deployed onto a ROBOTIS OP3 humanoid robot for on-device medical QA. Overall, the proposed workflow advances the development of privacy-preserving, edge-deployable nano-scale medical foundation models.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.39824",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39824",
+      "topics": [
+        "Medical Foundation Models",
+        "Clinical Reasoning & LLMs"
+      ],
+      "score": 37,
+      "heuristicScore": 9,
+      "tier": "notable",
+      "why": "Matches Medical Foundation Models and Clinical Reasoning & LLMs."
+    },
+    {
+      "id": "2612.40841",
+      "title": "When Multi-Institutional Dataset Aggregation Masks Shortcut-like Behavior in Foundation Models for Medical Imaging",
+      "authors": [
+        "Elodie Germani",
+        "Fatima Zeineddine",
+        "Charbel Mourad",
+        "Shadi Albarqounia"
+      ],
+      "abstract": "Foundation Models are increasingly used in medical imaging, yet their behavior under severe domain heterogeneity remains poorly understood. We study pretrained image encoders as feature extractors for mammography classification across ten datasets spanning diverse acquisition pipelines, populations, and geographic regions. Classifiers trained on aggregated heterogeneous data exhibit dataset-dependent failure modes, with substantial disparities in error rates, confidence, and calibration across datasets. At the representation level, dataset identity is readily recoverable from Foundation Model embeddings, whereas clinical labels are less separable, indicating a low task-to-dataset signal ratio. These findings are consistent with shortcut-like behavior, where dataset-associated structure is more accessible to downstream classifiers than transferable clinical signal. Sequential vector decomposition further shows that much of the linearly recoverable task signal lies in dataset-aligned subspaces, limiting the task information that remains after suppressing dataset-related directions. An exploratory metadata-guided analysis identifies age-associated, label-dependent shifts in predicted probabilities, suggesting cohort-level candidate mediators of dataset-dependent behavior. Dataset-adversarial training, worst-group optimization, and balanced fine-tuning reduce some dataset-level disparities, but robustness gains often come at the expense of aggregate performance. Together, our results show that classifiers trained on Foundation Model features from aggregated datasets can exhibit shortcut-like behavior, highlighting the need for evaluation protocols and representation-learning objectives that explicitly assess and reduce entanglement between spurious and clinical signals.",
+      "categories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40841",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40841",
+      "topics": [
+        "Medical Imaging",
+        "Multimodal Fusion"
+      ],
+      "score": 36,
+      "heuristicScore": 8.7,
+      "tier": "notable",
+      "why": "Matches Medical Imaging and Multimodal Fusion."
+    },
+    {
+      "id": "2612.41404",
+      "title": "Distance based feature selection for microRNA-cancer classification",
+      "authors": [
+        "Aljosa Marjanovic",
+        "Annika Betken",
+        "Catharina Gerarda Maria Groothuis-Oudshoorn",
+        "Johan de Rooij",
+        "Katharina Proksch"
+      ],
+      "abstract": "MicroRNA (miRNA) expression profiles are of interest as potential cancer biomarkers, but the large number of measured miRNAs and the need to consider combinations of features make informative panel selection challenging. We develop a geometry-driven feature selection framework that can be used to find subsets of miRNAs with significant distributional differences between groups in case/control studies. The method maximizes separation in the original feature space by comparing within-class and between-class interpoint distance distributions. We score candidate miRNA subsets using either probability-based comparisons of interpoint distances or the overlap of their distance distributions, combined with greedy bottom-up and top-down searches. We benchmark the approach on 11 independent tissue-derived GEO tumor-control studies spanning multiple tissues and tumor types. Across datasets, the stabilized bottom-up procedure typically returns small panels (often 4-20 miRNAs) while achieving mean AUC comparable to differential expression and standard selectors (ReliefF, mRMR, LASSO, ElasticNet). The comparison of search strategies showed that the top-down variant tends to retain larger panels, while the stabilized bottom-up procedure more consistently preserves competitive classification performance with substantially fewer selected miRNAs. A literature-based inspection of panels from colorectal and lung cancer datasets identifies selected miRNAs previously investigated in cancer-related studies. The study demonstrates that distance-distribution objectives can yield concise, interpretable miRNA signatures with competitive predictive performance across diverse cancer/control datasets.",
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41404",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41404",
+      "topics": [
+        "Diagnosis & Disease",
+        "Precision Medicine",
+        "Interpretable Reasoning"
+      ],
+      "score": 36,
+      "heuristicScore": 8.6,
+      "tier": "notable",
+      "why": "Matches Diagnosis & Disease and Precision Medicine."
+    },
+    {
+      "id": "2612.40784",
+      "title": "AHR-MBConv-UNet: Multi-Task Breast Lesion Segmentation and Classification via Adaptive Preprocessing and HRM-GAN Synthesis",
+      "authors": [
+        "Hari Mohan Rai",
+        "Anwar Ghani",
+        "Aditya Pal"
+      ],
+      "abstract": "Breast cancer remains one of the most commonly diagnosed cancers among women worldwide and a leading cause of cancer-related mortality, making early and accurate detection essential for improving survival. We present a robust end-to-end framework comprising three novel components: (i) a tumor-aware adaptive preprocessing pipeline, (ii) the AHR-MBConv-UNet model with high-resolution MBConv (HR-MBConv) blocks, and (iii) HRM-GAN, a high-resolution MBConv-based generative adversarial network that synthesizes 10,000 realistic images to address data scarcity. The preprocessing pipeline performs perceptual deduplication (pHash, with 137 duplicates removed), lesion-centric adaptive-margin ROI cropping (reducing the background ratio from 68.4% to 11.2%), ROI-restricted CLAHE, anti-aliased super-resolution, and rigorous two-stage intensity normalization. This stage improves the lesion contrast-to-noise ratio by 126%, SSIM by 16.2%, and PSNR by 3.7 dB, while increasing the inter-dataset variance reduction metric from 43.2% to 85.6% (p < 0.001). AHR-MBConv-UNet preserves fine-grained details, achieving strong performance across four public datasets (BrEaST, BUSI, Thammasat, and HMSS) using five-fold cross-validation. For segmentation on BrEaST and BUSI, it attains an mDice of 0.86, mIoU of 0.76, mTversky of 0.81, mGDC of 0.86, and Dice loss of 0.14, outperforming YOLOv7, YOLOv8, and the Segment Anything Model (SAM). For binary classification (benign vs. malignant) across the four datasets, it achieves 95.38% accuracy, 95.43% precision, 95.33% recall, 95.35% F1 score, 95.38% F-beta score, 95.43% negative predictive value, 95.43% specificity, 90.75% markedness, and 90.85% informedness. Prospective real-time validation is underway.",
+      "categories": [
+        "cs.AI",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40784",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40784",
+      "topics": [
+        "Medical Imaging",
+        "Diagnosis & Disease",
+        "Clinical Translation"
+      ],
+      "score": 35,
+      "heuristicScore": 8.5,
+      "tier": "notable",
+      "why": "Matches Medical Imaging and Diagnosis & Disease."
+    },
+    {
+      "id": "2612.41372",
+      "title": "Disease Foundation",
+      "authors": [
+        "Pedro R. A. S. Bassi",
+        "Szymon P{\\l}otka",
+        "Wenxuan Li",
+        "Fabian Ozga",
+        "Ignacy Kolton",
+        "Timing Yang",
+        "Feng Wang",
+        "Arkadiusz Sitek",
+        "Ulas Bagci",
+        "Jiancheng Yang",
+        "Kang Wang",
+        "Yang Yang",
+        "Alan L. Yuille",
+        "Zongwei Zhou"
+      ],
+      "abstract": "Vision-language models (VLMs) for medical imaging are predominantly trained to match images with radiology reports using contrastive learning. However, this objective encourages coarse image-text alignment, while diseases may occupy only a few voxels in a 3D CT scan and a few words in a report. As a result, VLMs often miss diseases. We argue that medical foundation models should instead learn fine-grained disease detection and localization, two core tasks of clinical imaging. We introduce Disease Foundation, a foundation model trained with a new pretraining method that learns disease detection and segmentation directly from radiology reports, without requiring scarce disease segmentation masks. Our new loss functions turn disease descriptions in reports into constraints on disease presence, location, and extent, providing scalable supervision for learning voxel-level alignment between 3D image features and disease language embeddings. Trained on up to 186k 3D CT scans and reports, Disease Foundation surpassed alternative foundation models in disease detection (direct inference) and downstream disease segmentation, classification, and report generation. Disease Foundation surpassed the best alternative foundation model, RADAR (trained on a dataset an order of magnitude bigger than ours), by +6% average AUC in detecting 113 diseases. These results establish Disease Foundation as a state-of-the-art foundation model for abdominal CT and support report-supervised disease segmentation as an effective alternative to standard contrastive pretraining. Open code and model weights: https://github.com/MrGiovanni/DiseaseFoundation",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41372",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41372",
+      "topics": [
+        "Diagnosis & Disease",
+        "Medical Imaging",
+        "Medical Foundation Models"
+      ],
+      "score": 35,
+      "heuristicScore": 8.4,
+      "tier": "notable",
+      "why": "Matches Diagnosis & Disease and Medical Imaging."
+    },
+    {
+      "id": "2612.40022",
+      "title": "Close Enough to Be Dangerous: Structural Shortcuts Behind Large Language Models' Knowledge of ICD Codes",
+      "authors": [
+        "Kevin H. Guo",
+        "Chao Yan",
+        "Zhijun Yin",
+        "Bradley Malin"
+      ],
+      "abstract": "Language models (LMs) are widely explored to assign and interpret the medical codes that underlie clinical documentation, billing, and research, but remain limited by inaccurate or imprecise coding. We investigate these failures and show that LMs' apparent familiarity with coding reflects structural shortcuts drawn from broad disease categories rather than knowledge of the lower-level subdivisions where clinical details reside. Specifically, we pair real codes with look-alike variants that substitute fictitious characters across hierarchical subdivision, category, and chapter levels, finding that models accept codes with fictitious subdivisions almost as often as real codes. Through activation patching, we provide mechanistic evidence that models rely primarily on category-level representations rather than subdivisions. In addition, we demonstrate how open-ended generation and chain-of-thought reasoning can exacerbate shortcuts, while common safeguards, from uncertainty monitoring to activation steering, may fail to reliably detect or mitigate them. Lastly, we demonstrate how such shortcuts may drive biases toward certain country-specific code sets over others. As LMs witness rapid adoption in healthcare, our work highlights the risk of subtle, shortcut-driven errors that may propagate across patient records, claims, and care, underscoring the need for more rigorous evaluation and localized safeguards in clinical deployment.",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40022",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40022",
+      "topics": [
+        "Interpretable Reasoning",
+        "Clinical Translation",
+        "Clinical Data & EHR",
+        "Diagnosis & Disease"
+      ],
+      "score": 33,
+      "heuristicScore": 7.9,
+      "tier": "notable",
+      "why": "Matches Interpretable Reasoning and Clinical Translation."
+    },
+    {
+      "id": "2612.41423",
+      "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
+      "authors": [
+        "Mika Littor",
+        "Aakanksha Naik",
+        "Eric Horvitz",
+        "Tom Hope"
+      ],
+      "abstract": "Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy. These community-curated signals about atypical patients could be used to improve AI systems' ability to detect unusual cases, anticipate severe outcomes, and generate insights. We build EdgeCase-EHR, a knowledge base of case reports reformulated into realistic single-hospitalization electronic health record notes linked to outcomes and authors' insights. Because retrospective reports mix visits and hindsight, we develop Case2EHR, a pipeline with verified corrections to limit temporal leakage and misattribution. We introduce insight generation, a single-case discovery task testing whether LLMs, given only one hospital record and no cues, identify what is unusual and state implications, hypotheses, and research questions. We evaluate 15 LLMs on admission-time outcome prediction and insight generation using post-cutoff reports. GPT-6.3 Astra reaches only 16.7-20.4% precision on sepsis and acute organ failure, and models miss most authors' insights, especially on mechanisms and research questions. Fine-tuning open LLMs improves prediction and beats zero-shot prompting on acute organ failure. We hope our work will help turn reported anomalies into a continually updated library for training and evaluating AI at the edge of medical understanding.",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.DL"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41423",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41423",
+      "topics": [
+        "Clinical Data & EHR",
+        "Clinical Translation",
+        "Diagnosis & Disease"
+      ],
+      "score": 32,
+      "heuristicScore": 7.6,
+      "tier": "notable",
+      "why": "Matches Clinical Data & EHR and Clinical Translation."
+    },
+    {
+      "id": "2612.40861",
+      "title": "OphENV: Do VLM Agents Selectively Rely on Real, Imperfect Ophthalmic Diagnostic Tools?",
+      "authors": [
+        "Zhuo Deng",
+        "Zhicheng Du",
+        "Menghui Zhang",
+        "Lan Ma"
+      ],
+      "abstract": "Vision-language model (VLM) agents increasingly call specialist tools for clinical diagnosis, and their evaluation implicitly assumes that a successful call provides reliable evidence. Real clinical tools break this assumption: they can return plausible, well-formed results that are wrong, without reporting an error. We call these silent tool failures and ask whether agents reject them or follow them. We introduce OphENV, an ophthalmic agent environment that connects 258 expert-reviewed hospital cases to real, imperfect diagnostic tools. By pairing each episode with a no-tool episode of the same model on the same case, OphENV separates three questions: whether the agent reaches the decisive tool, whether it keeps a correct output, and whether it recovers from a wrong one. Across nine VLMs, tool access brings no reliable gain in accuracy. Correct outputs help and wrong outputs hurt, and the two effects largely cancel. Agents reach the decisive tool in 56-79% of cases but recover from silent failures in only 2-23%, and guaranteeing access to the decisive tool does not repair this. Current agents respond to tools without relying on them selectively, a failure that end-to-end accuracy conceals.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40861",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40861",
+      "topics": [
+        "Medical Imaging",
+        "Clinical Translation",
+        "Diagnosis & Disease"
+      ],
+      "score": 31,
+      "heuristicScore": 7.5,
+      "tier": "radar",
+      "why": "Matches Medical Imaging and Clinical Translation."
+    },
+    {
+      "id": "2612.40047",
+      "title": "Patient-CT-based Monte Carlo generation and evaluation of paired dose and local Cherenkov data",
+      "authors": [
+        "Xianghuan He",
+        "Changyu Sun",
+        "Yao Hao",
+        "Robert P. Thomen",
+        "Andy N. Wiles",
+        "Gregory B. Biedermann",
+        "Brian W. Pogue",
+        "Rongxiao Zhang"
+      ],
+      "abstract": "We developed and evaluated a patient CT-based Monte Carlo (MC) method to determine where local Cherenkov photon creation follows absorbed dose in heterogeneous anatomy under clinical treatment plans. Geant4 simulations combined CT-derived density and material composition with a water-like refractive index for all tissues and a refractive index of 1 for air. For two flattening-filter-free stereotactic arc plans (10 MV prostate and 6 MV lung), we scored dose and photon counts from the same particle histories on the treatment planning system (TPS) dose grid. We compared independently normalized distributions using profiles, regional volume histograms, and 3D gamma analysis (global 3%/3 mm with a 10% threshold). Full-volume gamma passing rates for TPS versus MC dose were 97.39% for prostate and 87.02% for lung. Corresponding rates for MC dose versus local Cherenkov counts were 99.87% and 63.47%. In the lung case, the dose-Cherenkov passing rate was 96.36% in the body excluding the lungs, 32.14% in the lungs, and 40.40% in the planning target volume (PTV). Above the 10% dose threshold, 50% of lung voxels and 24% of PTV voxels recorded no photons. Scoring cells classified entirely as air received dose but produced no Cherenkov photons. For the mean of five lung simulations using the same phase-space records and different seeds, median voxelwise relative standard errors in the PTV were 1.60% for dose and 1.79% for photon counts. Under the uniform tissue refractive index assumption, local Cherenkov creation closely followed dose in soft tissue and bone. In aerated lung, relating local Cherenkov creation to dose requires accounting for the CT-derived air distribution. The local photon counts provide a source term for optical transport modeling and a basis for predicting dose from local Cherenkov data.",
+      "categories": [
+        "physics.med-ph"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40047",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40047",
+      "topics": [
+        "Clinical Translation",
+        "Precision Medicine"
+      ],
+      "score": 31,
+      "heuristicScore": 7.4,
+      "tier": "radar",
+      "why": "Matches Clinical Translation and Precision Medicine."
+    },
+    {
+      "id": "2612.41292",
+      "title": "Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents",
+      "authors": [
+        "Suyang Xi",
+        "Songtao Hu",
+        "Shansong Wang",
+        "Mojtaba Safari",
+        "Mingzhe Hu",
+        "Qiyi Xie",
+        "Chenxi Yang",
+        "Luke del Balzo",
+        "Zhaolin Chen",
+        "Xiaofeng Yang"
+      ],
+      "abstract": "Recursive self-improvement lets artificial intelligence agents rewrite their own programs and the procedures that generate those rewrites. In clinical decision-making, however, an edit that corrects one decision can break others, and a rising target score cannot reveal whether the editing procedure has improved or patches have merely accumulated. Here we present ClinEvolve, in which a sandboxed meta-agent repairs executable clinical decision programs from observed failures and rewrites its own repair program, accepting each change only if it passes prespecified safety gates on held-out patients. Across 2,400 patients with acute abdominal conditions, ClinEvolve reduced treatment-guideline errors from 32.6% to 23.3%, with the proportion of patients given newly incorrect decisions (10.1%) close to the rerun variability of an unchanged agent (9.7%). Removing the safety gates and version archive yielded larger target gains but nearly doubled this proportion. After every evolved task program was deleted, the self-modified repairer still reduced treatment-guideline errors in a fresh agent by 10.5 percentage points, compared with 7.3 for the original repairer, and retained its advantage on a different model backbone. A repairer that improved itself using feedback from 64 patients also outperformed the original on diseases withheld from evolution. Lineage-guided search, which selects versions by their descendants' gains rather than their own scores, outperformed greedy search, and both repairers improved task success in an independent electronic health record environment. Clinical self-improvement should therefore be judged by what each edit breaks and whether the editing process itself improves, not by target-score gains alone.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41292",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41292",
+      "topics": [
+        "Clinical Reasoning & LLMs",
+        "Clinical Data & EHR",
+        "Clinical Translation",
+        "Diagnosis & Disease"
+      ],
+      "score": 31,
+      "heuristicScore": 7.4,
+      "tier": "radar",
+      "why": "Matches Clinical Reasoning & LLMs and Clinical Data & EHR."
+    },
+    {
+      "id": "2612.40296",
+      "title": "MedScissor: Towards General and Efficient Medical Image Understanding with Vision-Language Models",
+      "authors": [
+        "Junxi Wang",
+        "Te Sun",
+        "Xuyang Liu",
+        "Feng Wu",
+        "Hao Yang",
+        "Chishui Chen",
+        "Siyuan Li",
+        "Xinhua Zeng"
+      ],
+      "abstract": "Medical vision-language models have shown substantial promise across various medical tasks. However, the large number of visual tokens generated from medical images introduces significant computational and inference overhead. Existing approaches either rely on internal attention signals, complicating their direct compatibility with efficient attention mechanisms such as FlashAttention, or are primarily designed for 3D medical imaging, limiting their applicability to broader medical imaging scenarios. To address these limitations, we propose MedScissor, a general and efficient visual token compression framework for medical vision-language models. Specifically, MedScissor first combines the semantic similarity score and neighborhood consistency score of medical visual tokens to identify redundant relationships among tokens, and then progressively merges related groups until the target compression budget is reached. Finally, MedScissor jointly considers local centrality score and global deviation score to retain one representative token with complementary information from each group. Extensive experiments demonstrate the effectiveness of MedScissor across diverse scenarios. On six representative 2D medical imaging benchmarks, MedScissor reduces the number of visual tokens by 50% while retaining 98.6% of the original performance, achieving a 1.4X prefill speedup and a 49.2% reduction in KV cache usage. On two representative 3D medical imaging benchmarks, MedScissor reduces the number of visual tokens by 70% while retaining 99.0% of the original performance, achieving a 2.1X prefill speedup and a 65.6% reduction in KV cache usage. Our code is available at [https://github.com/Celina-love-sweet/MedScissor](https://github.com/Celina-love-sweet/MedScissor?utm_source=chatgpt.com).",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40296",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40296",
+      "topics": [
+        "Medical Imaging",
+        "Medical Foundation Models"
+      ],
+      "score": 29,
+      "heuristicScore": 7,
+      "tier": "radar",
+      "why": "Matches Medical Imaging and Medical Foundation Models."
+    },
+    {
+      "id": "2612.40858",
+      "title": "Mobius: Bridging Mutual Supervision and Compensation between LVLMs and SAMs for Trustworthy Medical Vision-Language Systems",
+      "authors": [
+        "Xiao Song",
+        "Haonan Qin",
+        "Jiaxin Liu",
+        "Yang Bai",
+        "Weijia Li",
+        "Yuqi Fang",
+        "Caifeng Shan"
+      ],
+      "abstract": "Large Vision-Language Models (LVLMs) and Segment Anything Models (SAMs) show promise in medical AI, yet suffer from modality bias with clinical risks: LVLMs frequently generate fluent but visually ungrounded responses, while SAMs struggle to interact with free-form textual instructions. To address these challenges, we propose Mobius, a novel bidirectional framework enabling mutual supervision and compensation between these independent foundations. It introduces two lightweight bridges to facilitate cross-model information flow. During training, each downstream model provides supervision to its upstream counterpart via auxiliary loss functions, encouraging it to acquire capabilities in its weaker modality. During inference, the models exchange complementary information to compensate for each other's limitations: SAM-derived visual evidence helps LVLM generate more visually grounded responses, while LVLM-derived semantic information enables SAM to perform free-text-prompted segmentation. Moreover, we introduce two key resources to clinical AI community: MedSegVQA, the first large-scale (1.55M) medical dataset unifying object-aligned masks, labels, and Q&A pairs; and MedHOPE, the first object-level hallucination benchmark for medical LVLMs that probes grounding in imaging modality, object existence, location, and appearance. Experiments across 7 tasks and ablations validate our framework. Both LVLM and SAM trained in Mobius outperform SOTA models, yielding fewer hallucinations and more accurate, prompt-adherent segmentation. Furthermore, bidirectional bridging unlocks mutual compensation and architecture-enabled advanced capabilities, including visual grounding, object-aware VQA, and referring expression generation. These achievements demonstrate that our framework effectively bridges the independent LVLM and SAM, helping clinicians to cross-verify outputs for reliable decisions.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40858",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40858",
+      "topics": [
+        "Medical Foundation Models",
+        "Clinical Translation"
+      ],
+      "score": 28,
+      "heuristicScore": 6.7,
+      "tier": "radar",
+      "why": "Matches Medical Foundation Models and Clinical Translation."
+    },
+    {
+      "id": "2612.41316",
+      "title": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
+      "authors": [
+        "Hossein Sholehrasa",
+        "Xuan Xu",
+        "Shahzad Raza",
+        "Doina Caragea",
+        "Muhammad Talha Shaukat",
+        "Faiz Anwer",
+        "Majid Jaberi-Douraki"
+      ],
+      "abstract": "The FDA Adverse Event Reporting System (FAERS) supports large-scale post-marketing safety surveillance, but conventional disproportionality methods produce thousands of drug-event associations requiring further investigation. We present a scalable framework that combines deterministic signal detection, multidimensional evidence profiling, and agentic investigation with external scientific evidence. We processed approximately 20.7 million FAERS reports using a Parquet-DuckDB architecture. Stage 1 detects candidate associations using the reporting odds ratio (ROR), proportional reporting ratio (PRR), and empirical Bayes geometric mean (EBGM). Stage 2 evaluates six dimensions: temporal reporting, therapeutic-class consistency, disease context, comedications, patient severity, and FDA labeling. Stage 3 uses two coordinated large language model agents to integrate these findings and assess evidence from PubMed and ClinicalTrials.gov, with deterministic validation and targeted self-correction. Across myeloma, leukemia, and lymphoma, the framework investigated 5,223 candidate signals; 5,220 (99.9%) completed investigation and passed automated validation. External evidence supported 41.3-43.5% of core drug-event associations, and 42.4-46.2% of signals had at least one supported contextual component. External support was negligibly correlated with disproportionality strength. Cross-model comparison showed greater consistency in core association assessments than in individual evidence components. These results demonstrate the feasibility of scalable, reproducible, evidence-grounded agentic investigation that complements statistical signal detection. Code: https://github.com/hosseinsholehrasa/FAERS-Agentic-Investigation",
+      "categories": [
+        "q-bio.QM",
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41316",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41316",
+      "topics": [
+        "Diagnosis & Disease",
+        "Clinical Translation"
+      ],
+      "score": 27,
+      "heuristicScore": 6.6,
+      "tier": "radar",
+      "why": "Matches Diagnosis & Disease and Clinical Translation."
+    },
+    {
+      "id": "2612.40491",
+      "title": "Shape-and-Boundary-Aware Mamba with Multi-Phase Dynamic Scanning for Diffuse Chorioretinal Atrophy Lesion Segmentation",
+      "authors": [
+        "Yancheng Mo",
+        "Jialu Zhang",
+        "Hao Wu",
+        "Wentao He",
+        "Jianfeng Ren",
+        "Yan Li",
+        "Heng Li",
+        "Xingyue Wang",
+        "Xiaoqing Zhang",
+        "Jiang Liu"
+      ],
+      "abstract": "Accurate and reliable segmentation of diffuse chorioretinal atrophy (DCA) lesions from fundus images is crucial for the diagnosis and progression tracking of myopic maculopathy. However, the uncertain shapes intertwined with ambiguous boundaries of DCA lesions present significant challenges for mainstream deep segmentation networks, e.g., Transformer-based architectures. To address these two challenges, this paper proposes a novel Shape-and-Boundary-Aware Mamba (SBA-Mamba) network to segment DCA lesions precisely and reliably from the perspective of multi-phase dynamic scanning. Specifically, a Spatial-Semantic-Guided Dynamic Scanning (SGDS) module is introduced to effectively capture uncertain shape context via adaptive multi-phase scan adjustments and multi-phase patch ensembles. Additionally, within each scanning phase of SGDS, a Dual-Semantic-Guided Scanning (DSGS) block is designed to distinguish ambiguous boundary context by exploiting the potential of global and pixel-wise semantics. Moreover, the lack of publicly available datasets hinders the development of DCA lesion segmentation methods. Therefore, we construct a publicly available FundusDCA dataset to advance the research of DCA lesion segmentation field. Experimental results on the FundusDCA dataset and two other accessible lesion segmentation benchmarks manifest that our SBA-Mamba performs better than state-of-the-art deep segmentation networks in terms of lesion segmentation and trustworthiness metrics.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40491",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40491",
+      "topics": [
+        "Medical Imaging"
+      ],
+      "score": 27,
+      "heuristicScore": 6.5,
+      "tier": "radar",
+      "why": "Matches Medical Imaging."
+    },
+    {
+      "id": "2612.40579",
+      "title": "MMedVLM-GR: A Task-Aware Group-Relative Optimization Framework for Medical Visual Question Answering and Radiology Report Generation",
+      "authors": [
+        "Haichao Du",
+        "Jie Zhao",
+        "FangFang Cui",
+        "Yaliang Zhao",
+        "An Guo",
+        "Jia Li"
+      ],
+      "abstract": "Ranking responses to a single medical image does not directly teach a model how the likelihood of a finding should change across examinations. We propose MMedVLM-GR, which uses group relative policy optimization to train separate models for medical visual question answering and radiology report generation. For question answering, we reward normalized matches for closed answers and use token F1 to give partial credit for open answers. For report generation, a frozen GREEN evaluator scores candidate reports, and a pairing loss compares the likelihood of the same statement across two examinations whose reference reports explicitly disagree about the finding. Open answer recall and closed answer match reach 62.93% and 79.57% on SLAKE and 39.46% and 75.12% on VQA-RAD, respectively. On 590 single-view IU-Xray examinations, the model achieves 25.35 BLEU, 34.55 ROUGE-L, and 37.37 METEOR, gains of 4.23, 0.51, and 5.61 points over training without pairing in a single run. After supervised adaptation to CheXpert Plus, the report model scores 14.57, 19.93, and 15.46 on the same metrics across 483 examinations.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40579",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40579",
+      "topics": [
+        "Medical Imaging"
+      ],
+      "score": 27,
+      "heuristicScore": 6.5,
+      "tier": "radar",
+      "why": "Matches Medical Imaging."
+    },
+    {
+      "id": "2612.41174",
+      "title": "Acquisition-Physics-Defined Joint-Embedding Multi-View Learning for 3D Computed Tomography",
+      "authors": [
+        "Fabian Drexel",
+        "Maren Frederike Stumpf",
+        "Xiufeng Yang",
+        "Louca Malerba",
+        "Somesh Mehra",
+        "Sebastian Ziegelmayer",
+        "Daniel Rueckert",
+        "Lisa Adams",
+        "Keno Bressem"
+      ],
+      "abstract": "Many clinical questions in 3D computed tomography (CT) concern focal findings in a single organ, so the token representations of an encoder matter as much as scan-level summaries. Standard self-supervised CT encoder objectives focus on training token-level representations by predicting masked content from surrounding context. Because surrounding context cannot reliably predict focal findings, these objectives provide little token-level training signal for them. We introduce CT-JEM, a joint-embedding multi-view (JEM) objective for CT, which aligns unmasked or moderately masked view pairs of a scan at the token level, so a finding provides a training signal wherever both views provide information about it. Because view invariances determine what an encoder learns, CT-JEM defines views by CT acquisition physics. Views preserve physical scale and orientation and differ in appearance only through paired reconstructions of the same scan or simulated acquisition changes. We pretrain a ViT-B on 142,326 public CT volumes and compare it with VoxelFM and TAP-JEPA using frozen-backbone probing. At the token level, CT-JEM leads in the abdomen (organ Dice 0.514 vs. 0.402 and 0.322, voxel-level lesion average precision 0.535 vs. 0.202 and 0.383), while chest results are mixed. At the scan level, CT-JEM achieves the highest macro AUPRC for abdominal findings (0.711 vs. 0.643 and 0.684), the highest external chest transfer (macro AUROC 0.773 vs. 0.752 for both), and the most consistent predictions across real reconstructions. Ablations show that acquisition-physics-defined view differences carry most of the learning signal and that moderate masking works best. Token-level multi-view alignment with acquisition-physics-defined views provides a principled basis for 3D medical image encoders that learn focal findings alongside general anatomy and remain consistent across acquisition changes.",
+      "categories": [
+        "eess.IV",
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41174",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41174",
+      "topics": [
+        "Medical Imaging"
+      ],
+      "score": 27,
+      "heuristicScore": 6.5,
+      "tier": "radar",
+      "why": "Matches Medical Imaging."
+    },
+    {
+      "id": "2612.40173",
+      "title": "Endogenous negative controls resolve missing-control bias in human atlases",
+      "authors": [
+        "Kai Guo"
+      ],
+      "abstract": "Translating human single-cell atlases into clinical medicine faces a pervasive paradox: most patient biopsies lack matched local healthy controls. Ethical barriers to biopsy, post-mortem biobank divergence and field cancerization in tumour-adjacent normal tissue force reliance on external atlases or foundation models that confound disease biology with cohort and processing shifts. Across six organs (>2,000 donors), external referencing produces up to 64.6% biological-null false discoveries, reverses up to 39.1% of microglial disease directions across reference swaps and leaves 100-million-cell foundation models 1.92-2.46-fold more sensitive to cohort shifts than to Alzheimer's biology. Here we introduce Evidence-Constrained Neural Reference Learning (ENRL), using co-sampled non-target cell types per biopsy as internal negative controls to remove cohort shifts under four operating rules with calibrated 95% confidence bounds. Across five organs, ENRL cuts null false positives 3.8-4.4-fold and narrows confidence bounds 43.7%, reduces spurious cross-disorder convergence across 1,228 brain donors with proteomic confirmation (odds ratio 3.01), flags cross-organ single-cell versus single-nucleus capture artefacts without retraining (11.4-fold enrichment) and exposes macrophage-enriched immune-checkpoint inversion in lung cancer. By recasting co-sampled bystander cell types as endogenous negative controls, this work shifts reference-based genomics from heuristic batch correction to principled inference.",
+      "categories": [
+        "q-bio.QM"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40173",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40173",
+      "topics": [
+        "Genomics & Omics",
+        "Diagnosis & Disease",
+        "Clinical Translation"
+      ],
+      "score": 26,
+      "heuristicScore": 6.3,
+      "tier": "radar",
+      "why": "Matches Genomics & Omics and Diagnosis & Disease."
+    },
+    {
+      "id": "2612.41145",
+      "title": "H&E Meets IHC: A Registered Breast Cancer Dataset and Correspondence-Guided Multi-Stain Learning",
+      "authors": [
+        "Mehran Hosseinzadeh",
+        "Hannes Armbruster",
+        "Johanna K\\\"ubler",
+        "Valay Bundele",
+        "Ivonne Aidee Montes Mojarro",
+        "Isabell G\\\"otting",
+        "Sven Ramroth-Mattern",
+        "Andreas Hartkopf",
+        "Tilman Schotte",
+        "Falko Fend",
+        "Annette Staebler",
+        "Hendrik P. A. Lensch"
+      ],
+      "abstract": "In routine breast cancer diagnostics, pathologists assess a tumor not only on the hematoxylin and eosin (H&E) slide but also on immunohistochemistry (IHC) stains. These include Ki-67, a marker measuring proliferation, and p53, a surrogate marker for TP53 mutational status, which is under evaluation as a potentially impactful diagnostic factor. Yet, most deep learning models predict slide-level outcomes from H&E alone, even when IHC slides were part of their pretraining, partly because no public data pair registered H&E and IHC images with slide-level labels. We introduce TRIAD-BC, a public dataset of 253 breast cancer specimens from 155 patients with registered H&E, Ki-67 and p53 slides, labeled for mitotic score, nuclear grade, TP53 mutation status and PR status. We further propose CoMuS, a Correspondence-guided Multi-Stain pipeline. It pretrains a JEPA-based multi-stain patch encoder on unlabeled data using registration-based local objectives, and, at inference, its multiple instance learning (MIL) model lets every H&E patch attend to its registered IHC neighborhoods. On the held-out test split, CoMuS ranks first on all four tasks, with a mean macro F1 score of 76.9 against 72.1 for the strongest of nine models covering H&E foundation models, multi-stain pretraining and multi-stain MIL.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41145",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41145",
+      "topics": [
+        "Diagnosis & Disease",
+        "Clinical Translation"
+      ],
+      "score": 26,
+      "heuristicScore": 6.3,
+      "tier": "radar",
+      "why": "Matches Diagnosis & Disease and Clinical Translation."
+    },
+    {
+      "id": "2612.39935",
+      "title": "A Two-Stage Bayesian Adaptive Enrichment Design with Primary Endpoint Decisions Informed by Auxiliary Endpoints",
+      "authors": [
+        "Jiayin Chen",
+        "Shirin Golchi",
+        "Erica E. M. Moodie",
+        "Zoe Moodie"
+      ],
+      "abstract": "Clinical trials increasingly measure multiple endpoints to capture meaningful dimensions of treatment response. Motivated by the HVTN 503/Phambili vaccine trial, which assessed both HIV acquisition and vaccine-induced T-cell response, we propose a nonparametric Bayesian adaptive framework that uses multiple endpoints to estimate individualized treatment benefit and harm with respect to the primary endpoint. The joint endpoint profile is modeled as a multinomial response using multinomial Bayesian additive regression trees (mBART), which incorporates auxiliary endpoint information to improve estimation of the primary treatment effect. Posterior treatment-effect distributions quantify evidence of clinically meaningful benefit or harm and identify sensitive subgroups. At the first stage interim analysis, profiles with strong posterior evidence of treatment harm are excluded from subsequent recruitment; results from subsequent analyses are used to adaptively enrich enrollment to the treatment-sensitive subgroup and inform efficacy or futility stopping decisions. Under the global null scenarios, the calibrated design achieves empirical type I error rates close to the nominal level. These rates are slightly higher when treatment benefit is restricted to 5% of the initial population. Under alternative scenarios, mBART generally improves power and subgroup detection relative to the design that accounted for primary outcome alone using BART, with the largest gains under nonlinear treatment-effect heterogeneity. The applicability of the proposed approach is demonstrated in a simulation study informed by the HVTN 503/Phambili and HVTN 502/Step trials.",
+      "categories": [
+        "stat.ME",
+        "stat.AP"
+      ],
+      "announceType": "cross",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.39935",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39935",
+      "topics": [
+        "Precision Medicine",
+        "Clinical Translation"
+      ],
+      "score": 24,
+      "heuristicScore": 5.7,
+      "tier": "radar",
+      "why": "Matches Precision Medicine and Clinical Translation."
+    },
+    {
+      "id": "2612.41059",
+      "title": "Signal or Spurious? The Diagnostic Trade-off of Debiasing Medical Vision Foundation Models",
+      "authors": [
+        "Ritvij Sharma"
+      ],
+      "abstract": "Removing age and sex from a medical foundation model's features is a standard fairness intervention, and the accuracy it costs is usually read as a fairness-accuracy trade-off. The cost has two explanations. The model may use age or sex as a shortcut, or the disease may change the image along the same directions as aging, as glaucoma and aging both change the optic disc. Only the second is a trade-off against biology. We give a test that separates them: it pairs diseased and healthy patients of the same age and sex, erases again, and subtracts the cost of erasing randomly reassigned demographics. In known-answer experiments, the test ignores added age confounding and detects disease signal planted along the age direction. Across six foundation models on retinal photographs and chest radiographs, erasure costs up to 0.09 AUC, yet after age and sex matching no cost exceeds the test's resolution of 0.005 AUC. Matching on age alone would misread four sex shortcuts as biology, and fine-tuning on a small confounded dataset nearly doubles age dependence at unchanged AUC.",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.41059",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41059",
+      "topics": [
+        "Medical Foundation Models",
+        "Medical Imaging",
+        "Clinical Translation",
+        "Diagnosis & Disease"
+      ],
+      "score": 22,
+      "heuristicScore": 5.4,
+      "tier": "radar",
+      "why": "Matches Medical Foundation Models and Medical Imaging."
+    },
+    {
+      "id": "2612.40407",
+      "title": "WithinGRPO: Adaptive Within-View Policy Optimization for Medical Image Segmentation",
+      "authors": [
+        "Kyungkeon Chung",
+        "Hyejin Lee",
+        "Junyoung Park"
+      ],
+      "abstract": "Group Relative Policy Optimization (GRPO) learns from differences in the quality of multiple outputs sampled from the same input. In medical image segmentation, however, masks sampled from a single probability map can differ at the pixel level yet receive nearly identical rewards, limiting the relative learning signal. We propose WithinGRPO, a policy optimization framework that operates on a single segmentation head without modifying the model architecture or increasing inference cost. We sample candidate masks from multiple rotated views of each image to capture reward variations that may remain undetected in a single orientation. Pooling these candidates into one group, however, can distort their relative evaluation because prediction quality varies across views. We therefore compute advantages independently within each view. We further observe that groups with smaller reward dispersion yield less consistent policy gradient directions across independent sampling trials. Based on this observation, we adaptively downweight their contribution to policy optimization. We found that grouping candidates within each view reduced the variance of policy gradient estimates and improved their directional consistency across independent sampling trials. Across seven segmentation architectures, WithinGRPO improved mean Dice over standard supervised training by 0.81 and 0.94 percentage points on ACDC and ISIC 2018, respectively. Our findings suggest that even under a fixed sampling budget, the choice of which candidates to compare and how much to trust their relative rewards can determine the effectiveness of policy optimization in dense prediction.",
+      "categories": [
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40407",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40407",
+      "topics": [
+        "Medical Imaging"
+      ],
+      "score": 22,
+      "heuristicScore": 5.2,
+      "tier": "radar",
+      "why": "Matches Medical Imaging."
+    },
+    {
+      "id": "2612.40782",
+      "title": "When Object Replacement Fails: Imaging-Aware Reference Editing for X-ray Security Images",
+      "authors": [
+        "Naixin Zhang",
+        "Dongliang Chang",
+        "Yuqi Yang",
+        "Yueying Gao",
+        "Zhanyu Ma"
+      ],
+      "abstract": "Conventional reference-based image editing treats object insertion primarily as content replacement, an assumption that breaks down in X-ray imaging due to material-dependent superposition. Consequently, inserting a visually plausible object can distort existing background structures and produce implausible overlaps. We address this mismatch by reformulating X-ray security image synthesis as an imaging-aware reference editing problem, which requires determining both where to insert an object and how to preserve its interaction with existing contents. To this end, we propose XrayDoor, a unified framework that combines a Box Location Module (BLM) for context-aware object placement with category-specific geometric priors and a Physics-inspired Adaptive Fusion (PAF) module for attenuation-inspired diffusion guidance. Specifically, PAF leverages pixel-wise relative fusion priorities to adaptively integrate reference appearance and background structures, moving beyond conventional content replacement. We further introduce the X-ray Region-aware Consistency Score (XRCS) to jointly evaluate reference-object consistency and background preservation. Extensive experiments demonstrate that XrayDoor produces more plausible object-background overlaps, achieves stronger region-aware consistency and higher human preference than representative reference-based editors, and improves downstream prohibited-item detection.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-25T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.40782",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40782",
+      "topics": [
+        "Medical Imaging"
+      ],
+      "score": 22,
+      "heuristicScore": 5.2,
+      "tier": "radar",
+      "why": "Matches Medical Imaging."
+    }
+  ],
+  "dispatches": [],
+  "topics": [
+    {
+      "name": "Clinical Translation",
+      "count": 9
+    },
+    {
+      "name": "Medical Imaging",
+      "count": 8
+    },
+    {
+      "name": "Diagnosis & Disease",
+      "count": 7
+    },
+    {
+      "name": "Clinical Data & EHR",
+      "count": 5
+    },
+    {
+      "name": "Multimodal Fusion",
+      "count": 4
+    },
+    {
+      "name": "Interpretable Reasoning",
+      "count": 4
+    },
+    {
+      "name": "Precision Medicine",
+      "count": 3
+    },
+    {
+      "name": "Medical Foundation Models",
+      "count": 3
+    },
+    {
+      "name": "Genomics & Omics",
+      "count": 1
+    },
+    {
+      "name": "Clinical Reasoning & LLMs",
+      "count": 1
+    }
+  ],
+  "stats": {
+    "screened": 730,
+    "matched": 43,
+    "alreadyFeatured": 11,
+    "published": 31,
+    "announcedOn": "2026-12-25"
+  }
+}
