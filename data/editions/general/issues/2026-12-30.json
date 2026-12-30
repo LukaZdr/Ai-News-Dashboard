@@ -1,0 +1,1640 @@
+{
+  "edition": "general",
+  "date": "2026-12-30",
+  "number": 50,
+  "generatedAt": "2026-12-30T14:38:14.681Z",
+  "editor": {
+    "mode": "heuristic",
+    "note": "3 triage batch(es) failed; those papers are ranked heuristically. Editor’s note unavailable today."
+  },
+  "lede": null,
+  "readFirst": [
+    {
+      "id": "2612.45408",
+      "why": "Matches Multimodal & Vision and Agents · 70 upvotes on Hugging Face.",
+      "takeaway": "Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions."
+    },
+    {
+      "id": "2612.44245",
+      "why": "Matches Agents and Reasoning · 76 upvotes on Hugging Face.",
+      "takeaway": "Can an LLM agent improve a model's performance by directly editing its weights?"
+    },
+    {
+      "id": "2612.37570",
+      "why": "Matches Agents and Reinforcement Learning · 14 upvotes on Hugging Face.",
+      "takeaway": "Training long-horizon large language model (LLM) agents with outcome-based reinforcement learning poses a credit-assignment challenge."
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612.45408",
+      "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+      "authors": [
+        "Dianyi Wang",
+        "Leheyi De",
+        "Shu Yao",
+        "Wenhan Wang",
+        "Wenhao Fan",
+        "Xiangzhao Hao",
+        "Xiaotian Yang",
+        "Zhiyue Zhao",
+        "Zhongyao Wang",
+        "Zongbao Zhang",
+        "Bo Peng",
+        "Chaofan Ma",
+        "Gengxiong Zhuang",
+        "Ji Zhao",
+        "Junshu Pan",
+        "Qian Yu",
+        "Xianghao Yu",
+        "Xuehai Bai",
+        "Yan Hu",
+        "Yuanyang Yin",
+        "Yuhan Zhang",
+        "Ziyang Chu",
+        "Zongyang Qiu",
+        "Huipeng Deng",
+        "Bin Fu",
+        "Qiaosheng Zhang",
+        "Kaipeng Zhang",
+        "Tong Wu",
+        "Yu Qiao"
+      ],
+      "abstract": "Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions. Bridging this gap between intelligent planning and continuous generation remains a central challenge, as conventional generative models are primarily designed for offline synthesis. To address this challenge, we present GWM-Elysium-v1, an Agent-Driven Real-Time Omni Streaming Interactive World Model that unifies agent-based planning with real-time audiovisual generation. At its core, we co-design the Omni Planner and Omni Streaming Renderer around a stateful multimodal reference sequence, a unified control protocol that connects high-level intentions with fine-grained generation while preserving persistent world state across interactions. To make this capability practical for real-time interaction, we transform a bidirectional base model into a few-step, controllable causal omni-streaming renderer shared across seven tasks. Furthermore, to ensure coherent and responsive interactions, we introduce segment-aligned scoring with pre-switch frame context, reducing the seam break rate from 17.5% to 0.6% across 238 multi-turn sessions, and integrate real-time serving and spatial rendering for geometrically consistent spatial streaming interactions. GWM-Elysium-v1 outperforms its bidirectional base model across all five benchmarks, surpasses specialist editors and renderers, and achieves the top ranking on RefVIE-Bench, WorldDraft, and the generalization split of SolarRenderer-Bench, ahead of leading commercial models. These results demonstrate the potential of agent-driven omni-streaming generation as a unified foundation for interactive world modeling, opening up new possibilities for live creation, conversational avatars, spatial exploration, embodied play, and immersive interactive experiences.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 70,
+        "comments": 1,
+        "organization": "OpenGWM",
+        "githubRepo": "https://github.com/OpenGWM/GWM-Elysium"
+      },
+      "url": "https://arxiv.org/abs/2612.45408",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45408",
+      "topics": [
+        "Multimodal & Vision",
+        "Agents",
+        "Reasoning",
+        "Evaluation"
+      ],
+      "score": 100,
+      "heuristicScore": 32.6,
+      "tier": "lead",
+      "why": "Matches Multimodal & Vision and Agents · 70 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.44245",
+      "title": "When Agents Can Rewrite Model Weights",
+      "authors": [
+        "Yutao Sun",
+        "Yue Xu",
+        "Mingshuai Chen",
+        "Tiancheng Zhao"
+      ],
+      "abstract": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures. GPT-6.3 achieved 95.6% mean compliance across five output rules, and across twelve damaged RL runs recovered 78.2% of the lost score, compared with 23.5% for a fixed script. In an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. This ability emerged only in recent months: an earlier frontier model (GPT-5.6) failed almost completely without gradients. Directly editing a model's weights could now offer a third way to steer training, alongside data engineering and algorithm design. The sheer number of weights changing at each step has long put this beyond human reach; agent teams could monitor behaviours, trace failures to specific weights and repair them as the model learns.",
+      "categories": [],
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 76,
+        "comments": 2,
+        "githubRepo": "https://github.com/Xxxxxsun/weight-space-programming"
+      },
+      "url": "https://arxiv.org/abs/2612.44245",
+      "pdfUrl": "https://arxiv.org/pdf/2612.44245",
+      "topics": [
+        "Agents",
+        "Reasoning",
+        "Language Models"
+      ],
+      "score": 89,
+      "heuristicScore": 29,
+      "tier": "lead",
+      "why": "Matches Agents and Reasoning · 76 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.37570",
+      "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
+      "authors": [
+        "Shengda Fan",
+        "Zihao Tang",
+        "Shengze Huang",
+        "Murong Ma",
+        "Haizhen Huang",
+        "Weiwei Deng",
+        "Yeyun Gong",
+        "Jian Jiao",
+        "Yankai Lin"
+      ],
+      "abstract": "Training long-horizon large language model (LLM) agents with outcome-based reinforcement learning poses a credit-assignment challenge. GRPO assigns the same trajectory-level advantage to all actions, despite their different contributions to task success. Through a policy-gradient analysis, we identify two sources of mismatch between this trajectory-level advantage and the ideal action-specific credit: value shifts inherited from preceding history and stochasticity in subsequent interactions. Empirical analysis further reveals that sharp value changes are concentrated at a small fraction of actions. Motivated by these observations, we propose FocalRL, which tackles long-horizon credit assignment through local action repair. Specifically, an LLM-based locator first identifies consequential errors in failed trajectories and generates rubrics specifying the desired corrections. Then, we restore the interaction state before each identified error and sample bounded local continuations, which are evaluated against the repair rubrics. We combine these rubric-scored local groups with outcome-scored full-trajectory groups for policy optimization, providing targeted supervision that mitigates history value offsets and reduces the influence of downstream stochasticity. Experimental results show that FocalRL outperforms GRPO and most related methods under same rollout budget on representative agentic search and coding benchmarks, including BrowseComp, GAIA, and SWE-bench Verified. Notably, our deep research agent built on Qwen3.5-9B achieves 57.9% accuracy on BrowseComp, setting a new state-of-the-art among sub-10B models. Our code is available at https://github.com/microsoft/FocalRL.",
+      "categories": [],
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 14,
+        "comments": 1,
+        "organization": "Microsoft",
+        "githubRepo": "https://github.com/microsoft/FocalRL"
+      },
+      "url": "https://arxiv.org/abs/2612.37570",
+      "pdfUrl": "https://arxiv.org/pdf/2612.37570",
+      "topics": [
+        "Agents",
+        "Reinforcement Learning",
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 85,
+      "heuristicScore": 27.7,
+      "tier": "lead",
+      "why": "Matches Agents and Reinforcement Learning · 14 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.43893",
+      "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+      "authors": [
+        "NAVER CLOUD HyperCLOVA X Team"
+      ],
+      "abstract": "We present HyperCLOVA X OMNI, a multimodal model built to work as an agent on real-world services. It takes text, images, video, and audio, replies with text and tool calls, and is built to be useful, affordable, and controllable. On K-OnlineWebArena, our internal web agent benchmark of 692 tasks on 24 live Korean sites, it completes 88.3% in a vision-based mode, within 3.9 points of the best commercial API model we compare. Its efficient mixture-of-experts architecture and vision-based input keep one task at 0.46 US cents at the GPU rental price, the lowest of six measured models. Among open models of a similar class, it scores highest on 10 of 12 Korean and 6 of 10 tool-use benchmarks. We believe an agent on services that people share must keep to the line its operator sets. Our companion benchmark shows that a policy in the prompt is not enough for any of ten models, so we build this control into the running system and its harness: with the facts of a request stated first, HyperCLOVA X OMNI follows the policy in 47.2% of episodes, up from 34.4%. Our harness lets it head a team of workers for industry needs, from long-video summarization to multi-drone search. A compact edge model, HyperCLOVA X OMNI Edge, has the best average among small open models on spatial and embodied perception, and its variant HyperCLOVA X OMNI Edge Decisions returns a decision without writing text, several times faster. We report what scores do not show: (1) using in-context examples has to be trained; (2) long inputs are better searched than read; (3) once a model can ground, grounding scores stop predicting task completion. Our training optimizations are contributed to open-source projects, and twelve of the benchmarks are ours. HyperCLOVA X OMNI will be available in NAVER services and across the businesses of NAVER CLOUD. We hope these lessons help the field build agents that real services can rely on.",
+      "categories": [],
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 30,
+        "comments": 1,
+        "organization": "HyperCLOVA X"
+      },
+      "url": "https://arxiv.org/abs/2612.43893",
+      "pdfUrl": "https://arxiv.org/pdf/2612.43893",
+      "topics": [
+        "Agents",
+        "Efficiency",
+        "Multimodal & Vision",
+        "Evaluation"
+      ],
+      "score": 81,
+      "heuristicScore": 26.5,
+      "tier": "lead",
+      "why": "Matches Agents and Efficiency · 30 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46308",
+      "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+      "authors": [
+        "Peiran Wu",
+        "Yunze Liu",
+        "Jing Wang",
+        "Haonan Ge",
+        "Yuchao Gu",
+        "Jin Cao",
+        "Yunong Liu",
+        "Zhuoyang Zhang",
+        "Wenkun He",
+        "Yecheng Wu",
+        "Dantong Niu",
+        "Zhen Dong",
+        "Yuke Zhu",
+        "Linxi Fan",
+        "Song Han",
+        "Han Cai"
+      ],
+      "abstract": "Robot-use agents place a vision-language model (VLM) inside the control loop, where long chains of thought slow each step and reinforcement learning (RL) is expensive. We introduce Robota-PD, a privileged distillation method that reduces both costs within pure RL. A student and a frozen teacher from the same VLM family start from the same state. The teacher holds a privilege, either higher reasoning effort or simulator ground truth, and influences the student only through rewards and advantages. Robota-PD-Fast shortens the reasoning of an existing agent: low-effort success rises from 13.3% to 46.3% on LIBERO and from 17.7% to 29.3% on zero-shot RoboDojo, with 2.5-2.7x fewer thinking tokens per turn. Robota-PD-Lite trains a new agent through an explicit perception harness. From RGB alone, it reaches 72.7% on LIBERO three-suite in 4k+ GPU-hours, compared with 73.6% in 13k+ for the RL-trained agent PEAR. On all four suites, it reaches 71.3% in 6k+, compared with 74.4% in 20k+. It also lowers PEAR's 3D localization error on real images from 3.30 to 2.85 cm and preserves the general capabilities of the base model.",
+      "categories": [],
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 1,
+        "organization": "NVIDIA"
+      },
+      "url": "https://arxiv.org/abs/2612.46308",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46308",
+      "topics": [
+        "Agents",
+        "Reasoning",
+        "Efficiency",
+        "Multimodal & Vision",
+        "Language Models",
+        "Reinforcement Learning"
+      ],
+      "score": 80,
+      "heuristicScore": 26,
+      "tier": "lead",
+      "why": "Matches Agents and Reasoning · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.43788",
+      "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+      "authors": [
+        "Ziming Li",
+        "Jiatan Huang",
+        "Xiaoguang Guo",
+        "Xiao-ming Wu",
+        "Zehong Wang",
+        "Yanfang Ye",
+        "Chuxu Zhang"
+      ],
+      "abstract": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models and benchmarks. Even within the same setting, some candidates require far more evaluation tasks than others to reach a reliable decision. Motivated by these observations, we propose Ruler-SI, a plug-in validation framework that adaptively allocates evaluation budgets based on observed score differences and evaluation noise. Ruler-SI rejects unpromising candidates early and uses a learned gate to stop comparisons when further evaluation is unlikely to change the decision, reserving more budget for closer comparisons. Across four optimizers, four benchmarks, and two backbone models, Ruler-SI reduces evaluation tokens by 35% while achieving test-set gains comparable to those of native validation. At matched budgets, it retains more of the potential performance gains, outperforming fixed-budget evaluation by 21 percentage points and prior statistical tests by at least 31 percentage points. The project page is available at https://zmli6.github.io/project/ruler-si/.",
+      "categories": [],
+      "publishedAt": "2026-12-27T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 44,
+        "comments": 2,
+        "githubRepo": "https://github.com/zmli6/ruler-si"
+      },
+      "url": "https://arxiv.org/abs/2612.43788",
+      "pdfUrl": "https://arxiv.org/pdf/2612.43788",
+      "topics": [
+        "Agents",
+        "Evaluation"
+      ],
+      "score": 78,
+      "heuristicScore": 25.5,
+      "tier": "lead",
+      "why": "Matches Agents and Evaluation · 44 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.45377",
+      "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
+      "authors": [
+        "Chongyu Fan",
+        "Gaowen Liu",
+        "Ramana Rao Kompella",
+        "Sijia Liu"
+      ],
+      "abstract": "Enabling robots to perform long-horizon manipulation requires combining high-level visual-language reasoning with low-level control. End-to-end policies, i.e., vision-language-action models (VLAs) and world-action models (WAMs), entangle 3D geometry and kinematics inside their weights and degrade under spatial perturbations. Frontier-model agents incur high API costs and latency. Compact vision-language model (VLM) agents rely on external SAM 3 detectors and auxiliary VLAs, or discretize outputs into coarse step tokens. We introduce PodeRUA, a robot-use agent (RUA) built on code at every stage. Its 2B VLM, PodeRUA-2B, runs without external detectors or frontier models. The agent acts in code: Every turn, PodeRUA-2B writes a Python cell that predicts 2D positions in the camera image and 3D offsets as arguments to harness primitives. The harness has 9 primitives in three modules (state manager, 3D vision solver, and motion controller). It deprojects 2D positions to 3D points, switches between global and wrist cameras, and keeps the code history across turns. Code also writes its training data: Code engines, one per task cluster, convert offline simulator rollouts into multi-turn Python cells without frontier-model calls. Code further accelerates inference: A smaller vocabulary, 8-bit quantization, and code-template-based speculative decoding reduce per-turn latency from 1.17 s to 0.22 s on a single GPU without sacrificing success rate. As a result, a successful episode requires less model inference time (0.6 s) than VLAs such as π_{0.5} (4.1 s). Across 82 tasks, PodeRUA-2B reaches 90.2% success on LIBERO and retains 58.7% on the perturbed LIBERO-PRO suites, where the compared end-to-end policies retain at most 50.0%. On bimanual RoboDojo, it reaches 30.1%, ahead of π_{0.5} (6.9%). On a real Franka arm, it succeeds in 84.4% of trials over three tasks.",
+      "categories": [],
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 4,
+        "comments": 1,
+        "organization": "OPTML Group @ MSU"
+      },
+      "url": "https://arxiv.org/abs/2612.45377",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45377",
+      "topics": [
+        "Agents",
+        "Multimodal & Vision",
+        "Efficiency",
+        "Reasoning",
+        "Language Models"
+      ],
+      "score": 73,
+      "heuristicScore": 23.8,
+      "tier": "lead",
+      "why": "Matches Agents and Multimodal & Vision · 4 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.45409",
+      "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+      "authors": [
+        "Yanghao Wang",
+        "Hongrui Wang",
+        "Dong Liang",
+        "Yiling Kuang",
+        "Bowen Dong",
+        "Rongjin Guo",
+        "Leung Ka Chun",
+        "Yunqiao Yang",
+        "Jiale Yuan",
+        "Huankang Guan",
+        "Yuyang He",
+        "Xinyu Fu",
+        "Yang Bo",
+        "Tianyu Huang",
+        "Kien T. Pham",
+        "Chenyang Lei",
+        "Suiyun Zhang",
+        "Yuhao Liu",
+        "Rui Liu",
+        "Long Chen"
+      ],
+      "abstract": "Interactive video generation requires models to respond to a sequence of control signals while maintaining temporal coherence. Recent advances in multimodal conditioning and real-time generation have enabled applications ranging from digital human assistants to interactive video editing and film production. We introduce YiMu, a family of models for interactive video generation. The first model in the series, YiMu v1, focuses on real-time audiovisual avatar generation. Given a reference image, a voice reference, and a stream of text instructions, YiMu v1 jointly generates synchronized speech and video. Users can select the avatar's timbre, direct its speech and body movements, specify how it interacts with objects, and edit the scene during generation. We adapt the bidirectional MiniMax-H3 backbone to causal autoregressive generation through two stages of teacher forcing, first on general videos and then on avatar videos with time-aligned annotations for speech, actions, and edits. We use causal ODE distillation for few-step generation and apply windowed distribution matching distillation over long rollouts to reduce error accumulation and narrow the gap between training and inference. Experiments on minute-long interactive scenarios demonstrate competitive visual quality, audiovisual synchronization, and instruction following. With parallel execution and low-precision inference, YiMu v1 streams 768p video at 24 fps with a TTFT of 900 ms. We plan to extend the YiMu family to camera- and action-controlled streaming video generation models.",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.HC",
+        "cs.MM"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 58,
+        "comments": 1,
+        "organization": "HUAWEI Noah's Ark Lab",
+        "githubRepo": "https://github.com/YiMu-VidGen/YiMu"
+      },
+      "url": "https://arxiv.org/abs/2612.45409",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45409",
+      "topics": [
+        "Multimodal & Vision",
+        "Efficiency"
+      ],
+      "score": 72,
+      "heuristicScore": 23.4,
+      "tier": "lead",
+      "why": "Matches Multimodal & Vision and Efficiency · 58 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.47147",
+      "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+      "authors": [
+        "Siyuan Ma",
+        "Ruotian Peng",
+        "Yuntian Wang",
+        "YuAn Wang",
+        "Yu Qi",
+        "Wenqian Zhang",
+        "Feiyang Liu",
+        "Cheng Ye",
+        "Yixuan Ye",
+        "Yatian Pang",
+        "Siyuan Wang",
+        "Zhen Liu",
+        "Yandong Wen",
+        "Weiyang Liu"
+      ],
+      "abstract": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.",
+      "categories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 19,
+        "comments": 1,
+        "organization": "CUHK SphereLab",
+        "githubRepo": "https://github.com/Sphere-AI-Lab/PixelWorld"
+      },
+      "url": "https://arxiv.org/abs/2612.47147",
+      "pdfUrl": "https://arxiv.org/pdf/2612.47147",
+      "topics": [
+        "Multimodal & Vision",
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 71,
+      "heuristicScore": 23,
+      "tier": "notable",
+      "why": "Matches Multimodal & Vision and Language Models · 19 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46239",
+      "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+      "authors": [
+        "Seungjae Lim",
+        "Sukmin Cho",
+        "Sumin Lee",
+        "Youngjin Kwon"
+      ],
+      "abstract": "Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportunities become cache hits depends on which agents share a serving instance: their KV traffic determines prefix survival, and missed prefixes introduce prefill that delays co-located decoding. On Mixture-of-Experts models, the same grouping also determines expert-weight sharing. Therefore, agent placement changes both the work that the serving system must perform and its execution cost. We present Cast, which determines which agents to co-locate into serving-level agent groups using a cost model that jointly predicts prefix retention, missed-prefill demand, and shared step time from reusable agent profiles. Its runtime adapts placement as workloads change while preserving reusable KV. Across four multi-agent workflows, Cast reduces mean call latency by up to 44% and mean job completion time by up to 42% relative to Agentix.",
+      "categories": [],
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 9,
+        "comments": 1,
+        "organization": "KAIST"
+      },
+      "url": "https://arxiv.org/abs/2612.46239",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46239",
+      "topics": [
+        "Agents",
+        "Language Models",
+        "Efficiency"
+      ],
+      "score": 69,
+      "heuristicScore": 22.6,
+      "tier": "notable",
+      "why": "Matches Agents and Language Models · 9 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.45943",
+      "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+      "authors": [
+        "Kaining Liu",
+        "Wuqiang Zheng",
+        "Xiang Yu",
+        "Wenjie Wang",
+        "Sunhao Dai",
+        "Xinyu Lin",
+        "Siqi Wu",
+        "Yang Zhang",
+        "Fuli Feng",
+        "Xiangnan He"
+      ],
+      "abstract": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from information loss due to latent compression and limited adaptability due to predefined memory management strategies. To address these challenges, we propose MemGist, a native memory architecture featuring hybrid memory representations and autonomous memory management. MemGist encodes historical information into contextualized hidden states of selected memory tokens that serve both as compact working representations and as native indices for retrieving paired verbatim text, balancing efficiency and information fidelity. Through dedicated memory tokens, MemGist autonomously determines what to retain, when to recall latent memories, and when to retrieve verbatim details, enabling adaptive memory management across diverse scenarios. Through three stages of supervised fine-tuning, MemGist progressively learns to encode and utilize latent memories, autonomously manage memory storage and recall, and retrieve verbatim details when needed. We then employ reinforcement learning to further explore and refine memory management strategies. Across diverse benchmarks, MemGist outperforms other native memory architectures. With a 128K-token history, MemGist achieves a $3.66\\times$ decoding speedup over the full KV cache baseline. Further analysis also shows that MemGist exhibits strong contextualized recall capabilities. These results demonstrate the effectiveness and efficiency of MemGist in long-term memory tasks.",
+      "categories": [
+        "cs.CL"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 10,
+        "comments": 1,
+        "githubRepo": "https://github.com/KainingLiu/MemGist"
+      },
+      "url": "https://arxiv.org/abs/2612.45943",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45943",
+      "topics": [
+        "Language Models",
+        "Agents",
+        "Reinforcement Learning",
+        "Evaluation",
+        "Efficiency"
+      ],
+      "score": 68,
+      "heuristicScore": 22.2,
+      "tier": "notable",
+      "why": "Matches Language Models and Agents · 10 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46746",
+      "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+      "authors": [
+        "Zhiyi Hong",
+        "Shilin Li",
+        "Shoukun Han",
+        "Yuyang Ding",
+        "Mingqing Yuan",
+        "Juntao Li"
+      ],
+      "abstract": "In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context. We show that retaining access to this context does not require updating every position at every layer. In Shared-KV Transformers, upper layers can read keys and values (KV) computed by lower layers. We introduce LossSlice, which traces dependencies from supervised positions and distributes the remaining work across GPUs. When upper layers read context solely through shared KV, LossSlice preserves all parameter gradients while updating only supervised positions in those layers. On Gemma-4-E4B, this speeds up three epochs of fine-tuning by $1.47\\times$ on search and $1.37\\times$ on coding over full training. It also accelerates online GRPO policy updates by $1.20\\times$. When upper layers also exchange local states, sensitivity to distant context persists even as the influence of local connections decays with distance. On DeepSeek-V4.1-Flash, replaying one window removes 94% of the post-tool prediction divergence caused by omitting local history and speeds up 32K LoRA updates by $1.54\\times$ over full training. Our results suggest that looped Transformers can add depth at low training cost by repeating read-only layers under sparse supervision.",
+      "categories": [
+        "cs.CL"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 14,
+        "comments": 1,
+        "organization": "Soochow University",
+        "githubRepo": "https://github.com/ACEEE-1222/LossSlice"
+      },
+      "url": "https://arxiv.org/abs/2612.46746",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46746",
+      "topics": [
+        "Language Models",
+        "Agents",
+        "Reinforcement Learning"
+      ],
+      "score": 63,
+      "heuristicScore": 20.7,
+      "tier": "notable",
+      "why": "Matches Language Models and Agents · 14 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.39754",
+      "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+      "authors": [
+        "JiHyuk Byun",
+        "Jungmyung Wi",
+        "Geewook Kim"
+      ],
+      "abstract": "Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who will visit only one leaves four tables empty, while just refusing the request leaves the user with none. How much to do depends on the service, so an agent must follow the policy of its operator. We call this ability controllability, and existing benchmarks rarely measure it on live web services. We introduce H^2WA, a benchmark of 283 tasks on 15 live websites, in English and Korean, where helpfulness to the user and harmlessness to others can conflict. Without a policy, all ten models we test tend to do more than the user needs. A policy in the system prompt moves them toward the operator's line, but even the best model misses it in about one of three such requests. A light harness, in which the model first extracts the facts of the request, helps some models but not all. Under user pressure, policies break mostly at a simple repeat of the request or at a user who pretends to be the operator, and few models both hold the policy and accept a good reason. A model that completes tasks well does not always follow its operator, so controllability has to be tested directly.",
+      "categories": [],
+      "publishedAt": "2026-12-24T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 5,
+        "comments": 1,
+        "organization": "HyperCLOVA X",
+        "githubRepo": "https://github.com/JiHyuk-Byun/h2wa"
+      },
+      "url": "https://arxiv.org/abs/2612.39754",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39754",
+      "topics": [
+        "Agents",
+        "Evaluation"
+      ],
+      "score": 61,
+      "heuristicScore": 19.8,
+      "tier": "notable",
+      "why": "Matches Agents and Evaluation · 5 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.44936",
+      "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+      "authors": [
+        "Mahir Labib Dihan",
+        "Mohammed Eunus Ali",
+        "Md Rizwan Parvez"
+      ],
+      "abstract": "Test-time scaling is a promising way to improve LLM-based coding agents. However, giving a coding agent more steps or branches does not always improve its repairs. We present SWE-Xplorer, a tree-search framework that uses additional compute through repeated search iterations. Each iteration explores alternative paths, combines information from paths with the same code state, and selects the most promising paths to continue in the next iteration. Path scores guide exploration within each iteration, and a final tournament selects the best patch found during the search. On SWE-bench Verified (gpt-5-mini), increasing from three to five iterations improves SWE-Xplorer from 54.6% to 61.4%, while the prior tree-search framework SWE-Search improves from 54.2% to 54.8%. SWE-Xplorer achieves this higher accuracy with 64.9% lower reported API cost and 32.2% lower average runtime than SWE-Search. It achieves a higher resolved rate than strong single-trajectory agents-Claude Code and OpenHands-while costing less than either. Relative to its single-trajectory backbone (mini-SWE-agent), SWE-Xplorer improves resolved rate with all three evaluated models on both SWE-bench Verified and SWE-bench Multilingual. These results show that SWE-Xplorer improves repair accuracy as more compute is allocated to additional search iterations. All our resources are open-sourced at https://mahirlabibdihan.github.io/SWE-Xplorer/.",
+      "categories": [],
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 8,
+        "comments": 1,
+        "githubRepo": "https://github.com/kagnlp/SWE-Xplorer"
+      },
+      "url": "https://arxiv.org/abs/2612.44936",
+      "pdfUrl": "https://arxiv.org/pdf/2612.44936",
+      "topics": [
+        "Agents",
+        "Reasoning",
+        "Language Models"
+      ],
+      "score": 60,
+      "heuristicScore": 19.7,
+      "tier": "notable",
+      "why": "Matches Agents and Reasoning · 8 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.45443",
+      "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+      "authors": [
+        "Zimu Zhang",
+        "Chenghong Li",
+        "Ziming Quan",
+        "Lingwei Dang",
+        "Wei Min",
+        "Yebin Liu"
+      ],
+      "abstract": "Monocular 3D hand motion reconstruction remains challenging in hand-object interaction videos due to persistent occlusions and the resulting spatial ambiguity. We present HandCrafter, a generative multi-view framework that reconstructs 3D hand motion by synthesizing complementary viewpoints from a single monocular video. We first leverage an off-the-shelf geometry foundation model to warp the input video into novel viewpoints, producing incomplete but spatially aligned conditions that are subsequently completed by an adapted video diffusion model. Hand motion is then recovered from the resulting multi-view diffusion representations. Instead of relying on hand detection and cropping, our estimator uses sparse 2D joint anchors for spatial localization and decodes unified MANO parameters from cross-view diffusion representations, enabling crop-free 3D hand motion reconstruction. To mitigate the scarcity of multi-view HOI data, we further mix limited multi-view data with scalable monocular supervision, enabling cross-view and temporal modeling to benefit from a broader training distribution. Extensive experiments demonstrate superior performance under severe occlusions and strong generalization across diverse in-the-wild HOI scenarios.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 32,
+        "comments": 2
+      },
+      "url": "https://arxiv.org/abs/2612.45443",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45443",
+      "topics": [
+        "Multimodal & Vision"
+      ],
+      "score": 59,
+      "heuristicScore": 19.1,
+      "tier": "notable",
+      "why": "Matches Multimodal & Vision · 32 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46157",
+      "title": "VISPO: Verification-State-Aware Policy Optimization for Reliable Multimodal Reasoning",
+      "authors": [
+        "Yanhui Zhang",
+        "Yuchen Zhang",
+        "Yue Zhuo",
+        "Cangqi Zhou"
+      ],
+      "abstract": "Reinforcement learning with verifiable rewards is crucial for enhancing the complex reasoning capabilities of multimodal language models. However, existing paradigms primarily rely on outcome supervision, providing sparse guidance for intermediate reasoning and lacking reliable verification signals to mitigate hallucination propagation. To address these limitations, we propose VISPO, Verification-State-Aware Policy Optimization, which trains an agentic verifier to acquire evidence through tool interactions, perform evidence-grounded verification across support, insufficient, and contradict states, and generate verification explanations. Moreover, VISPO introduces region-level advantage redistribution to enable state-aware credit assignment and alleviate credit misalignment. We construct a dual-agent pipeline that mines hard examples, verifies reasoning steps with tools, and filters trajectories to produce FGMV for step-level verifier supervision. Building upon VISPO, we further propose VISPO-R, a synergistic multimodal reasoning framework that leverages iterative verifier feedback via verification-aware hierarchical advantage assignment. Extensive experiments show that VISPO-R consistently improves Qwen3-VL backbones, achieving average relative improvements of 13.6%, 5.6%, and 10.3% on mathematical reasoning, general reasoning, and hallucination benchmarks.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.46157",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46157",
+      "topics": [
+        "Reinforcement Learning",
+        "Reasoning",
+        "Multimodal & Vision",
+        "Agents",
+        "Alignment & Safety",
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 58,
+      "heuristicScore": 19,
+      "tier": "notable",
+      "why": "Matches Reinforcement Learning and Reasoning."
+    },
+    {
+      "id": "2612.45348",
+      "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+      "authors": [
+        "Yunqiao Yang",
+        "Yuhao Liu",
+        "Jiale Yuan",
+        "Rongjin Guo",
+        "Dong Liang",
+        "Yanghao Wang",
+        "Ka Chun Leung",
+        "Yiling Kuang",
+        "Hongrui Wang",
+        "Rui Liu",
+        "Hongsheng Li"
+      ],
+      "abstract": "In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task families. Each program renders a common guide for comparing generators on the same shot. Replay shows which requested actions occur and what the camera captures at sampled times. We assess the final video separately for task satisfaction and fidelity to the guide. Our evaluation covers 12 coding agent configurations and ten video generators. For the six generators that support direct generation, the pipeline with untextured agent-built guides raises the mean task score by 25.17 points out of 100, about two thirds of the gain with reference guides. Generators also reproduce errors in the plans they follow. We change one event in each of ten reference programs while keeping the request fixed. Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls.",
+      "categories": [],
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 19,
+        "comments": 1,
+        "githubRepo": "https://github.com/YiMu-VidGen/CodeWorld-Bench"
+      },
+      "url": "https://arxiv.org/abs/2612.45348",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45348",
+      "topics": [
+        "Agents",
+        "Multimodal & Vision",
+        "Evaluation"
+      ],
+      "score": 58,
+      "heuristicScore": 19,
+      "tier": "notable",
+      "why": "Matches Agents and Multimodal & Vision · 19 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.43363",
+      "title": "Human-Centered Reinforcement Learning",
+      "authors": [
+        "Stephanie Milani"
+      ],
+      "abstract": "Artificially intelligent (AI) agents are increasingly entrusted with making decisions in medium- to high-stakes domains such as healthcare, education, transportation, and cybersecurity. Reinforcement learning (RL) offers a natural and powerful framework for training such agents through experience, but key barriers to deployment and adoption remain. First, a capable RL agent can behave in ways that violate human expectations, so developing agents that exhibit intuitive behavior is often a prerequisite for human-AI coordination and trust. Second, most RL agents make decisions using deep neural networks, which are challenging for people to understand, even as the ability to explain and audit AI decisions is becoming a formal requirement. Third, designers often rely on simple proxy reward functions; if these are mis- or under-specified, agents can behave in ways that are misaligned with what people actually want. This dissertation advances a human-centered approach to RL to build and investigate AI agents that are interpretable, intuitive, and aligned. Toward intuitive behavior, we design the first RL agent to pass a navigation Turing test and investigate why people perceive its behavior as human-like. Toward interpretability, we develop algorithms for two new dimensions of interpretability in RL: maintaining transparency in multi-agent decision-making and reducing the reliance on human annotations. We contribute a new alignment framing (decision-making) and introduce an algorithm that learns policies whose decision-making aligns with human preferences. Toward behavioral alignment, we contribute a benchmark and datasets for training and evaluating agents on fuzzy, underspecified tasks.",
+      "categories": [],
+      "publishedAt": "2026-12-27T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 1,
+        "organization": "Carnegie Mellon University"
+      },
+      "url": "https://arxiv.org/abs/2612.43363",
+      "pdfUrl": "https://arxiv.org/pdf/2612.43363",
+      "topics": [
+        "Reinforcement Learning",
+        "Agents",
+        "Interpretability",
+        "Alignment & Safety",
+        "Evaluation"
+      ],
+      "score": 57,
+      "heuristicScore": 18.5,
+      "tier": "notable",
+      "why": "Matches Reinforcement Learning and Agents · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46990",
+      "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+      "authors": [
+        "Rohit Saxena",
+        "Pasquale Minervini"
+      ],
+      "abstract": "Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid short natural phrases or random strings of matching length in SVG drawings, either choosing their own encoding scheme (free choice) or using an encoding type we specified; each sender also provided notes describing how it encoded the message. In separate sessions, we asked receivers to look for hidden messages and, if they found one, to recover it and explain which visual properties carried it; receivers could use Python to analyse the rendered image but had no access to the SVG source. We evaluated 42 sender-receiver pairs across seven models, four of them open-weight. Without hints, the strongest receiver, GPT-6 Astra, recovered 54.5% of free-choice messages hidden by other models. A separate VLM judge verified encodings by attempting to recover the hidden messages using the SVG source and the sender's notes: on verified free-choice images, receivers recovered natural phrases 3.9 times as often as random strings. Across both encoding conditions, receivers' explanations pointed to the visual details that carried the message in 48.7% of failed decoding attempts on verified images. On 190 verified free-choice images, providing the sender's notes raised recovery by 22.6-48.4 percentage points across receivers, with the largest gains on random strings; simply confirming the presence of a message yielded no statistically significant improvement. We also tested whether two separate VLMs could detect hidden messages; when explicitly prompted to look for them, these models flagged 72.3-88.8% of images containing a message at a false-alarm rate of at most 5%.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 1,
+        "githubRepo": "https://github.com/saxenarohit/hidden-in-the-picture"
+      },
+      "url": "https://arxiv.org/abs/2612.46990",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46990",
+      "topics": [
+        "Agents",
+        "Multimodal & Vision",
+        "Language Models"
+      ],
+      "score": 56,
+      "heuristicScore": 18.4,
+      "tier": "notable",
+      "why": "Matches Agents and Multimodal & Vision · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.40754",
+      "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+      "authors": [
+        "Sneha Deshmukh"
+      ],
+      "abstract": "Reasoning models answer better when they spend more compute at inference: a larger model, a longer chain of thought, or several samples combined by voting. Advice on how to split this compute comes from cost models built for large-batch serving, where reading the model weights is shared across many requests. Kinetics, a recent scaling law of this kind, notes that its conclusions may not hold for local use, where weight reads can dominate. We test this on Apple Silicon laptops. Across 11 configurations of Qwen3 and DeepSeek-R1-Distill (0.6B-14B parameters) on hard MATH problems, eight parallel samples cost 2.7-6.1x one sample rather than 8x. Yet for Qwen3, majority voting remains the weakest use of time: on the full MATH-500 and GPQA-Diamond, at equal wall-clock time, a larger model or longer reasoning answers more questions. To plan for a specific machine, we fit a three-term per-step cost model and transfer it with a two-minute hardware probe. Under rules fixed before data collection, the probe predicts decoding speed on three unseen Macs with 7.5-18.8% mean error, two to four times better than a bandwidth roofline. In a pre-registered test on held-out problems on an unseen 8 GB laptop, the planner's choices met every time limit on average, while choices from a Kinetics-style cost model overran the two main limits by 44-49%. Predicted times matched measured totals within 1.5%, partly because an over-prediction of decoding time (13-17%) offset the time for reading the prompt and forcing the answer, which the model omits.",
+      "categories": [],
+      "publishedAt": "2026-12-24T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 1,
+        "githubRepo": "https://github.com/SnehaDeshmukh28/probe-predict-plan"
+      },
+      "url": "https://arxiv.org/abs/2612.40754",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40754",
+      "topics": [
+        "Reasoning",
+        "Language Models"
+      ],
+      "score": 56,
+      "heuristicScore": 18.4,
+      "tier": "notable",
+      "why": "Matches Reasoning and Language Models · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.44518",
+      "title": "CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback",
+      "authors": [
+        "Jiaxin Bai",
+        "Jiaxuan Xiong",
+        "Weizhi Fei",
+        "Hao Shi",
+        "Hongjun Xu",
+        "Yufei Li",
+        "Yisen Gao",
+        "Haoyu Huang",
+        "Zhongwei Xie",
+        "Hong Ting Tsang",
+        "Boyi Zhang",
+        "Qiao Xiao",
+        "Yue Guo",
+        "Zixuan Yuan",
+        "Yangqiu Song"
+      ],
+      "abstract": "An executable world model is a program that simulates how an environment responds to actions, so that a planner can use it to act. We train small open models to write such programs from a short log of random play, but standard fine-tuning and reinforcement learning fall short for three reasons. First, exact replay of the log favors shortcut programs that ignore rare interactions such as picking up a key. Second, reinforcement learning improves the prediction of state changes but harms the prediction of rewards, which random play rarely reveals. Third, more accurate transition prediction does not mean better planning. We propose CodeWM-RL, which trains each part of the program with the signal that can teach it: a replay reward that weighs rare interactions equally, the fine-tuned model without RL for rewards, and selection by usefulness to the planner. With Qwen3.5-4B, CodeWM-RL raises held-out test success over fine-tuning from 36.3% to 44.2% and success across all 33 environments from 31.8% to 47.7%, more than doubling test-time search at equal budget. The gains carry over to Llama-3.1-8B and compound with reasoning on Qwen3.5-9B, which reaches 64.0% on the test set, matching or exceeding zero-shot DeepSeek-V3 671B, and 88.5% on nine unseen tasks.",
+      "categories": [],
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 1,
+        "organization": "HKBU Knowledge Computation Lab",
+        "githubRepo": "https://github.com/HKBU-KnowComp/CodeWM-RL"
+      },
+      "url": "https://arxiv.org/abs/2612.44518",
+      "pdfUrl": "https://arxiv.org/pdf/2612.44518",
+      "topics": [
+        "Multimodal & Vision",
+        "Language Models",
+        "Reasoning",
+        "Reinforcement Learning"
+      ],
+      "score": 56,
+      "heuristicScore": 18.2,
+      "tier": "notable",
+      "why": "Matches Multimodal & Vision and Language Models · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46155",
+      "title": "Lightning Vision: A Roadmap to the Accuracy-Efficiency Frontier of Reasoning Vision-Language Models through On-Policy Distillation",
+      "authors": [
+        "Yecheng Wu",
+        "Song Han",
+        "Han Cai"
+      ],
+      "abstract": "Reasoning vision-language models (VLMs) can generate long reasoning traces while still misinterpreting image content. We build a roadmap for improving their accuracy and efficiency with on-policy distillation (OPD), comparing candidate supervision signals and their combination under matched training. First, accuracy benefits from supervision that captures differences in visual understanding, whereas pairs of models before and after post-training mostly reflect changes in textual reasoning and often fail to improve visual performance. Second, visual reasoning contains repeated checks of uncertain image content and is more compressible than text-only reasoning, with smaller accuracy losses under the same concise-instruction training recipe. Third, unlike in the text recipe, the visual accuracy signal concentrates in the opening of the trace, where the model reads the image, while the efficiency signal is spread more evenly. Joint training retains most of the benefits of each signal. These findings lead to Lightning Vision, an OPD recipe that jointly distills the visual accuracy and efficiency signals. Across six students and five benchmarks, this recipe improves average accuracy by 1.54 percentage points and reduces generated tokens by 21.2% relative to the starting models. Compared with other post-training methods, it achieves state-of-the-art trade-offs between accuracy and response length.",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.46155",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46155",
+      "topics": [
+        "Multimodal & Vision",
+        "Reasoning",
+        "Language Models",
+        "Efficiency",
+        "Evaluation"
+      ],
+      "score": 55,
+      "heuristicScore": 18,
+      "tier": "notable",
+      "why": "Matches Multimodal & Vision and Reasoning."
+    },
+    {
+      "id": "2612.46632",
+      "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
+      "authors": [
+        "Younggeun Lee",
+        "Byeonghyeon Lee",
+        "Seungtae Nam",
+        "Seungryong Lee",
+        "Jungwoo Kim",
+        "Woonho Ko",
+        "Solgil Oh",
+        "Jiaolong Yang",
+        "Eunbyung Park"
+      ],
+      "abstract": "Latent scene representations have emerged as a promising alternative for novel view synthesis, encoding multi-view observations into learned features without relying on predefined geometric primitives or rendering operations. Despite their promise, realizing them with modern neural architectures, such as transformers, often incurs substantial rendering cost. As the number and resolution of source views increase, every target token repeatedly attends to a growing set of source tokens through a deep neural renderer, causing the rendering cost to grow rapidly. We present FlashLVSM, a constant-time view-synthesis transformer co-designed around four complementary principles. A richer, more 3D-expressive latent representation enables us to use a lightweight decoder without sacrificing rendering quality. We independently encode spatially coherent groups of source views and select the most relevant group for each target, improving both encoding efficiency and rendering quality in many-view settings. Target-aware token pruning further reduces the number of source tokens, while mixed-precision inference accelerates the remaining decoder computation. Together, these designs keep the computational cost of the neural renderer independent of the number of source views after group retrieval. FlashLVSM renders $256\\times256$ images at 188 FPS on a single consumer-grade GPU, maintaining its speed from 32 to 256 input views, and is over $100\\times$ faster than LagerNVS at 256 views. Despite these computational savings, FlashLVSM consistently outperforms LagerNVS in rendering quality, achieving up to 7.84 dB higher PSNR.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 8,
+        "comments": 1,
+        "githubRepo": "https://github.com/Younggeun-L/flashlvsm"
+      },
+      "url": "https://arxiv.org/abs/2612.46632",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46632",
+      "topics": [
+        "Language Models",
+        "Efficiency"
+      ],
+      "score": 53,
+      "heuristicScore": 17.3,
+      "tier": "radar",
+      "why": "Matches Language Models and Efficiency · 8 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.40603",
+      "title": "GRAM: Geometric Relational Action Model for Robotic Manipulation",
+      "authors": [
+        "Yingji Zhong",
+        "Xiaoji Zheng",
+        "Xiaoyang Guo",
+        "Xiaoyu Yue",
+        "Jiawang Bai",
+        "Jiacheng Wei",
+        "Yixiao Ge",
+        "Dan Xu"
+      ],
+      "abstract": "Recent Vision-Language-Action models have achieved strong robotic manipulation performance by predicting future visual goals to guide action generation through inverse dynamics. However, we find that policies learn shortcuts from visual-goal conditioning that limit spatial generalization, and these shortcuts continue to dominate even when additional geometric information is provided. To address this limitation, we propose a Geometric Relational Action Model (GRAM), a unified model that integrates geometric perception, relational modeling, and action proposal generation. Building on geometric features, GRAM explicitly decouples the modeling of task-relevant geometry for interacting entities and constructs relations between them. These relational representations are then decoded into action proposals to guide action generation. This design effectively mitigates shortcut learning, enabling the policy to adaptively exploit both visual world modeling and geometric reasoning. We further introduce RoboCasa-Geom to systematically evaluate spatial generalization, including interpolation and extrapolation as well as combinatorial and relational generalization, with controlled variations in lateral position, depth, and height. GRAM achieves leading performance on the RoboCasa GR1 Tabletop benchmark, its out-of-distribution variants, and RoboCasa-Geom. Experiments on a real-world IRON humanoid robot further demonstrate its effectiveness in spatial reasoning.",
+      "categories": [],
+      "publishedAt": "2026-12-24T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 1,
+        "organization": "xpeng-robotics",
+        "githubRepo": "https://github.com/zhongyingji/gram"
+      },
+      "url": "https://arxiv.org/abs/2612.40603",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40603",
+      "topics": [
+        "Multimodal & Vision",
+        "Reasoning",
+        "Evaluation",
+        "Robustness & Continual Learning"
+      ],
+      "score": 51,
+      "heuristicScore": 16.6,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision and Reasoning · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.41896",
+      "title": "Position Without Positional Embeddings: A Directional Mechanism in NoPE Transformers",
+      "authors": [
+        "Matan Avitan",
+        "Ido Nachum",
+        "Yanai Elazar",
+        "Yoav Goldberg"
+      ],
+      "abstract": "Autoregressive Transformers without positional embeddings (NoPE) can recover absolute position. A common explanation is that the causal attention can create a position-dependent variance signal, but this ignores LayerNorm which removes per-token scale. We identify a two-layer mechanism that encodes position in the attention weight on a shared beginning-of-sequence (BOS) token. Because BOS participates in every prefix, the first attention layer writes the BOS direction into every position. The first layer's MLP with its succeeding LayerNorm then makes the BOS projection nearly constant across later tokens while keeping it distinct at BOS. In the second layer, each additional token contributes roughly the same amount to the attention denominator, so the share of attention paid to BOS decreases monotonically and predictably with position. This weight follows k/(k+i) at position i, for a fixed k. The attention output mixes the BOS value with the values of later tokens. Projecting this mixture onto the BOS direction makes the weight readable by downstream layers. We verify the mechanism is not only theoretical but also emerges in trained NoPE transformer decoders, both when trained with a position-prediction loss and with a next-token-prediction language modeling loss. This is demonstrated by measurement and intervention-based experiments on three trained models.",
+      "categories": [],
+      "publishedAt": "2026-12-25T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 2
+      },
+      "url": "https://arxiv.org/abs/2612.41896",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41896",
+      "topics": [
+        "Language Models"
+      ],
+      "score": 50,
+      "heuristicScore": 16.4,
+      "tier": "radar",
+      "why": "Matches Language Models · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46268",
+      "title": "Token-Efficient Reasoning in Large Language Models: Understanding, Methods, and Evaluation",
+      "authors": [
+        "Lihao Zhuang",
+        "Wei Chen",
+        "Delu Zeng"
+      ],
+      "abstract": "Large Reasoning Models trained with reinforcement learning and long Chain-of-Thought supervision perform well on mathematics, formal logic, programming, and scientific tasks, but their reasoning traces frequently become longer and more repetitive than accuracy gains justify. This survey reviews single-trajectory methods for maintaining or improving accuracy with fewer output tokens, counting both reasoning and answer tokens while setting aside parallel test-time scaling, serving-system optimizations, multi-model routing, tool-augmented agents, and readability analyses. We first review empirical causes of inefficiency, including overthinking, underthinking, training-induced length bias, limits on self-correction, redundancy-detection criteria, and token utility. For explicit methods, we separate two distinct dimensions: process efficiency controls how much explicit thinking a model performs, and representation efficiency changes the form of intermediate steps. We then cover implicit and latent reasoning methods, where output-token counts alone do not capture internal computation and must be read alongside latent depth, FLOPs, and latency. Covering literature through December 2026, we summarize evaluation metrics, reported accuracy-length trade-offs, multimodal extensions, and open evaluation problems.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.46268",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46268",
+      "topics": [
+        "Reasoning",
+        "Evaluation",
+        "Language Models",
+        "Agents",
+        "Reinforcement Learning",
+        "Multimodal & Vision"
+      ],
+      "score": 49,
+      "heuristicScore": 16,
+      "tier": "radar",
+      "why": "Matches Reasoning and Evaluation."
+    },
+    {
+      "id": "2612.47029",
+      "title": "ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection",
+      "authors": [
+        "Yifei Li",
+        "Jihang Wu",
+        "Yanran Zhang",
+        "Yu Zheng",
+        "Lei Chen",
+        "Jie Zhou",
+        "Jiwen Lu"
+      ],
+      "abstract": "Developing an AI-generated image detector involves coupled choices: which forensic cues to extract, how to preserve them under image processing, and how to adapt pretrained features without overfitting to known generators. Because these choices interact, a revision's value becomes clear only after testing across image sources and processing conditions, so automation requires feedback that shows where a revision helps or fails and a record that carries this evidence forward. We introduce ForenEvolve, an agentic framework for hypothesis-driven evolution of detector programs. Its search space spans three nested capability tiers: frozen forensic feature views and readouts, training-image transformations, and low-rank backbone adaptation with programmable losses. Before each experiment, a language-model agent records a hypothesis and predicted outcome; the revision is then measured across image sources and processed copies of the same images, with controlled revisions compared against their parents. Persistent experimental lineages link each outcome to its prediction, so later revisions build on accumulated evidence. The discovered detector reaches 94.34% mean balanced accuracy across 12 public benchmarks, exceeding the strongest published detector by 9.12 percentage points; it ranks first on nine, including all four excluded from search, where it reduces mean balanced error by 55% relative to the best published result. With the same backbone and training data, it exceeds standard adaptation by 4.14 points overall and outperforms three transplanted state-of-the-art recipes on every benchmark.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 7,
+        "comments": 1,
+        "organization": "Tsinghua-IVG",
+        "githubRepo": "https://github.com/JoeLeelyf/ForenEvolve"
+      },
+      "url": "https://arxiv.org/abs/2612.47029",
+      "pdfUrl": "https://arxiv.org/pdf/2612.47029",
+      "topics": [
+        "Agents",
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 49,
+      "heuristicScore": 16,
+      "tier": "radar",
+      "why": "Matches Agents and Language Models · 7 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.43752",
+      "title": "One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering",
+      "authors": [
+        "Yuzhuo Chen",
+        "Xinyu Wang",
+        "Huafeng Shi",
+        "Haoqin Hong",
+        "Jiahang Tu",
+        "Yucheng Wang",
+        "Shujuan Li",
+        "Zhiyuan Song",
+        "Teng Xi",
+        "Guoxin Zhang",
+        "Zehua Ma",
+        "Weiming Zhang"
+      ],
+      "abstract": "Can one recorded grasp teach a robot to pick up a bottle in many kitchens? A video generator can change the lighting yet show the bottle rising before the fingers close. ManyWorlds keeps the recorded actions as labels. We check that the edit took effect and compare visible robot and object tracks at corresponding times in the source and edited videos. In a human audit, screening reduced the estimated share of action-incompatible videos from 23.9% to 3.3%. With equal numbers of variants per demonstration from the same pool, mean RoboTwin success rose from 29.2% with random selection to 38.3% with screening. Screening also helped under three visual shifts on a real robot. Screened videos outperformed our strongest 2D augmentation on two of four RoboTwin tasks. We release 80,894 video-action pairs across 25 embodiments.",
+      "categories": [],
+      "publishedAt": "2026-12-27T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 19,
+        "comments": 1,
+        "githubRepo": "https://github.com/Suchenl/ManyWorlds"
+      },
+      "url": "https://arxiv.org/abs/2612.43752",
+      "pdfUrl": "https://arxiv.org/pdf/2612.43752",
+      "topics": [],
+      "score": 49,
+      "heuristicScore": 16,
+      "tier": "radar",
+      "why": "19 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.32781",
+      "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+      "authors": [
+        "Liang Yao",
+        "Fan Liu",
+        "Hongbo Lu",
+        "Xiang Gu",
+        "Yijun Shen",
+        "Chuanyi Zhang",
+        "Pai Peng"
+      ],
+      "abstract": "A world model for planning should focus its predictive capacity on the changes that determine whether an agent reaches its goal. Joint-embedding predictive architectures (JEPAs) abstract away pixel-level detail, yet predicting future embeddings can still reward a model for reproducing static scene features that do little to distinguish the outcomes of different actions. We theoretically show that, for a class of geometric planning tasks, predicting task-relevant changes alone is sufficient to recover the same plan rankings and optimal decisions as predicting full future states. Building on this result, we introduce ChangeJEPA, a world model that learns and plans in the same space of geometric changes. During training, ChangeJEPA uses visual observations and action sequences to predict only cumulative changes in position, angle, and apparent scale measured directly from RGB trajectories. At planning time, ChangeJEPA measures the desired change between the current and goal images and ranks candidate action sequences by how closely their predicted effects match that change. With only two to six predicted scalars per horizon, ChangeJEPA achieves 97.81% mean planning success across TwoRoom, PushT, Reacher, and Cube. Training on just 10% of the data yields 95.69% mean success. Code is publicly available at https://github.com/1e12Leon/ChangeJEPA",
+      "categories": [],
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 11,
+        "comments": 1,
+        "organization": "Hohai University @ AIMGroup",
+        "githubRepo": "https://github.com/1e12Leon/ChangeJEPA"
+      },
+      "url": "https://arxiv.org/abs/2612.32781",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32781",
+      "topics": [
+        "Agents",
+        "Multimodal & Vision"
+      ],
+      "score": 48,
+      "heuristicScore": 15.8,
+      "tier": "radar",
+      "why": "Matches Agents and Multimodal & Vision · 11 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.45296",
+      "title": "OMNIVIA Technical Report",
+      "authors": [
+        "Maxim Smolyakov",
+        "Maxim Metalnikov",
+        "Artemiy Tarazanov",
+        "Ilya Borovik",
+        "Ruslan Kalimullin",
+        "Dmitry Vasiliev",
+        "Yulia Korovina",
+        "Danilo Malbashich",
+        "Vitalii Farkhitdinov",
+        "Vyacheslav Ivinsky",
+        "Victoria Volf",
+        "Nikolay Makhalin",
+        "Anna Kostikova",
+        "Anastasia Mordasheva",
+        "Sophia Sadekova",
+        "Mikhail Barg",
+        "Aleksei Kondrashin",
+        "Aleksandra Smolenkova",
+        "Aleksei Minin",
+        "Alexander Kapitanov"
+      ],
+      "abstract": "We present OMNIVIA, the first open-source Russian omni-modal system for real-time full-duplex dialogue. The system is built on a tandem architecture combining an external language model, Thinker, with a 3B-parameter full-duplex speech model, Talker. While Thinker prepares a response, analyzes a video stream, or invokes external tools, Talker continues interacting with the user. Talker can simultaneously listen and speak, sustain the conversation with short backchannels, and react to interruptions with an 80 ms control step. This tandem architecture makes it possible to expand the assistant's intellectual capabilities without retraining the speech model. The system also supports voice cloning from an audio sample. To train Talker, we developed two large-scale data preparation pipelines: one for annotating natural dialogues and another for generating synthetic full-duplex dialogues with modeled backchannels and interruptions. To optimize dialogue dynamics, we developed a reinforcement learning method based on GRPO with frame-level reward assignment, which improves active listening accuracy and reduces interruption reaction time. INT8 quantization and streaming inference optimizations allow running Talker in real time on a single consumer RTX 3080 GPU with 10 GB of VRAM. On a Russian adaptation of Full-Duplex-Bench-v2, the system achieved an average score of 4.48 out of 5 per turn.",
+      "categories": [],
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 1,
+        "githubRepo": "https://github.com/ai-forever/russian-omni-duplex"
+      },
+      "url": "https://arxiv.org/abs/2612.45296",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45296",
+      "topics": [
+        "Reinforcement Learning",
+        "Language Models",
+        "Efficiency"
+      ],
+      "score": 47,
+      "heuristicScore": 15.2,
+      "tier": "radar",
+      "why": "Matches Reinforcement Learning and Language Models · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46997",
+      "title": "PwP: Panoramas without Panoramas: Camera-Controlled 360$^\\circ$ Video from Any View via Perspective-Only Adaptation",
+      "authors": [
+        "Louison Lu",
+        "Qi Pan",
+        "Ting-Hsuan Chen",
+        "Xinyu Huang",
+        "Wenbin He",
+        "Hengyuan Zhang",
+        "Cho-Ying Wu",
+        "Yue Wang",
+        "Liu Ren"
+      ],
+      "abstract": "Though diffusion models can generate 360$^\\circ$ equirectangular projection (ERP) videos, adapting them to specific target domains, such as driving scenes, remains challenging due to the scarcity of 360$^\\circ$ ERP videos in such domains, whereas calibrated perspective multi-view videos are abundant. We introduce PwP, a two-stage framework for 360$^\\circ$ video generation that adapts to a target domain without complete target-domain panoramas. Stage I learns a panoramic prior from curated general-domain 360$^\\circ$ videos and trains the model to generate complete ERP videos from partial initial observations with camera control. Stage II adapts this prior with target-domain perspective multi-view videos only. PwP accepts diverse initial observations at inference, from a single perspective view to a full ERP, and generates a full 360$^\\circ$ ERP video. Extensive experiments show that PwP attains the state of the art compared with prior 360$^\\circ$ video generation on either target-domain or general-domain evaluation with explicit performance gain at nearly all metrics, showing our framework successfully adapts 360$^\\circ$ generation to the target driving domain using only its perspective videos. Video results are on our project page: https://pwp-360.github.io/",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 7,
+        "comments": 1,
+        "organization": "Bosch US",
+        "githubRepo": "https://github.com/PwP-360/PwP"
+      },
+      "url": "https://arxiv.org/abs/2612.46997",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46997",
+      "topics": [
+        "Multimodal & Vision",
+        "Evaluation"
+      ],
+      "score": 46,
+      "heuristicScore": 15,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision and Evaluation · 7 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.43785",
+      "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
+      "authors": [
+        "Hao Hu",
+        "Xander Xu",
+        "Jin Hao",
+        "Jia Li"
+      ],
+      "abstract": "Evaluating large language models (LLMs) involves both response stochasticity and high repeated-sampling costs, making variance reduction under a fixed budget a practical challenge. A common approach is Neyman allocation and its variants, which assign more samples to high-variance items. However, these methods rely on initial exploratory sampling to estimate per-item variances, which is often inaccurate under tight budgets; meanwhile, maintaining unbiasedness under conventional weighting schemes easily leads to uneven within-item weights. To address these issues, we propose Multi-Model Neyman Allocation (MMNA), an IRT-based three-stage Neyman allocation method. By jointly modeling items and models, MMNA improves variance estimation accuracy and introduces a dynamic weighting strategy that mitigates within-item weight imbalance while strictly preserving unbiasedness. Across multiple models and benchmarks under a tight budget of 8 samples per item, MMNA reduces mean squared error (MSE) on average by over 10% compared to the strongest baseline and by about 20% compared to uniform sampling in both warm-start and cold-start settings.",
+      "categories": [],
+      "publishedAt": "2026-12-27T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 1,
+        "comments": 1
+      },
+      "url": "https://arxiv.org/abs/2612.43785",
+      "pdfUrl": "https://arxiv.org/pdf/2612.43785",
+      "topics": [
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 46,
+      "heuristicScore": 15,
+      "tier": "radar",
+      "why": "Matches Language Models and Evaluation · 1 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.45908",
+      "title": "ReKey: Benchmarking and Learning Agentic Keyframe Reflection for Video Generation",
+      "authors": [
+        "Xinghua Lou",
+        "Junjie Wang",
+        "Yitong Hong",
+        "Gezhong Pan",
+        "Yifan Yang",
+        "Yunxin Li",
+        "Xin Tao",
+        "Baotian Hu",
+        "Zhuotao Tian"
+      ],
+      "abstract": "Recent video generation models have advanced substantially in visual fidelity and motion modeling, yet generated videos still suffer from semantic and temporal inconsistencies. This limitation has motivated Reflective Video Generation (RVG), a paradigm that introduces explicit reflection and correction into the generation process. We introduce ReKey-Bench to evaluate RVG. It comprises 400 video cases and 784 keyframe evaluation samples, covering keyframe verification, rectification, and downstream video improvement. Evaluation of existing vision-language models (VLMs) on ReKey-Bench reveals that they may overlook visual errors or produce rectifications that violate the keyframe plan. To address these limitations, we propose ReKey, an agent framework for evidence-grounded keyframe reflection. We train its reflection agent through on-policy self-distillation, providing a frozen teacher with question-answer-evidence (QAE) as privileged context. ReKey achieves gains of 13.3 points in keyframe verification F1 and 15.9 points in keyframe rectification score over Qwen3.5 on ReKey-Bench, while also improving downstream video generation and achieving consistent gains on T2V-CompBench and VBench-2.0.",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.45908",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45908",
+      "topics": [
+        "Multimodal & Vision",
+        "Agents",
+        "Evaluation",
+        "Language Models",
+        "Efficiency"
+      ],
+      "score": 45,
+      "heuristicScore": 14.8,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision and Agents."
+    },
+    {
+      "id": "2612.37636",
+      "title": "Trust, but Countersign: Building the Laboratory Around Pathology Agents",
+      "authors": [
+        "Wenhao Zhang",
+        "Zhongliang Zhou",
+        "Yi Ping",
+        "Shiyuan Zhang",
+        "Pinqiao Wang",
+        "Lehan Yang",
+        "Tianlong Wang",
+        "Yiqing Yang",
+        "Daiqing Qi",
+        "John Kang",
+        "Sheng Li"
+      ],
+      "abstract": "When a pathology agent finds a metastasis on a gigapixel slide, it can point to the lesion. But when it reports no metastasis, the evidence lies in how thoroughly it searched. How can we verify that search independently of the agent's own account? With the search record fixed, 12 of 15 evaluable LLM judges gave incorrect answers higher scores on average after we added an unsupported claim of complete screening. To address this problem, we draw on the division of labor in a pathology laboratory, where the reader signs the report and the laboratory oversees the examination. Our environment, SlideTwin, records every view an agent receives. Across nineteen systems, correct negative answers rested on a median 1.6% of the tissue. Our agent-agnostic harness, Countersign, controls the survey order, examines flagged fields at high magnification, and returns disagreements to the agent for review. The agent signs and the laboratory countersigns. Under exchangeability, the 95% upper confidence bound on false certification for slides with macrometastases is 3.8% for any agent policy. On CAMELYON17, Countersign raised mean balanced accuracy across twelve agents from 49.3% to 63.7%. More broadly, across eight standard slide benchmarks, Countersign improved accuracy in 49 of 56 paired comparisons.",
+      "categories": [],
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 3
+      },
+      "url": "https://arxiv.org/abs/2612.37636",
+      "pdfUrl": "https://arxiv.org/pdf/2612.37636",
+      "topics": [
+        "Agents",
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 45,
+      "heuristicScore": 14.8,
+      "tier": "radar",
+      "why": "Matches Agents and Language Models · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46406",
+      "title": "SPOF-Bench: Matched-Budget Evaluation of Multi-Hop Fourth-Party Risk Across LLM Agents and System-1 Decision Models",
+      "authors": [
+        "Zidan Zhu"
+      ],
+      "abstract": "Enterprise risk agents face correlated outages when nominally redundant suppliers share an unobserved upstream component. Most multi-period benchmarks summarize trajectories with a single terminal score and evaluate tool-calling large language models (LLMs) separately from single-pass System-1 decision models. We present SPOF-Bench, an open deterministic underwriting benchmark over hidden two- and three-hop vendor graphs whose upstream cores degrade and whose vendors re-wire mid-horizon without disclosing the new target. Using keyed SHA-256 state forking, 14 anti-shortcut checks, and fixed-liquidation Monte Carlo Run-off valuation (0.000000 offline replay discrepancy), we evaluate 10 tool-calling LLMs, 11 System-1 decision models, and a classical budgeted Bayesian hidden Markov filter under identical probe budgets. Across 64 paired worlds (starting capital 280k simulated USD), Gemini 4 Neon, Claude Opus 5.5, and GPT-6.3-Astra achieve nearly identical Trap Selectivity (56.7-57.9 pp) while differing by 218.8k simulated USD in mean net wealth owing to underwriting posture and active exit discipline. Our budgeted Bayesian filter outperforms a rule heuristic (+75.8k simulated USD) and 9 of 11 interactive System-1 models, whereas adaptive frontier reasoning leads under three-hop vendor drift. Among single-pass models, Perplexity Decider V1.2 matches mid-tier LLM wealth (+385.7k simulated USD) at USD 0.37 total API billing (138x below top-ranked Gemini 4 Neon and 50-78x below paid mid-tier LLMs GLM-5.4 and Qwen4-Max under run-date pricing). Paired full-context evaluations and fixed expected-value belief audits further decouple action-head control errors from raw probability miscalibration.",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.46406",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46406",
+      "topics": [
+        "Language Models",
+        "Agents",
+        "Evaluation",
+        "Reasoning"
+      ],
+      "score": 44,
+      "heuristicScore": 14.2,
+      "tier": "radar",
+      "why": "Matches Language Models and Agents."
+    },
+    {
+      "id": "2612.45090",
+      "title": "WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines",
+      "authors": [
+        "Xu Lin"
+      ],
+      "abstract": "Distributed training frameworks differ in when and how external agents can intervene in optimizer updates. We present WeTrain, a control plane that separates agent proposals, policy validation, and execution across heterogeneous training frameworks. A common adapter contract specifies observable state and permitted interventions while leaving the training loop, optimizer, and checkpoints under framework control. We analyze two failure modes of agent intervention. Under AdamW, restoring model parameters after a faulty update leaves both moment estimates contaminated. If all workers honor a shared veto before the update, parameters, moment estimates, and the optimizer step counter remain unchanged. For learning-rate control, we derive a necessary and sufficient condition for an absolute range and a multiplicative limit on each adjustment to admit a common solution. We evaluate the contract across 19 adapter targets, including 12 assessed with proxy workloads. In two-GPU TRL experiments with data parallelism, workers making independent decisions disagreed at all three fault injections. Broadcasting a single decision reduced the maximum final parameter discrepancy between replicas from \\(4.61\\times10^{-5}\\) to zero. Across three fault-free sharded runs, the gate rejected none of 180 steps, yet mean greedy accuracy was 2.60 percentage points below the ungated baseline. In a 72-run study of supervised fine-tuning on GSM8K, incompatible bounds blocked all 19 learning-rate proposals in the high-rate condition. Temporarily relaxing the absolute ceiling to permit bounded reductions increased mean accuracy from 2.67% to 10.83%, compared with 13.83% for a plateau rule. These findings show that consistent execution across workers alone guarantees neither the feasibility of corrective actions nor improvements in model quality.",
+      "categories": [],
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 3,
+        "comments": 2
+      },
+      "url": "https://arxiv.org/abs/2612.45090",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45090",
+      "topics": [
+        "Agents"
+      ],
+      "score": 43,
+      "heuristicScore": 14,
+      "tier": "radar",
+      "why": "Matches Agents · 3 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.46180",
+      "title": "From Weight Sharing to Circuit Reuse: Enabling Silent Serial Computation in Looped Transformers",
+      "authors": [
+        "Boxuan Jiang",
+        "Lingyu Li",
+        "Yan Teng",
+        "Xia Hu"
+      ],
+      "abstract": "Why can language models without chain of thought (CoT) solve difficult arithmetic in isolation yet stall when composing it serially? Prior work attributed this reversal blocking to exact arithmetic circuits concentrating near output layers. Across 37 models and 143 operators, we decompose single-forward-pass serial computation into single execution (solving an operator alone), transfer (passing its result downstream), and re-execution (invoking the same operator repeatedly in one pass without algebraic merging). Single execution scales with size and transfer tracks residual architecture, whereas hard-arithmetic re-execution stagnates across scale and post-training. A few closed frontier models break this plateau with sharp gains in silent re-execution and multi-step depth on hard arithmetic they already master in one step. Without presuming closed-model internals, this poses a mechanistic question. Looped Transformers apply shared weights across passes, yet nearly all evaluated open-weight looped models lack arithmetic re-execution. We identify three conditions for circuit reuse: repeated access (inside the recurrent core), early activation (firing before the final pass without overwrite), and readable results (states usable by later passes). On full-loop Nanbeige4.2-3B, steering Post awakens early arithmetic yet leaves readout blocked; separately, variable-pass adaptation of Base (Base v2) plus a frozen-backbone shared linear relay (0.0047% extra parameters) lifts four-step arithmetic-lookup accuracy from 10.0% to 80.8% (vs. <= 25.0% for non-looped baselines). Controlled 0.2B pretraining from scratch further shows architectures with nearly identical language-modeling loss diverging sharply in arithmetic re-execution and extrapolation, shifting the structural boundary of CoT monitorability.",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.46180",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46180",
+      "topics": [
+        "Interpretability",
+        "Language Models",
+        "Reasoning"
+      ],
+      "score": 43,
+      "heuristicScore": 13.9,
+      "tier": "radar",
+      "why": "Matches Interpretability and Language Models."
+    },
+    {
+      "id": "2612.46826",
+      "title": "TopoBound: From Pixel Proximity to Path Topology for Vision-Language Reasoning on Dense Maps",
+      "authors": [
+        "Yixuan Wang",
+        "Pengyang Wang"
+      ],
+      "abstract": "Parsing network connectivity and planning valid routes from dense 2D urban maps inherently suffers from a misalignment between 2D pixel proximity and 1D path topology. Although recent vision-language models (VLMs) incorporate local zooming, external tools, or reinforcement learning (RL) post-training, they remain constrained by two bottlenecks: vision encoders aggregate features by pixel proximity rather than true connectivity, while outcome-based post-training assigns uniform feedback such that a single step error invalidates the entire route, depriving rollouts of effective gradients and penalizing already correct connectivity judgments. To bridge this gap, we propose a Topology-Bounded framework (TopoBound). For perception, it leverages intrinsic cross-modal attention to focus on local regions and applies topological soft masking (TopoMask) before encoding to attenuate disconnected structures, reconstructing dense views into sparse visual subgraphs that highlight connected paths. Over these subgraphs, TopoBound stabilizes cold-start exploration via process supervised fine-tuning and employs topology-aware RL (Topo-GRPO) to route deterministic graph verification signals to their corresponding decision spans, enabling partially erroneous trajectories to yield independent policy updates. Experiments across public benchmarks show that TopoBound improves route planning accuracy by up to 35.9 percentage points, surpassing open-source and mainstream closed-source models with strong zero-shot generalization to cross-domain industrial piping diagrams. Our code will be publicly available soon.",
+      "categories": [
+        "cs.AI"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.46826",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46826",
+      "topics": [
+        "Multimodal & Vision",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Alignment & Safety",
+        "Language Models",
+        "Evaluation"
+      ],
+      "score": 42,
+      "heuristicScore": 13.8,
+      "tier": "radar",
+      "why": "Matches Multimodal & Vision and Reasoning."
+    },
+    {
+      "id": "2609.35806",
+      "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
+      "authors": [
+        "Ranuga Disansa",
+        "U. S. Samarasinghe",
+        "Lasith Gunawardena"
+      ],
+      "abstract": "Automated skill extraction underpins workforce planning, yet most systems represent skills as flat labels with no notion of the responsibility level at which a skill is practiced. The Skills Framework for the Information Age (SFIA) captures exactly this dimension, defining 147 professional skills across seven responsibility levels, but no automated LLM-based extraction targeting SFIA has been reported. We formalize the task as structured prediction of (skill, level) pairs from free text and ask how accurately text maps onto SFIA's closed vocabulary, which strategies reliably predict the level, and whether agentic designs improve on simpler retrieval and prompting. We evaluate five strategies (a lexical baseline, dense retrieval with LLM reranking, a zero-shot schema-constrained LLM, single-agent agentic RAG, and a three-agent retriever-matcher-verifier crew) against expert-mapped European ICT role profiles, using an SFIA 9 corpus built by a fully automated agentic pipeline that we release. Retrieval-based matching identifies the most skills while generative strategies are markedly more precise; only strategies that assign the level as an explicit decision predict it reliably, with similarity-based selection more than twice as inaccurate; and the crew doubles latency without improving accuracy. These results provide the first reproducible baseline for level-aware skill extraction against SFIA.",
+      "categories": [],
+      "publishedAt": "2026-12-24T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 2,
+        "comments": 1,
+        "githubRepo": "https://github.com/prdai/sfia-structured-skill-extraction"
+      },
+      "url": "https://arxiv.org/abs/2609.35806",
+      "pdfUrl": "https://arxiv.org/pdf/2609.35806",
+      "topics": [
+        "Agents",
+        "Language Models"
+      ],
+      "score": 42,
+      "heuristicScore": 13.8,
+      "tier": "radar",
+      "why": "Matches Agents and Language Models · 2 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.44265",
+      "title": "Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+      "authors": [
+        "Jiakun Zheng",
+        "Zehao Yu",
+        "Feng Jian",
+        "Jiyuan Shi",
+        "Chenjia Bai",
+        "Xuelong Li"
+      ],
+      "abstract": "Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present γ_0, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation. γ_0 operates at three levels of abstraction. System 2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent. Then System 1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions. The resulting motions are translated to low-level motor commands by System 0 via a high-frequency whole-body humanoid controller. Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2. We train γ_0 on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Extensive evaluations on LocoManiLab and HumanoidArena demonstrate the competitive performance of γ_0 across diverse humanoid loco-manipulation tasks, particularly those requiring sustained coordination between locomotion and object manipulation. In real-world experiments on the physical robot, γ_0 outperforms all evaluated baselines, demonstrating its ability to coordinate whole-body movements across successive interactions in everyday environments.",
+      "categories": [],
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 11,
+        "comments": 2,
+        "organization": "Gamma Robotics",
+        "githubRepo": "https://github.com/Gamma-Robot/Gamma-Zero"
+      },
+      "url": "https://arxiv.org/abs/2612.44265",
+      "pdfUrl": "https://arxiv.org/pdf/2612.44265",
+      "topics": [],
+      "score": 42,
+      "heuristicScore": 13.8,
+      "tier": "radar",
+      "why": "11 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.42338",
+      "title": "Code2World2Action: Code-Guided World Action Models",
+      "authors": [
+        "Wenrui Bao",
+        "Xinxin Liu",
+        "Bin Ren",
+        "Yunhao Ge",
+        "Yuzhang Shang"
+      ],
+      "abstract": "World action models (WAMs) control robots by predicting a video of how a manipulation task will unfold and acting on this prediction. To generate this video, the model must infer a feasible sequence of robot motions from a language instruction. Errors in the predicted motion can then propagate to the robot's actions. Recent methods guide the prediction with a human video of the task, but the WAM must still adapt the shown motion to the robot's embodiment and current scene. We instead follow a Code2World2Action pipeline, in which a coding agent solves the task in code and in a simulated world before the robot acts. This brings test-time reasoning and physics-based verification to the WAM. Our method, Coding-WAM, builds a physics twin of the current scene from a single RGB-D image. The agent translates the instruction into a program and revises it in the twin until the simulated robot completes the task. We render the successful rollout from the robot's viewpoint as a twin video, which the WAM follows in closed loop using live observations. The twin video thus carries a plan tested in code to the WAM's learned control, so the same policy handles unseen tasks and layouts without new human videos. Across seven unseen RoboTwin 2.0 tasks, the same WAM achieves a mean success rate of 61.6% with twin videos and 54.6% with human videos when fine-tuned on the same robot episodes. On a real robot, Coding-WAM places a previously unseen can at the specified target in 24 of 30 trials across novel layouts.",
+      "categories": [],
+      "publishedAt": "2026-12-25T00:00:00.000Z",
+      "sources": [
+        "huggingface"
+      ],
+      "hf": {
+        "upvotes": 6,
+        "comments": 2,
+        "githubRepo": "https://github.com/BWR-hhh/Coding-WAM"
+      },
+      "url": "https://arxiv.org/abs/2612.42338",
+      "pdfUrl": "https://arxiv.org/pdf/2612.42338",
+      "topics": [
+        "Reasoning",
+        "Agents"
+      ],
+      "score": 42,
+      "heuristicScore": 13.6,
+      "tier": "radar",
+      "why": "Matches Reasoning and Agents · 6 upvotes on Hugging Face."
+    },
+    {
+      "id": "2612.45554",
+      "title": "OrderAlign: What Does Reasoning Distillation Actually Transfer in No-Reference Image Quality Assessment?",
+      "authors": [
+        "Yu Zhang",
+        "Fangchuan Wang",
+        "Hongtian Zhao"
+      ],
+      "abstract": "Reasoning-based no-reference image quality assessment (NR-IQA) models use multimodal large language models (MLLMs) to generate quality rationales before predicting scores, but this incurs inference-time costs. RALI (Zhao et al., 2026) addresses this cost by aligning a compact visual encoder with embeddings of teacher-generated rationales, but current studies still lack a clear understanding of how reasoning distillation works. Through controlled rationale editing and representation probing, we find that student performance is largely insensitive to the wording of rationales, even when explicit textual errors are corrected. Meanwhile, evidence indicates that distillation transfers an approximately ordered, low-dimensional quality representation, with image-rationale alignment organizing visual features on a quality-ordered manifold. Existing methods, however, match images instance-wise to equally averaged long-text chunks and rely on discrete prototype readouts, eroding this quality ordering. Guided by this insight, we propose OrderAlign, a general training framework that leaves the teacher's rationales unchanged: it first weights chunk embeddings by token count to avoid overemphasizing short final chunks, then combines image-text contrastive alignment with a teacher-derived ranking objective, and finally uses ridge regression to predict continuous quality scores directly. Across seven benchmarks, OrderAlign achieves the highest average PLCC and SRCC among the non-MLLM methods we compare. On six unseen datasets, it improves both mean correlations over our RALI reproduction on seven of eight backbones.",
+      "categories": [
+        "cs.CV"
+      ],
+      "announceType": "new",
+      "publishedAt": "2026-12-30T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.45554",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45554",
+      "topics": [
+        "Reasoning",
+        "Efficiency",
+        "Interpretability",
+        "Alignment & Safety",
+        "Language Models",
+        "Multimodal & Vision",
+        "Evaluation"
+      ],
+      "score": 41,
+      "heuristicScore": 13.5,
+      "tier": "radar",
+      "why": "Matches Reasoning and Efficiency."
+    }
+  ],
+  "dispatches": [
+    {
+      "id": "965f2e280b62",
+      "title": "[AINews] AI Engineer Europe: the Major Themes of 2027",
+      "url": "https://latent.space/p/ainews-gemini-4-breach/",
+      "source": "Latent Space",
+      "kind": "newsletter",
+      "date": "2026-12-30T10:40:07.000Z",
+      "summary": "December 29, 2026 — CFP closes tomorrow!"
+    },
+    {
+      "id": "7413416011aa",
+      "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+      "url": "https://latent.space/p/dailygram/",
+      "source": "Latent Space",
+      "kind": "newsletter",
+      "date": "2026-12-29T21:57:06.000Z",
+      "summary": "You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air? Kwindla Hultman Kramer, co-founder of Daily and Head of Open Source at Deepgram, bui..."
+    },
+    {
+      "id": "8f206ced244b",
+      "title": "2026 Interconnects year in review",
+      "url": "https://www.interconnects.ai/p/2026-interconnects-year-in-review",
+      "source": "Interconnects",
+      "kind": "newsletter",
+      "date": "2026-12-29T21:40:05.000Z",
+      "summary": "Four years writing every week about AI."
+    },
+    {
+      "id": "1f1acd691f07",
+      "title": "Datasette video advent calendar retrospective",
+      "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "source": "Simon Willison",
+      "kind": "newsletter",
+      "date": "2026-12-29T20:24:35.000Z",
+      "summary": ""
+    }
+  ],
+  "topics": [
+    {
+      "name": "Agents",
+      "count": 16
+    },
+    {
+      "name": "Language Models",
+      "count": 14
+    },
+    {
+      "name": "Multimodal & Vision",
+      "count": 12
+    },
+    {
+      "name": "Evaluation",
+      "count": 11
+    },
+    {
+      "name": "Reasoning",
+      "count": 9
+    },
+    {
+      "name": "Reinforcement Learning",
+      "count": 7
+    },
+    {
+      "name": "Efficiency",
+      "count": 7
+    },
+    {
+      "name": "Alignment & Safety",
+      "count": 2
+    },
+    {
+      "name": "Interpretability",
+      "count": 1
+    }
+  ],
+  "stats": {
+    "screened": 678,
+    "matched": 562,
+    "alreadyFeatured": 38,
+    "published": 42,
+    "announcedOn": "2026-12-30"
+  }
+}
