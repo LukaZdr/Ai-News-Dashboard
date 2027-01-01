@@ -1,0 +1,254 @@
+{
+  "edition": "education",
+  "date": "2027-01-01",
+  "number": 39,
+  "generatedAt": "2027-01-01T15:15:02.134Z",
+  "editor": {
+    "mode": "heuristic",
+    "note": "1 triage batch(es) failed; those papers are ranked heuristically. Editor’s note unavailable today."
+  },
+  "lede": null,
+  "readFirst": [
+    {
+      "id": "2612.50525",
+      "why": "Matches Tutoring Systems and Learners & Classrooms.",
+      "takeaway": "In learning, generative AI supports task performance with complete answers yet may reduce critical-thinking engagement: generating, evaluating, and justifying reasoning."
+    },
+    {
+      "id": "2612.49915",
+      "why": "Matches Learners & Classrooms and Pedagogy & Alignment.",
+      "takeaway": "Visual information plays a central role in education, both as a medium of instruction and as a source of evidence about how people learn."
+    },
+    {
+      "id": "2612.51096",
+      "why": "Matches Tutoring Systems.",
+      "takeaway": "Variable-loop transformers spend test-time compute vertically by repeating a recurrent layer block L times per token, rather than horizontally via longer Chain-of-Thought (CoT) traces."
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612.50525",
+      "title": "Socratic Conversational AI for Critical Thinking: When Challenge Feels Productive or Adversarial",
+      "authors": [
+        "Bingyi Han",
+        "Linxin Hua",
+        "Hendrik Akyol",
+        "Tomohiro Nagashima"
+      ],
+      "abstract": "In learning, generative AI supports task performance with complete answers yet may reduce critical-thinking engagement: generating, evaluating, and justifying reasoning. We developed Socratic conversational AI (SocCA), which uses sustained, adaptive questioning to help learners articulate and examine their reasoning without supplying answers. In a between-subjects experiment, 165 students constructed ethical arguments with SocCA, answer-providing conversational AI (AnsCA), or a non-conversational AI-generated reference (NonCA). Argument scores improved in all conditions. AnsCA and NonCA yielded higher scores than SocCA, but this advantage appeared concentrated among participants substantially incorporating AI-supplied wording. SocCA participants articulated learned reasoning strategies in greater depth but reported greater frustration. Socratic questioning felt productive when its supportive purpose was clear, but adversarial when participants doubted its standing to challenge them. We contribute a theory-grounded definition and mixed-methods evaluation of SocCA, arguing that critical-thinking support should make challenges legible, actively guide evaluation and calibrate assistance directness while preserving psychological safety.",
+      "categories": [
+        "cs.HC"
+      ],
+      "announceType": "new",
+      "publishedAt": "2027-01-01T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.50525",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50525",
+      "topics": [
+        "Tutoring Systems",
+        "Learners & Classrooms"
+      ],
+      "score": 100,
+      "heuristicScore": 9.2,
+      "tier": "lead",
+      "why": "Matches Tutoring Systems and Learners & Classrooms."
+    },
+    {
+      "id": "2612.49915",
+      "title": "Computer Vision for Education in the Era of Multimodal Foundation Models",
+      "authors": [
+        "Yixuan Shen",
+        "Peng He",
+        "Tianlong Chen",
+        "Kaidi Xu",
+        "Bodong Chen",
+        "Feng Liu"
+      ],
+      "abstract": "Visual information plays a central role in education, both as a medium of instruction and as a source of evidence about how people learn. Multimodal foundation models (MFMs) bring these roles together, enabling a single system to interpret learners' work, inform assessment, and guide subsequent instruction. When do advances in computer vision translate into better teaching and learning? In a structured narrative review of 308 studies, we make three contributions. (i) We introduce a three-axis taxonomy that organizes research by educational context, visual information, and educational function, revealing shared computational challenges across traditionally distinct research domains. (ii) We characterize the capability-validity gap between the educational claims suggested by technical performance and those warranted by the available evidence. Comparing model families within each educational function, we identify three recurring challenges in preserving task-relevant visual evidence, applying educational criteria, and aligning generated feedback and materials with learning goals. (iii) We construct a quantitative evidence map of educational validity and learning outcomes across five educational contexts. In the map, most assessments of MFM validity relied on expert judgments of generated outputs, whereas most learning comparisons evaluated entire interventions. The specific contribution of vision to learning therefore remains largely unresolved. Building on these findings, we outline a research agenda for educational vision systems that reason under uncertainty, adapt to learners over time, and remain accountable to educators and learners. Ultimately, we envision computer vision as a means of making the development of human understanding more visible, helping educators refine their instruction and empowering learners to monitor, evaluate, and direct their own learning.",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.HC"
+      ],
+      "announceType": "new",
+      "publishedAt": "2027-01-01T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.49915",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49915",
+      "topics": [
+        "Learners & Classrooms",
+        "Pedagogy & Alignment"
+      ],
+      "score": 91,
+      "heuristicScore": 8.4,
+      "tier": "lead",
+      "why": "Matches Learners & Classrooms and Pedagogy & Alignment."
+    },
+    {
+      "id": "2612.51096",
+      "title": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+      "authors": [
+        "Shivesh Rane"
+      ],
+      "abstract": "Variable-loop transformers spend test-time compute vertically by repeating a recurrent layer block L times per token, rather than horizontally via longer Chain-of-Thought (CoT) traces. One might expect length-penalized reinforcement learning (RL) to push multi-loop models (L>1) to shift sequential reasoning from text into hidden loops. I test this via controlled GRPO on TML-d24-varloop-research (Thinking Machines Lab's 26.4B MoE model with 12 looped core layers), fixing base weights, prompts, LoRA layout, and seed on procedurally generated d-hop directed pointer chasing (d in {2,4,6,8,12,16}). Comparing unconstrained L=3 (R0), budget-squeezed L=1 (R1), and identically squeezed L=3 (R2), R2 uses 30-37% fewer tokens than R1 across depths (93.9 vs. 148.5 at d=12; 129.8 vs. 185.5 at unseen d=16) while holding 95.8-100% accuracy under a 320-token cap where R0 truncates (12.5% at d=12, 0% at d=16). Reducing R2 from L=3 to L=1 at test time re-expands CoT by +63.0% (93.9 to 153.1 tokens at d=12), while extrapolating to L in {5,7} holds d=12 steady and lifts unseen d=16 from 95.8% to 100.0%. Yet transcripts and dual-layer per-loop factored linear probes (400 unseen d=6 prompts; Layers 11 and 17) rule out latent multi-hop composition: squeezing boosts prompt-end decodability of start node s0 by +21 pp letter and +16 pp digit in Loop 2 vs. R0, while future hops s1...s6 stay at chance in every loop. R2 still prints every hop verbally, using extra loops for scaffolding compression (~5 vs. ~9 tokens/hop). Because R2 cuts a constant share of scaffolding while paying ~2.45x per-token decode cost (71.7 vs. 29.3 ms/tok on an A100-40GB), it runs 3.14x faster than R0 (21.12 s to 6.73 s at d=12) and leads on KV-cache footprint, yet still trails squeezed R1 in wall-clock latency (4.35 s vs. 6.73 s).",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2027-01-01T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.51096",
+      "pdfUrl": "https://arxiv.org/pdf/2612.51096",
+      "topics": [
+        "Tutoring Systems"
+      ],
+      "score": 87,
+      "heuristicScore": 8,
+      "tier": "lead",
+      "why": "Matches Tutoring Systems."
+    },
+    {
+      "id": "2612.49664",
+      "title": "Models Need Degrees: Teaching a Small Medical Language Model a Job's Skills Before the Job",
+      "authors": [
+        "Ali Rahbar",
+        "Shahdad Kompani"
+      ],
+      "abstract": "Before a small language model learns a job, does it help to teach it the job's skills first? We test this on one real job: reading the summary of a clinical trial and deciding whether, compared with treatment B, treatment A made a result go up, go down, or make no clear difference. We compare four kinds of first lessons on the same trial summaries, with equal numbers of examples and training steps. Where lessons need labels, a larger model wrote them, except for one lesson on p-values that code labelled. Every version then trains on the same 50 or 250 questions answered by medical doctors. On 2,088 locked questions and with 250 doctors' labels, lessons in five skills score 89.5 macro F1, against 80.6 with no first lessons (a gain of 8.9 points, 95% interval 6.9 to 11.0) and 82.0 with fill-in-the-blank on the same text (7.5 points, 6.0 to 9.1). Practising the job itself scores 91.8. It is ahead of the skills in all 10 repeats, by 2.2 points on average, which is less than the 3 points we had fixed in advance as the smallest gap that counts. Two of the five skills together give the job's answer. The other three alone score 84.9, and we cannot claim that they help: their gain over fill-in-the-blank was 2.92 points. The model that practised the job scores 91.4 before it sees a single doctor's label, close to the 92.1 of the larger model that labelled its lessons. All of this holds for one model and one job.",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2027-01-01T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.49664",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49664",
+      "topics": [
+        "Pedagogy & Alignment"
+      ],
+      "score": 59,
+      "heuristicScore": 5.4,
+      "tier": "lead",
+      "why": "Matches Pedagogy & Alignment."
+    },
+    {
+      "id": "2612.50123",
+      "title": "Teaching LLMs to Know What They Don't Know Before They Try",
+      "authors": [
+        "Chuang Zhang",
+        "Yihao Wei",
+        "Zhiming Ma",
+        "Henan Wang",
+        "Junyi Liu"
+      ],
+      "abstract": "Large language models (LLMs) frequently produce confident yet incorrect answers, particularly after reinforcement learning (RL) post-training. Existing confidence calibration methods either require costly repeated sampling or couple confidence estimation with answer generation, limiting their practical applicability. In this paper, we propose Reinforcement Learning with Confidence Calibration (RLCC), a training framework that teaches LLMs to produce well-calibrated confidence scores alongside their reasoning. Our key insight is that LLMs can learn to assess their likelihood of solving a problem before generating any solution---mirroring the human ability to form an intuitive judgment upon first reading a question. We introduce a group-level L1 confidence reward and prove it is a proper scoring rule, guaranteeing that truthful confidence reporting is optimal. Through a systematic study of confidence placement---before versus after the answer---we show that before-answer confidence achieves calibration quality competitive with after-answer confidence while enabling more efficient inference in routing and cascading scenarios. Extensive experiments across two model families (1.5B--32B parameters) and six reasoning benchmarks demonstrate that RLCC simultaneously improves reasoning ability and calibration, reducing Expected Calibration Error by up to 65% relative to base models (51% relative to standard RL baselines).",
+      "categories": [
+        "cs.CL"
+      ],
+      "announceType": "new",
+      "publishedAt": "2027-01-01T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.50123",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50123",
+      "topics": [
+        "Pedagogy & Alignment"
+      ],
+      "score": 59,
+      "heuristicScore": 5.4,
+      "tier": "lead",
+      "why": "Matches Pedagogy & Alignment."
+    },
+    {
+      "id": "2612.50306",
+      "title": "The AI Co-Educator: A Framework and Guide for Verification in Machine Learning Higher Education",
+      "authors": [
+        "YongKyung Oh"
+      ],
+      "abstract": "A machine learning notebook can run without error even when data leakage invalidates its performance estimate on new data. As generative artificial intelligence (AI) makes notebooks easier to produce, instructors need to teach and assess how students verify results. The AI Co-Educator pairs a semester workflow with a Verification Contract. Students specify the task, predict a result by hand, test a counterexample, explain the outcome, and document the check so others can repeat it. A public-data dry run and a synthetic stress test of closed and open-weight models illustrate pre-release testing. The leakage probe detected few changes and was more often unavailable, usually because the solution returned no shifted-test output. Closed models scored higher when the prompt named the scored checks. Most open-weight runs returned no usable output. Instructors can use these checks to refine assignment specifications and rubrics before release.",
+      "categories": [
+        "cs.CY",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "announceType": "new",
+      "publishedAt": "2027-01-01T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.50306",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50306",
+      "topics": [
+        "Learners & Classrooms"
+      ],
+      "score": 52,
+      "heuristicScore": 4.8,
+      "tier": "notable",
+      "why": "Matches Learners & Classrooms."
+    },
+    {
+      "id": "2612.50809",
+      "title": "Exploring Teens' Reflection in/on At-Home Play of Commercial Games",
+      "authors": [
+        "Nisha Devasia",
+        "Emilia Russo-Giometti",
+        "Zefan Sramek",
+        "Julie Kientz",
+        "Roger Vilardaga Viera",
+        "Koji Yatani"
+      ],
+      "abstract": "Video games have become a significant part of adolescents' lived experiences worldwide and the ability to reflect on them as a medium is crucial. However, reflecting on games is primarily studied in pedagogical settings, despite the bulk of adolescents' gameplay occurring at home with commercial games. In this work, we explored how adolescents reflected in/on commercially-available single-player games. We used the SAVEstate method, a protocol for studying reflection in/on digital games, to collect 2325 in-game annotations and 88 written reflections from 22 teen participants. We found that adolescents' reflection was primarily descriptive in nature, and that framing gameplay around personal values was an effective way of supporting reflection on human behavior and society more broadly. We surface findings around different reflection styles and corresponding needs for assistance and scaffolding. We discuss how our findings could be used for game literacy pedagogy, and present design implications for systems that could support game literacy in everyday play. We contribute a mixed-methods empirical understanding of how teenagers reflect in and on games.",
+      "categories": [
+        "cs.HC"
+      ],
+      "announceType": "new",
+      "publishedAt": "2027-01-01T00:00:00-05:00",
+      "sources": [
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.50809",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50809",
+      "topics": [
+        "Tutoring Systems",
+        "Pedagogy & Alignment"
+      ],
+      "score": 41,
+      "heuristicScore": 3.8,
+      "tier": "notable",
+      "why": "Matches Tutoring Systems and Pedagogy & Alignment."
+    }
+  ],
+  "dispatches": [],
+  "topics": [
+    {
+      "name": "Pedagogy & Alignment",
+      "count": 4
+    },
+    {
+      "name": "Tutoring Systems",
+      "count": 3
+    },
+    {
+      "name": "Learners & Classrooms",
+      "count": 3
+    }
+  ],
+  "stats": {
+    "screened": 709,
+    "matched": 7,
+    "alreadyFeatured": 2,
+    "published": 7,
+    "announcedOn": "2027-01-01"
+  }
+}
